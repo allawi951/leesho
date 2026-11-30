@@ -1,0 +1,4 @@
+@font-face{font-family:'Baloo Bhaijaan 2';src:url('fonts/BalooBhaijaan2-arabic.woff2') format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url('fonts/BalooBhaijaan2-latin.woff2') format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-arabic.woff2') format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-latin.woff2') format('woff2');font-weight:400 800;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;}

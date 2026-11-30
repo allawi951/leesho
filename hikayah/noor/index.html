@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12151f" />
+    <meta name="robots" content="noindex, nofollow, noimageindex" />
+    <title>نور والبذرة الصغيرة</title>
+    <!-- الخطوط المضمَّنة (Baloo Bhaijaan 2 وCairo) مرخّصة SIL Open Font License 1.1؛
+         نصّها الكامل مرفق ضمن أصول هذا الكتاب نفسه وفاءً بالبند 1 من الرخصة. -->
+    <link rel="license" href="assets/fonts/OFL-1.1.txt" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="assets/book.css" />
+    <link rel="stylesheet" href="assets/flipbook.css" />
+    <link rel="stylesheet" href="assets/bilingual.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="fb-body" data-protect="false">
+    <div class="fb" id="fb">
+      <header class="fb__bar">
+        <span class="fb__brand"><img src="assets/hikayah-logo.png" alt="حكاية" /></span>
+        <h1 class="fb__title" data-title-en="Noor and the Little Seed">نور والبذرة الصغيرة</h1>
+        <div class="fb__actions">
+          <a class="fb__btn" href="book.pdf" download aria-label="تنزيل نسخة PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" /></svg></a>
+          <button class="fb__btn" id="btn-lang" type="button" dir="ltr" aria-label="تبديل اللغة إلى الإنجليزية" aria-pressed="false"><span lang="ar">ع</span> / <span lang="en">EN</span></button>
+          <button class="fb__btn" id="btn-autoplay" type="button" aria-pressed="false" aria-label="تشغيل متسلسل" title="تشغيل متسلسل">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg>
+          </button>
+          <button class="fb__btn" id="btn-full" type="button" aria-label="ملء الشاشة" title="ملء الشاشة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="fb__stage" id="stage">
+        <div class="fb__deck" id="deck">
+<div class="fb__leaf" data-leaf="0">
+<!-- الغلاف: الرسم مربّع أعلى الصفحة، والعنوان في شريط مصمت أسفله — لا نصّ فوق الوجه -->
+<section class="page page--cover" data-index="0" data-page="cover" aria-label="غلاف القصة">
+  <div class="page__art">
+    <img data-src="assets/img/cover.webp" alt="غلاف نور والبذرة الصغيرة" draggable="false" />
+  </div>
+  <div class="cover__logo"><img src="assets/hikayah-logo.png" alt="حكاية" draggable="false" /></div>
+  <div class="cover__crown">
+    <div>
+      <h1 class="cover__title">نور والبذرة الصغيرة</h1>
+      <p class="cover__title-en" lang="en" dir="ltr">Noor and the Little Seed</p>
+    </div>
+    <div class="cover__rule"></div>
+    <p class="cover__byline"><span dir="rtl">قصة ثنائية اللغة لـ<span class="name">نور</span></span><span lang="en" dir="ltr">A bilingual story for <span class="name">Noor</span></span></p>
+  </div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="cover" data-audio="audio/ar/cover.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="1">
+<!-- صفحة الإهداء الداخلية — ورق بلا صورة -->
+<section class="page page--paper page--dedication" data-index="1" data-page="dedication" aria-label="صفحة الإهداء">
+  <div class="paper__frame">
+    <div class="paper__mark">✦</div>
+    <p class="paper__label">إهداء / <span lang="en" dir="ltr">Dedication</span></p>
+    <div class="paper__copy">
+      <p class="paper__text" lang="ar" dir="rtl">إلى <span class="name">نور</span>، يا زهرة بيتنا الصغيرة</p>
+      <p class="paper__text paper__text--en" lang="en" dir="ltr">To <span class="name">Noor</span>, the little flower of our home</p>
+    </div>
+    <p class="paper__meta">نور والبذرة الصغيرة · <span lang="en" dir="ltr">Noor and the Little Seed</span></p>
+    <p class="paper__seal"><img src="assets/hikayah-logo.png" alt="حكاية" draggable="false" /></p>
+  </div>
+  
+  <button class="page__audio" type="button" disabled aria-label="الصوت غير متاح لهذه الصفحة" title="الصوت غير متاح لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">بلا صوت</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="2">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="2" data-page="1" aria-label="صفحة ١">
+  <div class="page__art">
+    <img data-src="assets/img/p01.webp" alt="رسمة الصفحة ١" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">في صباح مشمس، أعطت <b class="vw" style="color:#9C36B5">الجدّة</b> <span class="name">نور</span> <b class="vw" style="color:#8B5A2B">بذرة</b> صغيرة.</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">One sunny morning, <b class="vw" style="color:#9C36B5">Grandma</b> gave <span class="name">Noor</span> a tiny <span class="nw"><b class="vw" style="color:#8B5A2B">seed</b><span class="pn">.</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>١</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p01" data-audio="audio/ar/p01.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="3">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="3" data-page="2" aria-label="صفحة ٢">
+  <div class="page__art">
+    <img data-src="assets/img/p02.webp" alt="رسمة الصفحة ٢" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">قالت الجدّة: ازرعيها في <span class="nw"><b class="vw" style="color:#8B5A2B">التراب</b><span class="pn">،</span></span> وانتظري <span class="nw"><b class="vw" style="color:#0B7285">بصبر</b><span class="pn">.</span></span></p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">Grandma said, “Plant it in the <span class="nw"><b class="vw" style="color:#8B5A2B">soil</b><span class="pn">,</span></span> and wait <span class="nw"><b class="vw" style="color:#0B7285">patiently</b><span class="pn">.”</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٢</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p02" data-audio="audio/ar/p02.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="4">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="4" data-page="3" aria-label="صفحة ٣">
+  <div class="page__art">
+    <img data-src="assets/img/p03.webp" alt="رسمة الصفحة ٣" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">حفرت <span class="name">نور</span> <b class="vw" style="color:#1971C2">حفرة</b> صغيرة في <span class="nw"><b class="vw" style="color:#C2410C">الأصيص</b><span class="pn">،</span></span> ووضعت البذرة فيها.</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr"><span class="name">Noor</span> dug a little <b class="vw" style="color:#1971C2">hole</b> in the <b class="vw" style="color:#C2410C">pot</b> and put the seed inside.</p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٣</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p03" data-audio="audio/ar/p03.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="5">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="5" data-page="4" aria-label="صفحة ٤">
+  <div class="page__art">
+    <img data-src="assets/img/p04.webp" alt="رسمة الصفحة ٤" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">ثم سقتها <b class="vw" style="color:#1971C2">بالماء</b> من <b class="vw" style="color:#C2410C">مرشّتها</b> الصفراء.</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">Then she gave it <b class="vw" style="color:#1971C2">water</b> from her yellow <span class="nw"><b class="vw" style="color:#C2410C">watering can</b><span class="pn">.</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٤</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p04" data-audio="audio/ar/p04.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="6">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="6" data-page="5" aria-label="صفحة ٥">
+  <div class="page__art">
+    <img data-src="assets/img/p05.webp" alt="رسمة الصفحة ٥" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">في اليوم التالي، <b class="vw" style="color:#C92A2A">ركضت</b> <span class="name">نور</span> لترى البذرة. لم <b class="vw" style="color:#237032">يتغيّر</b> شيء!</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">The next day, <span class="name">Noor</span> <b class="vw" style="color:#C92A2A">ran</b> to see the seed. Nothing had <span class="nw"><b class="vw" style="color:#237032">changed</b><span class="pn">!</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٥</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p05" data-audio="audio/ar/p05.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="7">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="7" data-page="6" aria-label="صفحة ٦">
+  <div class="page__art">
+    <img data-src="assets/img/p06.webp" alt="رسمة الصفحة ٦" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">حزنت <span class="name">نور</span>، فضمّتها الجدّة وقالت: النبتة تحتاج <b class="vw" style="color:#C2410C">الشمس</b> <span class="nw"><b class="vw" style="color:#1971C2">والوقت</b><span class="pn">.</span></span></p>
+      <p class="page__text page__text--en" lang="en" dir="ltr"><span class="name">Noor</span> felt sad. Grandma hugged her and said, “A plant needs <b class="vw" style="color:#C2410C">sun</b> and <span class="nw"><b class="vw" style="color:#1971C2">time</b><span class="pn">.”</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٦</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p06" data-audio="audio/ar/p06.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="8">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="8" data-page="7" aria-label="صفحة ٧">
+  <div class="page__art">
+    <img data-src="assets/img/p07.webp" alt="رسمة الصفحة ٧" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">كلّ <span class="nw"><b class="vw" style="color:#C2410C">صباح</b><span class="pn">،</span></span> كانت <span class="name">نور</span> تسقي البذرة وتغنّي لها <span class="nw"><b class="vw" style="color:#9C36B5">أغنية</b><span class="pn">.</span></span></p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">Every <span class="nw"><b class="vw" style="color:#C2410C">morning</b><span class="pn">,</span></span> <span class="name">Noor</span> watered the seed and sang it a <span class="nw"><b class="vw" style="color:#9C36B5">song</b><span class="pn">.</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٧</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p07" data-audio="audio/ar/p07.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="9">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="9" data-page="8" aria-label="صفحة ٨">
+  <div class="page__art">
+    <img data-src="assets/img/p08.webp" alt="رسمة الصفحة ٨" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">وذات يوم، رأت <span class="name">نور</span> <b class="vw" style="color:#C2410C">ورقة</b> <b class="vw" style="color:#237032">خضراء</b> صغيرة!</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">Then one day, <span class="name">Noor</span> saw a tiny <b class="vw" style="color:#237032">green</b> <span class="nw"><b class="vw" style="color:#C2410C">leaf</b><span class="pn">!</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٨</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p08" data-audio="audio/ar/p08.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="10">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="10" data-page="9" aria-label="صفحة ٩">
+  <div class="page__art">
+    <img data-src="assets/img/p09.webp" alt="رسمة الصفحة ٩" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">كبرت النبتة يومًا بعد يوم، وصارت <b class="vw" style="color:#1971C2">أطول</b> من <b class="vw" style="color:#C2255C">يد</b> <span class="name">نور</span>.</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">Day by day the plant grew <b class="vw" style="color:#1971C2">taller</b> than <span class="name">Noor</span>&#39;s <span class="nw"><b class="vw" style="color:#C2255C">hand</b><span class="pn">.</span></span></p>
+    </div>
+  </div>
+  <div class="page__folio"><span>٩</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p09" data-audio="audio/ar/p09.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="11">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="11" data-page="10" aria-label="صفحة ١٠">
+  <div class="page__art">
+    <img data-src="assets/img/p10.webp" alt="رسمة الصفحة ١٠" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">جاءت <b class="vw" style="color:#9C36B5">فراشة</b> ملوّنة <b class="vw" style="color:#1971C2">ترقص</b> فوق النبتة.</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">A colorful <b class="vw" style="color:#9C36B5">butterfly</b> came to <b class="vw" style="color:#1971C2">dance</b> above the plant.</p>
+    </div>
+  </div>
+  <div class="page__folio"><span>١٠</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p10" data-audio="audio/ar/p10.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="12">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="12" data-page="11" aria-label="صفحة ١١">
+  <div class="page__art">
+    <img data-src="assets/img/p11.webp" alt="رسمة الصفحة ١١" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl">وفي صباح جميل، تفتّحت <b class="vw" style="color:#9C36B5">زهرة</b> <b class="vw" style="color:#C92A2A">حمراء</b> كبيرة!</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr">One lovely morning, a big <b class="vw" style="color:#C92A2A">red</b> <b class="vw" style="color:#9C36B5">flower</b> bloomed!</p>
+    </div>
+  </div>
+  <div class="page__folio"><span>١١</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p11" data-audio="audio/ar/p11.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="13">
+<!-- صفحة قصة: الرسم مربّع كامل أعلى الصفحة، والنصّ في شريط مصمت أسفله — بلا تراكب -->
+<section class="page page--story" data-index="13" data-page="12" aria-label="صفحة ١٢">
+  <div class="page__art">
+    <img data-src="assets/img/p12.webp" alt="رسمة الصفحة ١٢" draggable="false" />
+  </div>
+  <div class="page__band">
+    <div class="page__panel">
+      <p class="page__text" lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">ابتسمت</b> <span class="name">نور</span> وقالت: <b class="vw" style="color:#0B7285">الصبر</b> جميل يا جدّتي، مثل زهرتي!</p>
+      <p class="page__text page__text--en" lang="en" dir="ltr"><span class="name">Noor</span> <b class="vw" style="color:#C2410C">smiled</b> and said, <span class="nw"><span class="pn">“</span><b class="vw" style="color:#0B7285">Patience</b></span> is beautiful, Grandma, just like my flower!”</p>
+    </div>
+  </div>
+  <div class="page__folio"><span>١٢</span></div>
+  
+  
+  <button class="page__audio" type="button" data-audio-id="p12" data-audio="audio/ar/p12.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="14">
+<!-- صفحة الختام/الحكمة — ورق بلا صورة -->
+<section class="page page--paper page--moral" data-index="14" data-page="moral" aria-label="صفحة الختام">
+  <div class="paper__frame">
+    <div class="paper__mark">✧</div>
+    <p class="paper__label">وفي الختام / <span lang="en" dir="ltr">The Lesson</span></p>
+    <div class="paper__copy">
+      <p class="paper__text" lang="ar" dir="rtl">الأشياء الجميلة تحتاج وقتًا وصبرًا ورعاية.</p>
+      <p class="paper__text paper__text--en" lang="en" dir="ltr">Beautiful things need time, patience, and care.</p>
+    </div>
+    <p class="paper__meta">حكاية خاصة لـنور · نور والبذرة الصغيرة</p>
+    <p class="paper__seal"><img src="assets/hikayah-logo.png" alt="حكاية" draggable="false" /></p>
+  </div>
+  
+  <button class="page__audio" type="button" data-audio-id="moral" data-audio="audio/ar/moral.mp3" aria-label="استمع لهذه الصفحة" title="استمع لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">استمع</span></button>
+</section>
+
+</div>
+<div class="fb__leaf" data-leaf="15">
+<section class="page page--paper page--glossary" data-index="15" data-page="glossary" aria-label="كلماتي الجديدة">
+  <div class="paper__frame">
+    <div class="paper__mark">✦</div>
+    <p class="paper__label">كلماتي الجديدة / <span lang="en" dir="ltr">My New Words</span></p>
+    <ul class="paper__words"><li><span lang="ar" dir="rtl"><b class="vw" style="color:#8B5A2B">بذرة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#8B5A2B">seed</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#9C36B5">الجدّة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#9C36B5">Grandma</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#8B5A2B">تراب</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#8B5A2B">soil</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#0B7285">بصبر</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#0B7285">patiently</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">أصيص</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">pot</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#1971C2">حفرة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#1971C2">hole</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#1971C2">ماء</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#1971C2">water</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">مرشّة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">watering can</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C92A2A">ركض</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C92A2A">ran</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#237032">تغيّر</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#237032">changed</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">شمس</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">sun</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#1971C2">وقت</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#1971C2">time</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">صباح</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">morning</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#9C36B5">أغنية</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#9C36B5">song</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">ورقة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">leaf</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#237032">أخضر</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#237032">green</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#1971C2">أطول</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#1971C2">taller</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2255C">يد</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2255C">hand</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#9C36B5">فراشة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#9C36B5">butterfly</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#1971C2">ترقص</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#1971C2">dance</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C92A2A">أحمر</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C92A2A">red</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#9C36B5">زهرة</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#9C36B5">flower</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#C2410C">ابتسمت</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#C2410C">smiled</b></span></li><li><span lang="ar" dir="rtl"><b class="vw" style="color:#0B7285">الصبر</b></span><span lang="en" dir="ltr"><b class="vw" style="color:#0B7285">patience</b></span></li></ul>
+    <p class="paper__seal"><img src="assets/hikayah-logo.png" alt="حكاية" draggable="false" /></p>
+  </div>
+  <button class="page__audio" type="button" disabled aria-label="الصوت غير متاح لهذه الصفحة" title="الصوت غير متاح لهذه الصفحة"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z"/><path class="wave wave-1" d="M15.4 9.1a4 4 0 0 1 0 5.8"/><path class="wave wave-2" d="M17.9 6.6a7.5 7.5 0 0 1 0 10.8"/></svg><span class="page__audio-tip">بلا صوت</span></button>
+</section>
+
+</div>
+        </div>
+        <button class="fb__nav fb__nav--next" id="btn-next" type="button" aria-label="الصفحة التالية">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="fb__nav fb__nav--prev" id="btn-prev" type="button" aria-label="الصفحة السابقة" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </main>
+
+      <footer class="fb__foot">
+        <div class="fb__progress" role="progressbar" aria-label="تقدّم القراءة" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1" id="progress">
+          <span class="fb__progress-fill" id="fill"></span>
+        </div>
+        <p class="fb__count"><span id="cur">١</span> <span class="fb__sep">/</span> <span id="total">١٦</span></p>
+      </footer>
+    </div>
+
+    <p class="fb__hint" id="hint">اسحب للتقليب · أو استخدم السهمين</p>
+    <script src="assets/flipbook.js"></script>
+  </body>
+</html>

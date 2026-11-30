@@ -1,0 +1,352 @@
+/* =====================================================================
+   حكاية — أنماط صفحة الكتاب (مشتركة بين PDF وكتاب الويب)
+   الخطوة 8 من DELIVERY_PLAN.md
+
+   ⚠️ أُعيد تصميم الصفحة في 2026-09-06 بعد أول كتاب حقيقي: كانت الصفحة **مربّعة**
+   والصورة تملأها كاملة (`object-fit: cover` ⇒ قصّ)، ولوحُ النصّ شبه شفّاف **فوقها** —
+   فوجوه الشخصيات تختفي خلف الكلام، والصورة لا تُرى كاملة. التصميم الحالي يفصلهما
+   فصلًا تامًّا: **صورة مربّعة كاملة أعلى الصفحة، وشريط نصّ مصمت أسفلها**، بلا أي تراكب.
+   لذلك صارت الصفحة مستطيلة (A5 قائمة 148×210mm) لا مربّعة — وهي أيضًا أرخص مقاس
+   طباعة قياسي. الرسوم تبقى مربّعة 1:1 كما هي، فلا يحتاج أي عمل فنّي قائم إعادة توليد.
+
+   قاعدة مقاس واحدة: كل الأبعاد مشتقّة من متغيّرين اثنين لا أكثر:
+   - `--w` عرض الصفحة (= ضلع الصورة المربّعة، فهي تملأ العرض كاملًا).
+   - `--h` ارتفاع الصفحة. شريط النصّ = `--h - --w` يُحسَب تلقائيًّا.
+   `--u` يبقى أساس السلّم الطباعي ويساوي `--w` (لا يُضبط مستقلًّا).
+   - في PDF يضبطهما `print.css` (148mm × 210mm).
+   - في كتاب الويب يضبطهما جافاسكربت بالبكسل حسب المساحة المتاحة، بنفس النسبة.
+   لا قيمة px مطلقة في هذا الملف — لذلك تعمل الصفحة نفسها بأي مقاس بلا تعديل.
+
+   لوحة الألوان من `docs/style-bible.md` §2 (رملي/عاجي/فيروزي/قرميدي/ليلي/واحة).
+   ===================================================================== */
+
+.page {
+  /* ——— اللوحة ——— */
+  --sand: #f6c8a0;
+  --ivory: #f2e7d5;
+  --teal: #7ec4cf;
+  --terracotta: #e4795b;
+  --night: #4a6fa5;
+  --oasis: #8fbf7f;
+  --ink: #2f2a26;
+  --ink-soft: #6b6055;
+  --accent: #c75b3e;
+
+  /* ——— المقاس: عرض الصفحة هو أساس كل شيء، والشريط ما تبقّى بعد الصورة المربّعة ——— */
+  --u: var(--w);
+  --band: calc(var(--h) - var(--w));
+
+  /* ——— السلّم الطباعي (نِسَب من عرض الصفحة) ——— */
+  --pad: calc(var(--u) * 0.062);
+  --radius: calc(var(--u) * 0.028);
+  --text-size: calc(var(--u) * 0.0425);
+  --title-size: calc(var(--u) * 0.082);
+  --folio-size: calc(var(--u) * 0.028);
+
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'Cairo', 'Baloo Bhaijaan 2', 'Segoe UI', Tahoma, sans-serif;
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* ——————————————————————— طبقة الرسم ——————————————————————— */
+
+/* الصورة مربّعة تملأ عرض الصفحة أعلاها — مساحتها 1:1 تمامًا مثل الرسم المولَّد،
+   فـ`cover` هنا لا يقصّ شيئًا: الصورة تُرى كاملة. */
+.page__art {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--w);
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.page__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  /* يمنع سحب الصورة خارج الصفحة في المتصفح */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ——————————————————————— شريط النص (أسفل الصورة، مصمت) ——————————————————————— */
+
+.page__band {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--band);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* الحشوة السفلى تحجز مكان رقم الصفحة، فلا يتزاحم مع آخر سطر مهما طال النصّ. */
+  padding: calc(var(--band) * 0.1) var(--pad) calc(var(--band) * 0.26);
+  background: var(--ivory);
+  /* خيط رفيع يفصل الرسم عن النصّ بدل التدرّج الذي كان يغشّي الصورة */
+  border-top: calc(var(--u) * 0.004) solid rgba(199, 91, 62, 0.2);
+}
+
+.page__panel {
+  width: 100%;
+}
+
+.page__text {
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: 1.7;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* اسم الطفل مبرز في كل موضع يرد فيه */
+.name {
+  color: var(--accent);
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ——————————————————————— رقم الصفحة ——————————————————————— */
+
+.page__folio {
+  position: absolute;
+  bottom: calc(var(--u) * 0.022);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: calc(var(--u) * 0.062);
+  height: calc(var(--u) * 0.062);
+  padding: 0 calc(var(--u) * 0.016);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(199, 91, 62, 0.12);
+  color: var(--accent);
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: var(--folio-size);
+  line-height: 1;
+}
+
+/* ——————————————————————— الغلاف ——————————————————————— */
+
+/* العنوان **تحت** الرسم لا فوقه — نفس قاعدة الصفحات: لا نصّ يغطّي وجه الطفل.
+   يتميّز الغلاف بشريط رملي داكن بدل العاجي ليُقرأ غلافًا لا صفحة عادية. */
+.cover__crown {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--band);
+  padding: calc(var(--band) * 0.12) var(--pad) calc(var(--band) * 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--band) * 0.06);
+  text-align: center;
+  background: linear-gradient(to bottom, #3d5b86 0%, #34496b 100%);
+  color: #fffdf8;
+}
+
+.cover__eyebrow {
+  margin: 0;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-size: calc(var(--u) * 0.026);
+  font-weight: 700;
+  letter-spacing: calc(var(--u) * 0.004);
+  color: var(--sand);
+  opacity: 0.95;
+}
+
+/* شعار حكاية المعتمد (رقم 11) — شارة عاجية في زاوية الرسم العليا، بعيدًا عن وجه الطفل. */
+.cover__logo {
+  position: absolute;
+  top: calc(var(--pad) * 0.7);
+  right: calc(var(--pad) * 0.7);
+  width: calc(var(--u) * 0.25);
+  padding: calc(var(--u) * 0.014) calc(var(--u) * 0.02);
+  border-radius: calc(var(--radius) * 1.2);
+  background: rgba(255, 253, 248, 0.93);
+  box-shadow: 0 calc(var(--u) * 0.004) calc(var(--u) * 0.018) rgba(20, 30, 50, 0.18);
+  line-height: 0;
+  z-index: 2;
+}
+
+.cover__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover__title {
+  margin: 0;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-size: var(--title-size);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.cover__rule {
+  width: calc(var(--u) * 0.16);
+  height: calc(var(--u) * 0.005);
+  border-radius: 999px;
+  background: var(--sand);
+  opacity: 0.9;
+}
+
+.cover__byline {
+  margin: 0;
+  font-size: calc(var(--u) * 0.03);
+  font-weight: 600;
+  color: #fffdf8;
+}
+
+.cover__byline .name {
+  color: var(--sand);
+}
+
+/* ——————————————————————— صفحات الورق (إهداء / ختام) ——————————————————————— */
+
+.page--paper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--pad) * 1.4);
+  background:
+    radial-gradient(circle at 50% 22%, rgba(246, 200, 160, 0.4) 0%, rgba(246, 200, 160, 0) 58%),
+    var(--ivory);
+}
+
+.paper__frame {
+  width: 100%;
+  height: 100%;
+  border: calc(var(--u) * 0.0035) solid rgba(199, 91, 62, 0.24);
+  border-radius: var(--radius);
+  padding: calc(var(--pad) * 1.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.03);
+  text-align: center;
+}
+
+.paper__mark {
+  font-size: calc(var(--u) * 0.07);
+  line-height: 1;
+  color: var(--terracotta);
+}
+
+.paper__label {
+  margin: 0;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-size: calc(var(--u) * 0.032);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.paper__text {
+  margin: 0;
+  font-size: calc(var(--u) * 0.05);
+  line-height: 1.95;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 86%;
+}
+
+.paper__meta {
+  margin: 0;
+  font-size: calc(var(--u) * 0.026);
+  color: var(--ink-soft);
+}
+
+.paper__seal {
+  margin-top: auto;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-size: calc(var(--u) * 0.026);
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: calc(var(--u) * 0.002);
+  line-height: 0;
+}
+
+.paper__seal img {
+  display: block;
+  width: calc(var(--u) * 0.2);
+  height: auto;
+}
+
+/* ——————————————————————— العلامة المائية (وضع العينة) ——————————————————————— */
+
+.page__watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  opacity: 0.5;
+}
+
+.page__watermark::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.14) 0,
+    rgba(255, 255, 255, 0.14) calc(var(--u) * 0.006),
+    rgba(255, 255, 255, 0) calc(var(--u) * 0.006),
+    rgba(255, 255, 255, 0) calc(var(--u) * 0.05)
+  );
+}
+
+.page__watermark span {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%) rotate(-30deg);
+  white-space: nowrap;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: calc(var(--u) * 0.075);
+  color: rgba(255, 255, 255, 0.62);
+  text-shadow: 0 0 calc(var(--u) * 0.01) rgba(47, 42, 38, 0.35);
+  letter-spacing: calc(var(--u) * 0.006);
+}
+
+.page__watermark span:nth-child(2) {
+  top: 18%;
+  font-size: calc(var(--u) * 0.045);
+  opacity: 0.75;
+}
+
+.page__watermark span:nth-child(3) {
+  top: 82%;
+  font-size: calc(var(--u) * 0.045);
+  opacity: 0.75;
+}
+
+/* درع شفاف يمنع الضغط المطوّل/السحب على الصورة في وضع الحماية */
+.page__shield {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: transparent;
+}

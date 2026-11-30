@@ -1,0 +1,101 @@
+/* الإضافات الثنائية فوق أنماط القالب الأصلية المشتركة بين الطباعة والويب. */
+.cover__crown {
+  gap: calc(var(--band) * 0.022);
+}
+
+.cover__title-en {
+  margin: 0;
+  font-family: 'Baloo Bhaijaan 2', 'Cairo', sans-serif;
+  font-size: calc(var(--u) * 0.047);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.cover__byline {
+  direction: rtl;
+  font-size: calc(var(--u) * 0.027);
+  line-height: 1.3;
+}
+
+.cover__byline > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.cover__byline > span[lang="en"] {
+  font-size: 0.86em;
+  opacity: 0.9;
+}
+
+.page__panel {
+  display: grid;
+  gap: calc(var(--u) * 0.019);
+}
+
+.page__text {
+  line-height: 1.5;
+}
+
+.page__text--en {
+  font-size: calc(var(--u) * 0.035);
+  line-height: 1.48;
+}
+
+.vw {
+  background-color: color-mix(in srgb, currentColor 7%, #fff);
+  border-radius: calc(var(--u) * 0.01081);
+  padding-inline: calc(var(--u) * 0.0054);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nw { white-space: nowrap; }
+.vw + .pn { margin-inline-start: calc(var(--u) * -0.00372); }
+.pn + .vw { margin-inline-start: calc(var(--u) * -0.00236); }
+
+.paper__frame { direction: rtl; }
+
+.paper__copy {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 0.022);
+  width: 100%;
+}
+
+.paper__text--en {
+  font-size: calc(var(--u) * 0.039);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.page--glossary .paper__frame {
+  gap: calc(var(--u) * 0.017);
+  padding: calc(var(--pad) * 0.75);
+}
+
+.paper__words {
+  width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(12, auto);
+  gap: calc(var(--u) * 0.012) calc(var(--u) * 0.028);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(var(--u) * 0.0275);
+  line-height: 1.65;
+}
+
+.paper__words li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 0.007);
+  padding-block: calc(var(--u) * 0.008);
+  border-bottom: 1px solid rgba(199, 91, 62, 0.15);
+}
+
+/* صفحة الكلمات ممتلئة؛ الشعار فيها أصغر حتى لا يفيض الإطار. */
+.page--glossary .paper__seal img { width: calc(var(--u) * 0.1); }
+.page--glossary .paper__mark { font-size: calc(var(--u) * 0.045); }

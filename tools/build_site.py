@@ -47,6 +47,31 @@ def demo(href, icon, title, desc, cta='جرّبه'):
     return (f'<a class="demo" href="{e(href)}"{tgt}><span class="di" aria-hidden="true">{icon}</span>'
             f'<b>{e(title)}</b><span>{e(desc)}</span><em>{e(cta)} ←</em></a>')
 
+# ---------- قصص «حكاية» (الكتب نفسها في hikayah/<slug>/، والأغلفة المصغّرة في media/hikayah-<slug>.jpg) ----------
+HIKAYAH_LABEL = 'قصة حكاية مخصصة لطفل'
+HIKAYAH_STORIES = [
+  # (slug, الرابط, العنوان, اللغة, الوصف)
+  ('noor', 'noor/', 'نور والبذرة الصغيرة', 'ثنائية: عربي + إنجليزي',
+   'نفس القصة بالعربي ومعها كلمات وجمل إنجليزية بسيطة يتعلمها الطفل، عن الصبر والعناية.'),
+  ('jana', 'jana/', 'جنى ومصباح الحكايات', 'عربي',
+   'الشجاعة مو إن الخوف يختفي، الشجاعة إن جنى تسأل وتتعلم وتطلب المساعدة.'),
+  ('ayaan-rayyan', 'ayaan-rayyan/', 'Ayaan and Rayyan: The Everyday Champions', 'إنجليزي',
+   'قصة لأخوين أبطالها الاثنين: وقت للعب والتعلم والراحة، والاستمرار خطوة خطوة.'),
+  ('rayan', 'https://rayan6.netlify.app', 'ريان وفكرته الخاصة', 'عربي',
+   'الثقة بالنفس وتقبّل الاختلاف: لكل واحد طريقته المميزة في الابتكار.'),
+]
+
+def story_card(slug, href, title, lang, desc):
+    ext = href.startswith('http')
+    tgt = ' target="_blank" rel="noopener"' if ext else ''
+    order = e(wa(HIKAYAH_LABEL, f' — مثل قصة {title}'))
+    return (f'<article class="story"><a class="sc" href="{e(href)}"{tgt}>'
+            f'<img loading="lazy" src="../media/hikayah-{slug}.jpg" alt="غلاف قصة {e(title)}" width="520" height="520">'
+            f'<span class="lang">{e(lang)}</span></a>'
+            f'<div class="sb"><h3 dir="auto">{e(title)}</h3><p>{e(desc)}</p>'
+            f'<div class="sa"><a class="btn ghost" href="{e(href)}"{tgt}>📖 افتح القصة</a>'
+            f'<a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب قصة مثلها</a></div></div></article>')
+
 # ---------- الخدمات ----------
 # label لازم يطابق SITE_SERVICES في D:\Projects\Dhiaa\app\src\site-requests.js
 SERVICES = [
@@ -150,9 +175,9 @@ SERVICES = [
        h1='«حكاية»: قصة مصوّرة يكون فيها الطفل هو البطل',
        short='قصة مصوّرة مخصصة للطفل، هو بطلها باسمه وشكله، وفيها قيمة تربوية. للأهالي والروضات والمدارس.',
        meta='«حكاية» من علي وليشو: قصة مصوّرة مخصصة يكون فيها الطفل البطل باسمه وشكله، هدية من الأهل أو لكل أطفال الروضة والمدرسة، مع نسخة تتصفحها وتسمعها من الجوال.',
-       examples_title='نماذج من «حكاية»',
-       examples=lambda: '<figure class="img"><img loading="lazy" src="../media/hikayah-covers.jpg" alt="أغلفة قصص حكاية" width="1000" height="948"></figure>'
-          '<div class="demos">' + demo('https://rayan6.netlify.app', '📖', 'قصة ريان كاملة', 'تتصفحها وتسمعها من الجوال.', 'افتحها') + '</div>',
+       examples_title='قصص «حكاية» كاملة: افتحها واسمعها',
+       examples=lambda: '<p class="h2sub">كل قصة تتصفحها من الجوال، وكل صفحة فيها زر «استمع» يقرا القصة للطفل.</p>'
+          '<div class="stories">' + ''.join(story_card(*x) for x in HIKAYAH_STORIES) + '</div>',
        bullets=['قصة مخصصة للطفل باسمه وشكله، وهو بطلها', 'هدية من الأهل لطفلهم، أو قصة لكل طفل في الروضة أو المدرسة', 'قيمة تربوية: النظام، المشاركة، الصدق، الثقة بالنفس، أول يوم بالروضة أو المدرسة',
                 'نسخة تتصفحها وتسمعها من الجوال', 'ملف جاهز للطباعة'],
        faq=[('لمين الخدمة؟', 'للأهالي اللي يبون قصة لطفلهم، وللروضات والحضانات والمدارس اللي تبي قصة لكل طفل في الفصل.'),

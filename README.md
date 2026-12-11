@@ -3,8 +3,9 @@
 https://allawi951.github.io/leesho/ — GitHub Pages من فرع main (أي push = نشر مباشر).
 
 ## البنية
-- `index.html` (الرئيسية) و`<خدمة>/index.html` (motion, editing, websites, apps, games, ai, hikayah) و`sitemap.xml` و`assets/search-index.js`
+- `index.html` (الرئيسية) و`<خدمة>/index.html` (motion, editing, websites, apps, games, ai) و`sitemap.xml` و`assets/search-index.js`
   **مولّدة** من `tools/build_site.py`: عدّل هناك ثم شغّل `python tools/build_site.py`.
+- تصميم الاستوديو المشترك: `tools/studio-header.html` و`tools/studio-footer.html` و`assets/studio.css` و`assets/studio-sections.css`. صفحة حكاية مستقلة؛ عملية البناء لا تعدّل `hikayah/index.html`. أغلفة المحتوى والنماذج التفاعلية تحتفظ بهويتها.
 - `episodes.js`: روابط الحلقات (مهام النشر تضيف هنا، الأحدث أولًا). الرابط المباشر `#<id>`، والبحث `?q=`.
 - `blog/`: المدونة (مقال لكل حلقة). مقال جديد: انسخ مجلد مقال، عدّل `blog/posts.json`، ثم شغّل البناء (يدخل البحث وsitemap).
 - `games/`, `apps/` (نماذج)، `demos/perfume` و`demos/landing` (علامات خيالية، noindex وخارج sitemap).

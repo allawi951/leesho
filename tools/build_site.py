@@ -2,7 +2,7 @@
 # التشغيل:  python tools/build_site.py   (من جذر المستودع). يعيد كتابة: index.html, <خدمة>/index.html, sitemap.xml, assets/search-index.js
 # episodes.js ما يلمسه (تحدّثه مهام نشر الحلقات) — الرئيسية تقراه وقت التشغيل.
 # blog/posts.json (إن وجد) يدخل في البحث وفي sitemap وفي «آخر المقالات».
-import json, html, urllib.parse, pathlib, datetime
+import json, html, urllib.parse, pathlib, datetime, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://allawi951.github.io/leesho/'
@@ -273,24 +273,71 @@ BUSINESS = {
        **({'price': '99', 'priceCurrency': 'SAR'} if s.get('prices') else {})} for s in SERVICES]},
 }
 
+# ---------- هوية الاستوديو المشتركة ----------
+def studio_header(depth=0, area='home', inquiry=None):
+    up = '../' * depth
+    links = ([(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', False),
+              (up + '#about', 'عنّا', False), (up + '#search', 'بحث', False)]
+              if area == 'home' else
+             [(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', area == 'service'),
+              (up + 'blog/', 'المدونة', area == 'blog'), (up + 'episodes/', 'الحلقات', area == 'episodes')])
+    nav = '<nav aria-label="استكشف الاستوديو">' + ''.join(
+        f'<a href="{e(url)}"{" aria-current=page" if current else ""}>{e(name)}</a>'
+        for url, name, current in links) + '</nav>'
+    tpl = (ROOT / 'tools' / 'studio-header.html').read_text(encoding='utf-8')
+    return tpl.replace('{{up}}', up or './').replace('{{nav}}', nav).replace('{{general}}', e(inquiry or wa(OTHER_LABEL)))
+
+def studio_footer(depth=0):
+    tpl = (ROOT / 'tools' / 'studio-footer.html').read_text(encoding='utf-8')
+    return tpl.replace('{{up}}', '../' * depth or './').replace('{{general}}', e(wa(OTHER_LABEL)))
+
+def studio_chrome(h, depth=0, mode=''):
+    up = '../' * depth
+    h = h.replace('content="#1d1f24"', 'content="#F7F5F0"')
+    h = h.replace('property="og:site_name" content="علي وليشو"', 'property="og:site_name" content="استوديو ليشو"')
+    h = h.replace('assets/og.jpg', 'assets/leesho-studio-og.jpg')
+    h = h.replace('<link rel="icon" href="' + up + 'assets/logo.png">', '<link rel="icon" type="image/png" href="' + up + 'assets/leesho-studio-logo-02.png">')
+    h = h.replace('<link rel="apple-touch-icon" href="' + up + 'assets/logo.png">', '')
+    h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
+    more = f'<link rel="stylesheet" href="{up}assets/studio-sections.css">\n' if mode else ''
+    return h.replace('</head>\n<body>', f'<link rel="stylesheet" href="{up}assets/studio.css">\n{more}</head>\n<body class="studio{mode}">', 1)
+
+def studio_blog_pages():
+    # Blog/post bodies are authored HTML. Retheme only the shared chrome, once per old page.
+    for path in sorted((ROOT / 'blog').rglob('index.html')):
+        d = len(path.relative_to(ROOT).parts) - 1
+        page = path.read_text(encoding='utf-8')
+        if '<body class="studio studio-inner studio-blog">' in page:
+            # Refresh the shared nav/footer so authored posts follow future brand updates.
+            page = re.sub(r'<header class="studio-header">.*?</header>', lambda _: studio_header(d, 'blog').rstrip(), page, count=1, flags=re.S)
+            page = re.sub(r'<footer class="studio-footer">.*?</footer>', lambda _: studio_footer(d).rstrip(), page, count=1, flags=re.S)
+        elif '<body>' in page and '<header class="site-head">' in page:
+            page = studio_chrome(page, d, ' studio-inner studio-blog')
+            page = re.sub(r'<header class="site-head">.*?</header>', lambda _: studio_header(d, 'blog').rstrip(), page, count=1, flags=re.S)
+            page = re.sub(r'<footer class="site-foot">.*?</footer>', lambda _: studio_footer(d).rstrip(), page, count=1, flags=re.S)
+        else:
+            continue
+        path.write_text(page, encoding='utf-8', newline='\n')
+
 # ---------- صفحة خدمة ----------
 def service_page(s):
     url = SITE + s['slug'] + '/'
     ld = [{'@context': 'https://schema.org', '@type': 'Service', 'name': s['title'], 'description': s['meta'], 'url': url,
            'serviceType': s['title'], 'areaServed': {'@type': 'Country', 'name': 'Saudi Arabia'},
-           'provider': {'@id': SITE + '#business', '@type': 'ProfessionalService', 'name': 'علي وليشو', 'url': SITE},
+           'provider': {'@id': SITE + '#business', '@type': 'ProfessionalService', 'name': 'استوديو ليشو', 'url': SITE},
            **({'offers': [{'@type': 'Offer', 'name': n, 'price': p.split(' ')[0].replace(',', ''), 'priceCurrency': 'SAR'} for n, p, _ in MOTION_PRICES]} if s.get('prices') else {})},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-              {'@type': 'ListItem', 'position': 1, 'name': 'علي وليشو', 'item': SITE},
+              {'@type': 'ListItem', 'position': 1, 'name': 'استوديو ليشو', 'item': SITE},
               {'@type': 'ListItem', 'position': 2, 'name': s['title'], 'item': url}]},
           faq_ld(s['faq'])]
     order = e(wa(s['label']))
     others = ''.join(f'<a href="../{o["slug"]}/">{o["icon"]} {e(o["title"])}</a>' for o in SERVICES if o is not s)
-    body = f'''{topbar(1, s['slug'])}
-<main class="wrap">
+    body = f'''<a class="skip" href="#main">انتقل إلى المحتوى</a>
+{studio_header(1, 'service', wa(s['label']))}
+<main id="main" class="wrap">
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a> ‹ <span>{e(s['title'])}</span></nav>
   <section class="hero">
-    <div class="ic" aria-hidden="true">{s['icon']}</div>
+    <span class="studio-kicker">خدمات الاستوديو</span>
     <h1>{e(s['h1'])}</h1>
     <p class="sub">{e(s['short'])}</p>
     <a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب {e(s['label'])} عبر واتساب</a>
@@ -303,13 +350,13 @@ def service_page(s):
   <section class="faq"><h2>أسئلة <span>تتكرر</span></h2>{faq_html(s['faq'])}</section>
   <section><h2>خدمات ثانية</h2><div class="chips">{others}</div></section>
 </main>
-{footer(1)}
+{studio_footer(1)}
 </body>
 </html>
 '''
     out = ROOT / s['slug'] / 'index.html'
     out.parent.mkdir(exist_ok=True)
-    out.write_text(head(f'{s["title"]} — علي وليشو', s['meta'], s['slug'] + '/', ld, depth=1) + body, encoding='utf-8', newline='\n')
+    out.write_text(studio_chrome(head(f'{s["title"]} — استوديو ليشو', s['meta'], s['slug'] + '/', ld, depth=1), 1, ' studio-inner') + body, encoding='utf-8', newline='\n')
 
 # ---------- صفحة الحلقات (من tools/videos.json — حدّثه بـ python tools/fetch_videos.py) ----------
 def episodes_page():
@@ -340,25 +387,26 @@ def episodes_page():
               {'@type': 'ListItem', 'position': 1, 'name': 'علي وليشو', 'item': SITE},
               {'@type': 'ListItem', 'position': 2, 'name': 'الحلقات', 'item': SITE + 'episodes/'}]}]
     order = e(wa('مونتاج فيديو', ' — صفحة الحلقات'))
-    body = f'''{topbar(1, 'episodes')}
-<main class="wrap">
+    body = f'''<a class="skip" href="#main">انتقل إلى المحتوى</a>
+{studio_header(1, 'episodes')}
+<main id="main" class="wrap">
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a> ‹ <span>الحلقات</span></nav>
-  <section class="hero"><div class="ic" aria-hidden="true">📺</div><h1>حلقات <span>علي وليشو</span> و<span>عالم ليشو</span></h1>
+  <section class="hero"><span class="studio-kicker">فهرس القنوات</span><h1>حلقات <span>علي وليشو</span> و<span>عالم ليشو</span></h1>
     <p class="sub">كل حلقات القناتين في مكان واحد. اضغط الحلقة وتفتح لك في يوتيوب.</p>
     <div class="chips"><a href="#ali">علي وليشو</a><a href="#job">ليشو يدوّر وظيفة</a><a href="#world">عالم ليشو</a><a href="../#links">روابط وبرومتات الحلقات</a></div></section>
   {''.join(secs)}
   <section class="card"><h2>تبي <span>فيديو مثلها</span>؟</h2><p class="center">المونتاج والموشن في الحلقات كله من شغلنا، ونقدر نسوي لك مثله لقناتك أو نشاطك.</p>
     <p class="center"><a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب مونتاج عبر واتساب</a></p></section>
 </main>
-{footer(1)}
+{studio_footer(1)}
 </body>
 </html>
 '''
     out = ROOT / 'episodes' / 'index.html'
     out.parent.mkdir(exist_ok=True)
-    out.write_text(head('حلقات علي وليشو وعالم ليشو — علي وليشو',
+    out.write_text(studio_chrome(head('حلقات علي وليشو وعالم ليشو — علي وليشو',
                         'كل حلقات قناة علي وليشو وقناة عالم ليشو على يوتيوب: قصص حقيقية، سرقات، أفلام، سلسلة ليشو يدوّر وظيفة، ومغامرات عالم ليشو.',
-                        'episodes/', ld, depth=1) + body, encoding='utf-8', newline='\n')
+                        'episodes/', ld, depth=1), 1, ' studio-inner studio-episodes') + body, encoding='utf-8', newline='\n')
 
 # ---------- فهرس البحث (خدمات + نماذج + مقالات) ----------
 DEMOS = [
@@ -442,16 +490,9 @@ def home():
     ld = [studio, faq_ld(FAQ_HOME), {'@context': 'https://schema.org', '@type': 'WebSite',
           'name': 'استوديو ليشو', 'alternateName': ['LEESHO STUDIO', 'علي وليشو'], 'url': SITE, 'inLanguage': 'ar',
           'potentialAction': {'@type': 'SearchAction', 'target': SITE + '?q={search_term_string}', 'query-input': 'required name=search_term_string'}}]
-    h = head(title, desc, '', ld, depth=0)
-    h = h.replace('content="#1d1f24"', 'content="#F7F5F0"')
-    h = h.replace('property="og:site_name" content="علي وليشو"', 'property="og:site_name" content="استوديو ليشو"')
-    h = h.replace('assets/og.jpg', 'assets/leesho-studio-og.jpg')
-    h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
-    h = h.replace('<link rel="icon" href="assets/logo.png">', '<link rel="icon" type="image/png" href="assets/leesho-studio-logo-02.png">')
-    h = h.replace('<link rel="apple-touch-icon" href="assets/logo.png">\n', '')
-    h = h.replace('</head>\n<body>', '<link rel="stylesheet" href="assets/studio.css">\n</head>\n<body class="studio">')
+    h = studio_chrome(head(title, desc, '', ld, depth=0))
     body = (ROOT / 'tools' / 'studio-home.html').read_text(encoding='utf-8')
-    for key, value in {'general': e(wa(OTHER_LABEL)), 'motion': e(wa('موشن جرافيك')), 'prices': prices_html(), 'faq': faq_html(FAQ_HOME)}.items():
+    for key, value in {'header': studio_header(), 'footer': studio_footer(), 'general': e(wa(OTHER_LABEL)), 'motion': e(wa('موشن جرافيك')), 'prices': prices_html(), 'faq': faq_html(FAQ_HOME)}.items():
         body = body.replace('{{' + key + '}}', value)
     tail = '<script src="assets/search-index.js"></script>\n<script src="episodes.js"></script>\n' + EPISODES_SCRIPT + '\n</body>\n</html>\n'
     (ROOT / 'index.html').write_text(h + body + tail, encoding='utf-8', newline='\n')
@@ -467,6 +508,8 @@ def sitemap():
     return urls
 
 if __name__ == '__main__':
-    for s in SERVICES: service_page(s)
-    episodes_page(); search_index(); home(); urls = sitemap()
+    # Hikayah owns its own independently branded, checked-in landing page.
+    for s in SERVICES:
+        if s['slug'] != 'hikayah': service_page(s)
+    episodes_page(); studio_blog_pages(); search_index(); home(); urls = sitemap()
     print('built', len(SERVICES), 'service pages;', len(POSTS), 'posts;', len(urls), 'sitemap urls')

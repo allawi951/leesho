@@ -435,68 +435,26 @@ document.addEventListener('click',e=>{
 </script>'''
 
 def home():
-    cards = []
-    for s in SERVICES:
-        price = ('<p class="from">من <b>99 ريال</b> <s>250</s> · عرض التأسيس</p>' if s.get('prices') else '')
-        cards.append(f'''<article class="svc" id="svc-{s['slug']}">
-<a class="cover" href="{s['slug']}/"><span class="ic" aria-hidden="true">{s['icon']}</span><h3>{e(s['title'])}</h3></a>
-<p>{e(s['short'])}</p>{price}
-<div class="acts"><a class="btn ghost" href="{s['slug']}/">شوف الأمثلة</a><a class="btn wa" href="{e(wa(s['label']))}" target="_blank" rel="noopener" data-svc="{s['slug']}">اطلب واتساب</a></div>
-</article>''')
-    cards.append(f'''<article class="svc" id="svc-other"><div class="cover"><span class="ic" aria-hidden="true">💡</span><h3>عندك فكرة ثانية؟</h3></div>
-<p>أي شي ينسوى بأدوات الذكاء الاصطناعي والبرمجة والتصميم: اكتب لنا فكرتك ونشوف كيف نسويها لك.</p>
-<div class="acts"><a class="btn wa" href="{e(wa(OTHER_LABEL))}" target="_blank" rel="noopener" data-svc="other">اكتب طلبك واتساب</a></div></article>''')
-    featured = ''.join([
-        demo('games/order-rush/', '🍔', 'لعبة ركّب الطلب', 'جهّز طلبات الزباين قبل ما يعصبون!', 'العب'),
-        demo('apps/dashboard/', '📊', 'لوحة المبيعات والمصروفات', 'تقويم يومي بالإيرادات والمصروفات.'),
-        demo('demos/perfume/', '🧴', 'متجر عطورات ليشو', 'متجر فاخر بحركة وسلة.'),
-        demo('motion/', '🎬', 'إعلانات الموشن', '7 إعلانات في دقيقة، والجاسوس، وبرجر ليشو.', 'شوفها'),
-        demo('episodes/', '📺', 'حلقات علي وليشو وعالم ليشو', 'كل حلقات القناتين في مكان واحد.', 'شوفها'),
-    ])
-    latest = ''
-    if POSTS:
-        latest = '<section id="blog"><h2>آخر <span>المقالات</span></h2><div class="demos">' + ''.join(
-            demo(f'blog/{p["slug"]}/', '📰', p['title'], p.get('description', ''), 'اقرأ') for p in POSTS[:3]) + \
-            '</div><p class="center"><a class="btn ghost" href="blog/">كل المقالات</a></p></section>'
-    ld = [BUSINESS, faq_ld(FAQ_HOME), {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'علي وليشو', 'url': SITE, 'inLanguage': 'ar',
+    title = 'استوديو ليشو | موشن جرافيك وتصميم مواقع وتطبيقات'
+    desc = 'استوديو ليشو لخدمات الموشن جرافيك والمونتاج وتصميم المواقع والمتاجر وتطوير تطبيقات الويب في السعودية. شاهد نماذج الأعمال وناقش مشروعك على واتساب.'
+    studio = {**BUSINESS, 'name': 'استوديو ليشو', 'alternateName': ['LEESHO STUDIO', 'علي وليشو'], 'image': SITE + 'assets/leesho-studio-og.jpg', 'description': desc}
+    studio.pop("logo", None)
+    ld = [studio, faq_ld(FAQ_HOME), {'@context': 'https://schema.org', '@type': 'WebSite',
+          'name': 'استوديو ليشو', 'alternateName': ['LEESHO STUDIO', 'علي وليشو'], 'url': SITE, 'inLanguage': 'ar',
           'potentialAction': {'@type': 'SearchAction', 'target': SITE + '?q={search_term_string}', 'query-input': 'required name=search_term_string'}}]
-    title = 'علي وليشو — موشن جرافيك، مونتاج، مواقع، تطبيقات، ألعاب وحلول ذكاء اصطناعي'
-    desc = 'اطلب موشن جرافيك لإعلانك من 99 ريال، أو مونتاج فيديو، أو موقع ومتجر، أو تطبيق، أو لعبة لمطعمك، أو حلول ذكاء اصطناعي. شوف الأمثلة واضغط الخدمة وكمّل طلبك مع ضياء على الواتساب.'
-    body = f'''{topbar(0)}
-<main class="wrap">
-  <div class="search top-search" role="search">
-    <input id="q" type="search" placeholder="🔍 ابحث عن خدمة، نموذج، مقال، أو حلقة (مثل: موقع، لعبة، إكسل)" autocomplete="off" aria-label="ابحث في الموقع">
-    <div id="results" class="results" hidden></div>
-  </div>
-  <section class="hero">
-    <img class="logo" src="assets/logo.png" alt="شعار علي وليشو" width="96" height="96">
-    <img class="wm" src="assets/wordmark.png" alt="علي وليشو" width="200" height="67">
-    <h1>موشن جرافيك، مونتاج، مواقع، تطبيقات، ألعاب، و<span>حلول ذكاء اصطناعي</span> لشغلك</h1>
-    <p class="sub">شوف الأمثلة، واضغط الخدمة اللي تبيها. يفتح لك الواتساب برسالة جاهزة لضياء، مساعدة علي، وهي تكمل معك.</p>
-  </section>
-  <section id="services"><h2>وش <span>نسوي لك؟</span></h2><div class="grid">{''.join(cards)}</div></section>
-  <section class="card hl" id="prices"><h2>أسعار الموشن جرافيك <span>(عرض التأسيس)</span></h2>{prices_html()}
-    <p class="center"><a class="btn wa" href="{e(wa('موشن جرافيك'))}" target="_blank" rel="noopener">اطلب إعلانك</a></p></section>
-  <section id="try"><h2>جرّب <span>بنفسك</span></h2><p class="h2sub">نماذج تشتغل فعليًا من جوالك.</p><div class="demos">{featured}</div></section>
-  <section id="how"><h2>كيف <span>أطلب؟</span></h2><ol class="steps"><li>اضغط زر الخدمة، ويفتح الواتساب برسالة جاهزة. أرسلها.</li><li>ضياء ترد عليك وتسألك عن طلبك سؤال سؤال.</li><li>علي يرسل لك العرض ويبدأ الشغل بعد موافقتك.</li></ol></section>
-  {latest}
-  <section id="faq" class="faq"><h2>أسئلة <span>تتكرر</span></h2>{faq_html(FAQ_HOME)}</section>
-  <section id="links" class="links">
-    <h2>كل <span>الروابط والبرومتات</span> اللي نذكرها في الحلقات</h2>
-    <p class="h2sub">دوّر على حلقتك من البحث فوق، وانسخ اللي تبيه بضغطة.</p>
-    <div class="tip">تبي الرابط على طول؟ أرسل كلمة <b>«ليشو»</b> في إنستقرام (خاص أو تعليق) ونرسل لك الرابط في الخاص.</div>
-    <div class="count" id="count"></div>
-    <div id="list"></div>
-  </section>
-</main>
-{footer(0)}
-<script src="assets/search-index.js"></script>
-<script src="episodes.js"></script>
-{EPISODES_SCRIPT}
-</body>
-</html>
-'''
-    (ROOT / 'index.html').write_text(head(title, desc, '', ld, depth=0) + body, encoding='utf-8', newline='\n')
+    h = head(title, desc, '', ld, depth=0)
+    h = h.replace('content="#1d1f24"', 'content="#F7F5F0"')
+    h = h.replace('property="og:site_name" content="علي وليشو"', 'property="og:site_name" content="استوديو ليشو"')
+    h = h.replace('assets/og.jpg', 'assets/leesho-studio-og.jpg')
+    h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
+    h = h.replace('<link rel="icon" href="assets/logo.png">', '')
+    h = h.replace('<link rel="apple-touch-icon" href="assets/logo.png">\n', '')
+    h = h.replace('</head>\n<body>', '<link rel="stylesheet" href="assets/studio.css">\n</head>\n<body class="studio">')
+    body = (ROOT / 'tools' / 'studio-home.html').read_text(encoding='utf-8')
+    for key, value in {'general': e(wa(OTHER_LABEL)), 'motion': e(wa('موشن جرافيك')), 'prices': prices_html(), 'faq': faq_html(FAQ_HOME)}.items():
+        body = body.replace('{{' + key + '}}', value)
+    tail = '<script src="assets/search-index.js"></script>\n<script src="episodes.js"></script>\n' + EPISODES_SCRIPT + '\n</body>\n</html>\n'
+    (ROOT / 'index.html').write_text(h + body + tail, encoding='utf-8', newline='\n')
 
 def sitemap():
     urls = [''] + [s['slug'] + '/' for s in SERVICES] + [u for u, *_ in DEMOS if (ROOT / u).exists() and not u.startswith('demos/')]  # علامات خيالية: noindex وما تدخل sitemap

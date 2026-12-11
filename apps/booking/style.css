@@ -59,7 +59,7 @@ button{cursor:pointer}
 .svc .dur{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--ink3);margin-top:2px}
 .svc .pr{text-align:end;font-weight:800;font-size:18px;white-space:nowrap}
 .svc .pr small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
-.svc .tagx{position:absolute;top:-9px;inset-inline-end:14px;background:var(--warn);color:#fff;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:6px}
+.svc .tagx{position:absolute;top:-9px;inset-inline-end:14px;background:#905200;color:#fff;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:6px}
 
 .strip-wrap{margin:0 -16px 12px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .strip-wrap::-webkit-scrollbar{display:none}

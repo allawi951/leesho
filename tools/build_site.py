@@ -277,7 +277,7 @@ BUSINESS = {
 def studio_header(depth=0, area='home', inquiry=None):
     up = '../' * depth
     links = ([(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', False),
-              (up + '#about', 'عنّا', False), (up + '#search', 'بحث', False)]
+              (up + 'hikayah/', 'حكاية', False), (up + '#about', 'عنّا', False), (up + '#search', 'بحث', False)]
               if area == 'home' else
              [(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', area == 'service'),
               (up + 'blog/', 'المدونة', area == 'blog'), (up + 'episodes/', 'الحلقات', area == 'episodes')])

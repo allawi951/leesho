@@ -22,3 +22,6 @@ body.studio{--paper:#F7F5F0;--ink:#172625;--teal:#125649;--copper:#B46D49;--mute
 .studio .studio-footer .identity .studio-mark img{position:static;transform:none;width:100%;height:auto;margin:-5px 0 0}
 .studio .studio-footer .identity>span:nth-child(2){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 @media(max-width:680px){.studio .identity .studio-mark{width:37px;height:37px}.studio .studio-footer .identity .studio-mark{width:136px;height:auto}}
+
+.studio .studio-project{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#f1ebe9;border:1px solid #e2d9dc;border-inline-start:3px solid #602447;border-radius:8px;margin:0 0 42px;padding:18px 21px}.studio .studio-project h2{margin:4px 0 3px;text-align:start;color:#602447;font-size:clamp(22px,2.3vw,31px);line-height:1.25}.studio .studio-project p{margin:0;color:var(--muted);font-size:14px}.studio .studio-project .eyebrow{color:#602447}.studio .studio-project .cta{white-space:nowrap}
+@media(max-width:540px){.studio .studio-project{flex-direction:column;align-items:start;margin-bottom:26px;padding:15px;gap:12px}.studio .mast nav{gap:7px}}

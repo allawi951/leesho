@@ -438,7 +438,7 @@ def home():
     title = 'استوديو ليشو | موشن جرافيك وتصميم مواقع وتطبيقات'
     desc = 'استوديو ليشو لخدمات الموشن جرافيك والمونتاج وتصميم المواقع والمتاجر وتطوير تطبيقات الويب في السعودية. شاهد نماذج الأعمال وناقش مشروعك على واتساب.'
     studio = {**BUSINESS, 'name': 'استوديو ليشو', 'alternateName': ['LEESHO STUDIO', 'علي وليشو'], 'image': SITE + 'assets/leesho-studio-og.jpg', 'description': desc}
-    studio.pop("logo", None)
+    studio["logo"] = SITE + "assets/leesho-studio-logo-02.png"
     ld = [studio, faq_ld(FAQ_HOME), {'@context': 'https://schema.org', '@type': 'WebSite',
           'name': 'استوديو ليشو', 'alternateName': ['LEESHO STUDIO', 'علي وليشو'], 'url': SITE, 'inLanguage': 'ar',
           'potentialAction': {'@type': 'SearchAction', 'target': SITE + '?q={search_term_string}', 'query-input': 'required name=search_term_string'}}]
@@ -447,7 +447,7 @@ def home():
     h = h.replace('property="og:site_name" content="علي وليشو"', 'property="og:site_name" content="استوديو ليشو"')
     h = h.replace('assets/og.jpg', 'assets/leesho-studio-og.jpg')
     h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
-    h = h.replace('<link rel="icon" href="assets/logo.png">', '')
+    h = h.replace('<link rel="icon" href="assets/logo.png">', '<link rel="icon" type="image/png" href="assets/leesho-studio-logo-02.png">')
     h = h.replace('<link rel="apple-touch-icon" href="assets/logo.png">\n', '')
     h = h.replace('</head>\n<body>', '<link rel="stylesheet" href="assets/studio.css">\n</head>\n<body class="studio">')
     body = (ROOT / 'tools' / 'studio-home.html').read_text(encoding='utf-8')

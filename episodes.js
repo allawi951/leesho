@@ -7,6 +7,7 @@ window.EPISODES = [
     id: "gravity-zero",
     title: "صنعت لعبة عالم مفتوح تشتغل على متصفح الجوال باستخدام ChatGPT Astra 6.3 🤯",
     date: "2026-12-15",
+    watch: "https://youtube.com/shorts/xLcn2cANs-g",
     keywords: ["لعبة", "العاب", "ألعاب", "عالم مفتوح", "gravity zero", "جرافيتي زيرو", "astra", "أسترا", "astra 6.3", "chatgpt", "شات جي بي تي", "برومت", "برومبت", "تطوير الالعاب", "تطوير الألعاب", "game dev", "متصفح الجوال", "ليشو"],
     items: [
       { type: "link", title: "١) حمّل ملف البرومت كامل (Gravity-Zero-Prompt.md)", url: "https://allawi951.github.io/leesho/prompts/Gravity-Zero-Prompt.md", note: "افتح الرابط واحفظ الملف على جهازك. لا تنسخ جزء منه بس، الملف كامل فيه الكود والأرقام اللي تخلي اللعبة تطلع نفسها" },

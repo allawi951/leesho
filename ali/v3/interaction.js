@@ -2,13 +2,13 @@
 const dialog=document.getElementById('film-dialog'),film=document.getElementById('film-player');
 const trigger=document.getElementById('play-film'),preview=document.getElementById('proof-motion'),toggle=document.getElementById('motion-toggle');
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
-let activeTrigger, visible=false, pausedByViewer=false, startedByViewer=false;
+let activeTrigger, visible=false, pausedByViewer=false, startedByViewer=false, usingActual=true;
 const compact=matchMedia('(max-width:680px)'), staticMode=new URLSearchParams(location.search).get('static')==='1';
 const canAuto=()=>!compact.matches&&!navigator.connection?.saveData&&!staticMode;
 function pausePreview(){if(preview)preview.pause();}
 function sync(){
   if(!preview||!toggle)return;
-  if(visible&&!document.hidden&&!dialog?.open&&!pausedByViewer&&!motionQuery.matches&&!staticMode&&(startedByViewer||canAuto())){
+  if(usingActual&&visible&&!document.hidden&&!dialog?.open&&!pausedByViewer&&!motionQuery.matches&&!staticMode&&(startedByViewer||canAuto())){
     if(!preview.getAttribute('src'))preview.src=preview.dataset.src;
     preview.muted=true;
     preview.play().catch(()=>{preview.classList.remove('is-playing');toggle.textContent='شغّل المعاينة';});
@@ -25,6 +25,24 @@ if(preview&&toggle){
   motionQuery.addEventListener?.('change',()=>{toggle.hidden=motionQuery.matches;if(motionQuery.matches)preview.classList.remove('is-playing');sync();});
   compact.addEventListener?.('change',sync);
   document.addEventListener('visibilitychange',sync);
+}
+const choices=document.querySelector('.hook-options');
+if(choices){
+  const still=document.querySelector('.proof-alternative'), real=document.querySelector('.proof-media');
+  const title=document.getElementById('hook-title'), note=document.getElementById('hook-note');
+  for(const button of choices.querySelectorAll('button')){
+    button.addEventListener('click',()=>{
+      const actual=button.dataset.hook==='actual';
+      if(actual===usingActual)return;
+      usingActual=actual;
+      for(const item of choices.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item===button));
+      still.hidden=actual;real.hidden=!actual;
+      title.textContent=actual?'الافتتاحية الفعلية · جاسوس البرجر':'افتتاحية بديلة · مثال افتراضي';
+      note.textContent=actual?'بدأت بجاسوس يراقب طابور منافسه. بدل ما أقول لك «البرجر ممتاز»، خليتك تسأل: وش عندهم؟':'تبدأ بصورة المنتج ومكوناته. واضحة، لكن ما فيها سر يكمل معك للّقطة اللي بعدها.';
+      sync();
+    });
+  }
+  choices.hidden=false;
 }
 if(dialog&&film&&typeof dialog.showModal==='function'){
   function open(e){if(e.type==='click'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0))return;e.preventDefault();activeTrigger=e.currentTarget;if(!film.getAttribute('src'))film.src=film.dataset.src;pausePreview();dialog.showModal();film.play().catch(()=>{});}

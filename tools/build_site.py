@@ -393,7 +393,7 @@ def episodes_page():
   <nav class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a> ‹ <span>الحلقات</span></nav>
   <section class="hero"><span class="studio-kicker">فهرس القنوات</span><h1>حلقات <span>علي وليشو</span> و<span>عالم ليشو</span></h1>
     <p class="sub">كل حلقات القناتين في مكان واحد. اضغط الحلقة وتفتح لك في يوتيوب.</p>
-    <div class="chips"><a href="#ali">علي وليشو</a><a href="#job">ليشو يدوّر وظيفة</a><a href="#world">عالم ليشو</a><a href="../#links">روابط وبرومتات الحلقات</a></div></section>
+    <div class="chips"><a href="#ali">علي وليشو</a><a href="#job">ليشو يدوّر وظيفة</a><a href="#world">عالم ليشو</a><a href="../#links">روابط وبرومتات الحلقات</a><a href="../ali/v3/">عن علي الميل</a></div></section>
   {''.join(secs)}
   <section class="card"><h2>تبي <span>فيديو مثلها</span>؟</h2><p class="center">المونتاج والموشن في الحلقات كله من شغلنا، ونقدر نسوي لك مثله لقناتك أو نشاطك.</p>
     <p class="center"><a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب مونتاج عبر واتساب</a></p></section>

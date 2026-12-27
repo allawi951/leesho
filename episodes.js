@@ -7,7 +7,7 @@ window.EPISODES = [
     id: "claude-3d",
     title: "وصّف القطعة… وكلود يصممها لك! 🔧",
     date: "2026-12-27",
-    watch: "https://www.youtube.com/@ali.wa.leesho",
+    watch: "https://youtube.com/shorts/uRt4YeDDc7c",
     keywords: ["كلود", "claude", "3d", "3d builds", "ثري دي", "تصميم", "طباعة ثلاثية الأبعاد", "طابعة", "stl", "غطا الريموت", "ريموت", "قطعة", "برومت", "برومبت"],
     items: [
       { type: "link", title: "١) افتح محادثة في كلود", url: "https://claude.ai", note: "الصق فيها البرومت اللي تحت. الميزة تجريبية، وللمشتركين في الباقات المدفوعة" },

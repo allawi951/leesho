@@ -439,7 +439,7 @@ eps.forEach(ep=>{
   let h=`<h3>${esc(ep.title)}</h3><div class="meta">${ep.date?`<span>${esc(ep.date)}</span>`:''}${ep.watch?`<a href="${esc(ep.watch)}" target="_blank" rel="noopener">شاهد الحلقة</a>`:''}<button data-link="${esc(ep.id)}">انسخ رابط القسم</button></div>`;
   (ep.items||[]).forEach((it,i)=>{
     h+=`<div class="item"><div class="t">${esc(it.title)}</div>`;
-    if(it.type==='prompt'){h+=`<pre id="p-${esc(ep.id)}-${i}">${esc(it.text)}</pre><button data-copy="p-${esc(ep.id)}-${i}">انسخ البرومت</button>`;}
+    if(it.type==='prompt'){h+=`<pre id="p-${esc(ep.id)}-${i}"${/^[^A-Za-z]*[\u0600-\u06FF]/.test(it.text)?' style="direction:rtl;text-align:right;font-family:inherit"':''}>${esc(it.text)}</pre><button data-copy="p-${esc(ep.id)}-${i}">انسخ البرومت</button>`;}
     else{h+=`<a class="go" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.url)}</a>`;}
     if(it.note)h+=`<div class="note">${esc(it.note)}</div>`;
     h+='</div>';

@@ -29,11 +29,12 @@ function bank() {
 }
 function clearChain() { T.chain = 0; T.mult = 1; T.timer = 0; T.kinds.clear(); T.yawAcc = T.slipAcc = 0; T.dir = 0; }
 function crash(v, x = P.x, z = P.z) {
+  buzz(clamp(v * 9, 25, 160) | 0);
   cam.shake = Math.min(1.5, v * .07); crashSound(clamp(v / 21, .16, 1)); spark(x, P.y + .5, z, P.vx * .3, P.vz * .3, Math.min(34, v * 1.7 | 0));
   if (v > 6) for (let i = 0; i < 5; i++) puff(x, P.y + .5, z, rr(-2, 2), rr(.5, 2), rr(-2, 2), .6, 2.4, 1.1, .55, .5, .45, .4);
   if (v > 8) { if (T.chain > 100) ui.toast('طارت السلسلة!'); clearChain(); if (P.ski) endSki(false); crowd.crashT = 3.5; if (v > 15) game.slowT = .5; }
 }
-function personHit(p, v) { clearChain(); cam.shake = .6; P.vx *= .9; P.vz *= .9; crowd.crashT = 3; const f = Math.min(save.cash, 400); save.cash -= f; ui.toast(f ? 'صدمت واحد! علاجه عليك: ' + fmt(f) + ' ريال' : NET.on ? 'صدمت واحد! انتبه للناس' : 'صدمت واحد! الدورية جاية لك', 3.5); if (game.mode === 'free' && !NET.on && !cops.length) { game.heat = 1; game.hot = 0; spawnCop(); } }
+function personHit(p, v) { buzz(90); clearChain(); cam.shake = .6; P.vx *= .9; P.vz *= .9; crowd.crashT = 3; const f = Math.min(save.cash, 400); save.cash -= f; ui.toast(f ? 'صدمت واحد! علاجه عليك: ' + fmt(f) + ' ريال' : NET.on ? 'صدمت واحد! انتبه للناس' : 'صدمت واحد! الدورية جاية لك', 3.5); if (game.mode === 'free' && !NET.on && !cops.length) { game.heat = 1; game.hot = 0; spawnCop(); } }
 
 /* ---------- التجنيب ---------- */
 function toggleSki() {
@@ -140,7 +141,7 @@ function stepCar(dt) {
 function land(gh, sand) {
   const g = groundGrad(P.x, P.z), vn = -(P.vy - (P.vx * g.x + P.vz * g.z)), t = P.airT; P.y = gh; P.air = false; P.vy = 0;
   P.bobV -= clamp(vn * .32, 0, 5);
-  if (vn > 5) { sfx('land', clamp(vn / 16, .3, 1)); cam.shake = Math.max(cam.shake, vn * .035); const n = sand ? 26 : 10; for (let i = 0; i < n; i++) { const a = i / n * 6.283; if (!i && vn > 11) { car.health = Math.max(0, (car.health ?? 1) - (vn - 10) * .012); spark(P.x, P.y + .1, P.z, P.vx * .5, P.vz * .5, 14); } dustPuff(P.x + Math.sin(a), P.z + Math.cos(a), Math.sin(a) * vn * .6, 1.5, Math.cos(a) * vn * .6, sand, 1.4); } }
+  if (vn > 5) { buzz(20 + vn * 2 | 0); sfx('land', clamp(vn / 16, .3, 1)); cam.shake = Math.max(cam.shake, vn * .035); const n = sand ? 26 : 10; for (let i = 0; i < n; i++) { const a = i / n * 6.283; if (!i && vn > 11) { car.health = Math.max(0, (car.health ?? 1) - (vn - 10) * .012); spark(P.x, P.y + .1, P.z, P.vx * .5, P.vz * .5, 14); } dustPuff(P.x + Math.sin(a), P.z + Math.cos(a), Math.sin(a) * vn * .6, 1.5, Math.cos(a) * vn * .6, sand, 1.4); } }
   const spins = Math.floor((Math.abs(T.airYaw) + .7) / Math.PI);
   if (t > .55) trick(t > 1.5 ? 'طيران ' + t.toFixed(1) + ' ث' : 'نطّة', t * t * 260 + 60, 'طيران');
   if (spins && t > .5) trick(spins >= 2 ? 'لفّة كاملة بالجو' : 'نص لفّة بالجو', spins * 350, 'لفة جو');

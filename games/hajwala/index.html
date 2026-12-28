@@ -1,14 +1,24 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>هجولة وطعوس</title>
 <meta name="claude:search" content="لعبة سيارات ثلاثية الأبعاد للكمبيوتر: هجولة وتفحيط في الساحة وتطعيس على كثبان الرمل. 3D Saudi drift and dune bashing driving game with keyboard or gamepad: nine cars with tyre-model handling, crash damage and wear, a walk-in garage, workshop and showroom, weather, police chases, a petrol station to drift through, on-foot play and a cheering crowd. Sunset desert look with shemagh red accents.">
-<meta name="description" content="لعبة هجولة وتطعيس ثلاثية الأبعاد للكمبيوتر، تنلعب أونلاين مع أربعة من أخوياك في نفس الخريطة، بغرف عامة وغرف خاصة بالكود.">
+<meta name="description" content="لعبة هجولة وتطعيس ثلاثية الأبعاد للجوال والكمبيوتر، تنلعب أونلاين مع أربعة من أخوياك في نفس الخريطة، بغرف عامة وغرف خاصة بالكود.">
 <meta property="og:title" content="هجولة وطعوس أونلاين"><meta property="og:description" content="خمسة لاعبين في نفس الديرة، وأعلى نقاط في ثلاث دقايق يفوز.">
 <meta name="theme-color" content="#2b100f">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="fonts.css?v=7c84d7cb"><link rel="stylesheet" href="style.css?v=7c84d7cb">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts.css?v=73ab6574"><link rel="stylesheet" href="style.css?v=73ab6574">
 </head><body data-s="load">
 <div id="stage"></div><div id="storm"></div>
 <div id="load"><h1>هجولة وطعوس</h1><p id="ltext">نشغّل السيارة</p><div><i id="lbar"></i></div></div>
+
+<div id="touch" dir="ltr">
+  <div id="tpad"><i></i><b id="tknob"></b></div>
+  <div class="tb car gas" id="t_th">بنزين</div><div class="tb car hb" id="t_hb">جلنط</div><div class="tb car" id="t_br">فرامل</div><div class="tb car nit" id="t_ni">نيترو</div>
+  <div class="tb car" id="t_ski" data-k="KeyE">جنّب</div><div class="tb car" id="t_horn" data-k="KeyH">بوري</div>
+  <div class="tb ft" id="t_jump">نط</div><div class="tb ft" id="t_run">اركض</div><div class="tb ft" id="t_cheer" data-k="KeyE">عزّز</div><div class="tb ft" id="t_wave" data-k="KeyH">سلّم</div>
+  <div id="tcor"><div class="tc" data-k="pause" role="button" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></div><div class="tc" data-k="KeyC" role="button" aria-label="تغيير الكاميرا"><svg viewBox="0 0 24 24"><path d="M4 7h10a1.5 1.5 0 0 1 1.5 1.5V11l4.5-3v8l-4.500-3v2.500A1.500 1.500 0 0 1 14 17H4a1.500 1.500 0 0 1-1.500-1.500v-7A1.500 1.500 0 0 1 4 7z"/></svg></div></div>
+  <div id="tacts" dir="rtl"><div id="t_act" data-k="KeyX" hidden></div><div id="t_foot" data-k="KeyG" hidden></div><div id="t_psi" data-k="KeyF" hidden></div><div id="t_fix" data-k="KeyR" hidden></div></div>
+</div>
+<div id="rot"><div><i></i><h2>لف جوالك</h2><p>اللعبة تنلعب بالعرض</p><button id="rotGo" class="main">افتحها ملء الشاشة</button></div></div>
 
 <div id="hud">
   <div id="tl"><b id="obj"></b><span id="clock"></span><span id="dist"></span></div>
@@ -29,8 +39,8 @@
   <p class="lead">من الساحة للبر: فحّط، جنّب، نسّم كفراتك واطلع طعس الجبّار.</p>
   <p class="who">لقبك <b id="rank"></b> ورصيدك <b id="mcash"></b> ريال</p>
   <div id="modes"></div>
-  <nav><button id="toGarage">الكراج</button><button id="toHelp">الأزرار والحركات</button><button id="sound"></button><button id="qual"></button><button id="real"></button><button id="full">ملء الشاشة</button></nav>
-  <p class="fine">تحتاج كيبورد أو يد تحكم. الهجولة هنا وبس، وفي الشارع الحقيقي سوق بهدوء.</p>
+  <nav><button id="toGarage">الكراج</button><button id="toHelp">الأزرار والحركات</button><button id="sound"></button><button id="qual"></button><button id="real"></button><button id="full">ملء الشاشة</button><button id="toTouch" class="tco">إعدادات اللمس</button><button id="inst" class="main" hidden>ثبّت اللعبة على جهازك</button></nav>
+  <p class="fine"><span class="kbo">تحتاج كيبورد أو يد تحكم. </span>الهجولة هنا وبس، وفي الشارع الحقيقي سوق بهدوء.</p>
 </div></section>
 
 <section class="panel" id="online"><div class="col">
@@ -57,7 +67,8 @@
 
 <section class="panel" id="help"><div class="col">
   <h2>الأزرار والحركات</h2>
-  <dl><dt><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd></dt><dd>بنزين وفرامل ومقود، والأسهم نفس الشي</dd><dt><kbd>Space</kbd></dt><dd>جلنط: مع اللفّة لحظة يفلت الذيل. بعدها ثبّت البنزين وعدّل الزاوية بالمقود، وفكّ البنزين تستقيم</dd><dt><kbd>Shift</kbd></dt><dd>نيترو، يتعبّى من النقاط والدلال والقهوة بالمخيم</dd><dt><kbd>F</kbd></dt><dd>تنسيم وتعبئة الكفرات: 15 للرمل و35 للشارع</dd><dt><kbd>E</kbd></dt><dd>تجنيب على كفرتين فوق 35 كم/س، وازن بـ A و D</dd><dt><kbd>G</kbd></dt><dd>تنزل من السيارة وتركب أي سيارة واقفة (في الجلسة الحرة). وأنت تمشي: <b>E</b> تعزّز، <b>H</b> تسلّم، والماوس يلف الكاميرا</dd><dt><kbd>X</kbd></dt><dd>في الورشة تعدّل سيارتك، وفي المعرض تشتري، وفي الكراج تبدّل</dd><dt><kbd>N</kbd></dt><dd>تغيير الطقس: صافي، غبار، مطر، ضباب</dd><dt><kbd>C</kbd><kbd>B</kbd></dt><dd>تغيير الكاميرا، والنظر للخلف</dd><dt><kbd>M</kbd><kbd>H</kbd></dt><dd>الراديو والبوري</dd><dt><kbd>T</kbd><kbd>R</kbd><kbd>P</kbd></dt><dd>الوقت، تعديل السيارة، إيقاف مؤقت</dd></dl>
+  <dl class="tco"><dt>يسار الشاشة</dt><dd>حط إبهامك واسحب يمين ويسار: هذا المقود، وكل ما سحبت أكثر لفّت أكثر</dd><dt>جلنط</dt><dd>مع اللفّة لحظة يفلت الذيل، بعدها ثبّت البنزين وعدّل بالمقود. إبهام واحد بين الزرين يضغط بنزين وجلنط مع بعض</dd><dt>نيترو</dt><dd>يدعس البنزين معه، ويتعبّى من النقاط والدلال</dd><dt>جنّب</dt><dd>على كفرتين فوق 35 كم/س، ووازنها بالمقود</dd><dt>وسط الشاشة</dt><dd>أزرار تطلع وقتها: تنسيم الكفرات، النزول والركوب، ودخول الورشة والمعرض</dd><dt>وأنت تمشي</dt><dd>يسار الشاشة يمشّيك، ويمينها يلف الكاميرا</dd></dl>
+  <dl class="kbo"><dt><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd></dt><dd>بنزين وفرامل ومقود، والأسهم نفس الشي</dd><dt><kbd>Space</kbd></dt><dd>جلنط: مع اللفّة لحظة يفلت الذيل. بعدها ثبّت البنزين وعدّل الزاوية بالمقود، وفكّ البنزين تستقيم</dd><dt><kbd>Shift</kbd></dt><dd>نيترو، يتعبّى من النقاط والدلال والقهوة بالمخيم</dd><dt><kbd>F</kbd></dt><dd>تنسيم وتعبئة الكفرات: 15 للرمل و35 للشارع</dd><dt><kbd>E</kbd></dt><dd>تجنيب على كفرتين فوق 35 كم/س، وازن بـ A و D</dd><dt><kbd>G</kbd></dt><dd>تنزل من السيارة وتركب أي سيارة واقفة (في الجلسة الحرة). وأنت تمشي: <b>E</b> تعزّز، <b>H</b> تسلّم، والماوس يلف الكاميرا</dd><dt><kbd>X</kbd></dt><dd>في الورشة تعدّل سيارتك، وفي المعرض تشتري، وفي الكراج تبدّل</dd><dt><kbd>N</kbd></dt><dd>تغيير الطقس: صافي، غبار، مطر، ضباب</dd><dt><kbd>C</kbd><kbd>B</kbd></dt><dd>تغيير الكاميرا، والنظر للخلف</dd><dt><kbd>M</kbd><kbd>H</kbd></dt><dd>الراديو والبوري</dd><dt><kbd>T</kbd><kbd>R</kbd><kbd>P</kbd></dt><dd>الوقت، تعديل السيارة، إيقاف مؤقت</dd></dl>
   <h4>الحركات</h4>
   <p><b>خمسات</b> دوائر كاملة. <b>استفهام</b> قلب الاتجاه وأنت مفحّط. <b>عقدة</b> لفّة 360 وأنت ماشي. <b>شعرة</b> مرور لصق سيارة ثانية. كل حركة جديدة في نفس السلسلة ترفع المضاعف، والصدمة تطيّرها.</p>
   <p>ادخل <b>المحطة</b> وأنت مفحّط من طرف لطرف، أو اخرق <b>زقاق الشجعان</b> بين المباني. الكفرات تتصلّخ وتنفجر من كثر التفحيط، والصدمات تكسّر الهيكل وتضعّف المكينة: تصلّحها في <b>الورشة</b> أو عند <b>البنشر</b> في المحطة.</p>
@@ -65,19 +76,21 @@
   <nav><button id="helpBack" class="main">رجوع</button></nav>
 </div></section>
 
-<section class="panel mid" id="pause"><div class="col"><h2>وقفة</h2><p id="pT"></p><nav class="v"><button id="resume" class="main">كمّل</button><button id="copyRoom" hidden>انسخ رابط الغرفة</button><button id="again">من البداية</button><button id="quit">القائمة والكراج</button></nav></div></section>
+<section class="panel mid" id="pause"><div class="col"><h2>وقفة</h2><p id="pT"></p><nav class="v"><button id="resume" class="main">كمّل</button><button id="copyRoom" hidden>انسخ رابط الغرفة</button><div class="tco trio"><button id="pRadio">الراديو</button><button id="pWx">الجو</button><button id="pTime">الوقت</button></div><button id="pFix" class="tco">عدّل السيارة</button><button id="pTouch" class="tco">إعدادات اللمس</button><button id="again">من البداية</button><button id="quit">القائمة والكراج</button></nav></div></section>
+<section class="panel mid" id="tset"><div class="col"><h2>إعدادات اللمس</h2><nav class="v"><button id="ts_mode"></button><button id="ts_sens"></button><button id="ts_big"></button><button id="ts_flip"></button><button id="ts_as"></button><button id="ts_vib"></button><button id="tsBack" class="main">تم</button></nav></div></section>
 <section class="panel mid" id="end"><div class="col"><div id="medals"></div><h2 id="endT"></h2><p id="endL"></p><p id="endP"></p><nav class="v"><button id="retry" class="main">العب مرة ثانية</button><button id="endMenu">القائمة والكراج</button></nav></div></section>
 
-<script src="three.js?v=7c84d7cb"></script>
-<script src="assets.js?v=7c84d7cb"></script>
-<script src="js/world.js?v=7c84d7cb"></script>
-<script src="js/cars.js?v=7c84d7cb"></script>
-<script src="js/audio.js?v=7c84d7cb"></script>
-<script src="js/people.js?v=7c84d7cb"></script>
-<script src="js/doll.js?v=7c84d7cb"></script>
-<script src="js/places.js?v=7c84d7cb"></script>
-<script src="js/damage.js?v=7c84d7cb"></script>
-<script src="js/player.js?v=7c84d7cb"></script>
-<script src="js/net.js?v=7c84d7cb"></script>
-<script src="js/game.js?v=7c84d7cb"></script>
+<script src="three.js?v=73ab6574"></script>
+<script src="assets.js?v=73ab6574"></script>
+<script src="js/world.js?v=73ab6574"></script>
+<script src="js/cars.js?v=73ab6574"></script>
+<script src="js/audio.js?v=73ab6574"></script>
+<script src="js/people.js?v=73ab6574"></script>
+<script src="js/doll.js?v=73ab6574"></script>
+<script src="js/places.js?v=73ab6574"></script>
+<script src="js/damage.js?v=73ab6574"></script>
+<script src="js/player.js?v=73ab6574"></script>
+<script src="js/net.js?v=73ab6574"></script>
+<script src="js/touch.js?v=73ab6574"></script>
+<script src="js/game.js?v=73ab6574"></script>
 </body></html>

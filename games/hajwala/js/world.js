@@ -215,7 +215,8 @@ function buildTerrain() {
         vec3 tn=texture2D(sN,vW.xz*.42).xyz*2.-1.; gr-=vec2(tn.x,-tn.y)*.75*exp(-dd*.045);
         normal=normalize(normal+(viewMatrix*vec4(-gr.x,0.,-gr.y,0.)).xyz); }`);
   };
-  const m = new THREE.Mesh(g, terrainMat); m.receiveShadow = true; m.castShadow = false; scene.add(m);
+  // مربعات عشان ينرسم بس اللي قدام الكاميرا
+  const CH = 50, m = []; for (let cj = 0; cj < GRID; cj += CH) for (let ci = 0; ci < GRID; ci += CH) { const ix = []; let lo = 1e9, hi = -1e9; for (let j = cj; j < Math.min(GRID, cj + CH); j++) for (let i = ci; i < Math.min(GRID, ci + CH); i++) { const v = j * n + i, h = HG[v]; if (h < lo) lo = h; if (h > hi) hi = h; ix.push(v, v + n, v + 1, v + 1, v + n, v + n + 1); } const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new THREE.BufferAttribute(new Uint32Array(ix), 1)); const w = CH * CELL / 2; q.boundingSphere = new THREE.Sphere(new THREE.Vector3(ci * CELL - SIZE / 2 + w, (lo + hi) / 2, cj * CELL - SIZE / 2 + w), Math.hypot(w, w, (hi - lo) / 2 + 3)); const M = new THREE.Mesh(q, terrainMat); M.receiveShadow = true; scene.add(M); }
   // أرض ممتدة خلف حدود الخريطة
   const far = new THREE.Mesh(new THREE.RingGeometry(690, 3000, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#c79c6c', roughness: 1 })); far.position.y = -.6; scene.add(far);
 }

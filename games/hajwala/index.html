@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>هجولة وطعوس</title>
+<meta name="claude:search" content="لعبة سيارات ثلاثية الأبعاد للكمبيوتر: هجولة وتفحيط في الساحة وتطعيس على كثبان الرمل. 3D Saudi drift and dune bashing driving game with keyboard or gamepad: nine cars with tyre-model handling, crash damage and wear, a walk-in garage, workshop and showroom, weather, police chases, a petrol station to drift through, on-foot play and a cheering crowd. Sunset desert look with shemagh red accents.">
+<meta name="description" content="لعبة هجولة وتطعيس ثلاثية الأبعاد للكمبيوتر، تنلعب أونلاين مع أربعة من أخوياك في نفس الخريطة، بغرف عامة وغرف خاصة بالكود.">
+<meta property="og:title" content="هجولة وطعوس أونلاين"><meta property="og:description" content="خمسة لاعبين في نفس الديرة، وأعلى نقاط في ثلاث دقايق يفوز.">
+<meta name="theme-color" content="#2b100f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css?v=7c84d7cb"><link rel="stylesheet" href="style.css?v=7c84d7cb">
+</head><body data-s="load">
+<div id="stage"></div><div id="storm"></div>
+<div id="load"><h1>هجولة وطعوس</h1><p id="ltext">نشغّل السيارة</p><div><i id="lbar"></i></div></div>
+
+<div id="hud">
+  <div id="tl"><b id="obj"></b><span id="clock"></span><span id="dist"></span></div>
+  <div id="tr"><p>النقاط <b id="score">0</b></p><p>الرصيد <b id="cash">0</b> ريال</p><div id="heat"></div></div>
+  <div id="chain"><div><b id="cpts">0</b><b id="cmul">×1</b></div><span class="bar"><i id="ctime"></i></span></div>
+  <ul id="tricks"></ul><div id="bank"></div><div id="ang"></div><div id="count"></div><div id="toast" role="status"></div>
+  <div id="ski"><span>وازنها بالمقود</span><div><i id="skin"></i></div></div>
+  <div id="board"><p><span id="bcode"></span><b id="btime"></b></p><ol id="blist"></ol></div>
+  <div id="res" role="status"><h2 id="rwin"></h2><ol id="rlist"></ol><p id="rnext"></p></div>
+  <canvas id="map" width="380" height="380"></canvas>
+  <div id="dash"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52" pathLength="100"/><circle id="rev" cx="60" cy="60" r="52" pathLength="100"/></svg><b id="kmh">0</b><small>كم/س</small><em id="gear">1</em></div>
+  <div id="gauges"><div id="press"><span id="presst">وضع الشارع</span><b><u id="psi">35</u> PSI</b></div><div><span>نيترو</span><span class="bar"><i id="nit"></i></span></div><div><span>الكفرات</span><span class="bar"><i id="tyre"></i></span></div><div><span>الهيكل</span><span class="bar"><i id="hp"></i></span></div></div>
+  <div id="prompt"></div>
+</div>
+
+<section class="panel" id="menu"><div class="col">
+  <h1>هجولة وطعوس</h1>
+  <p class="lead">من الساحة للبر: فحّط، جنّب، نسّم كفراتك واطلع طعس الجبّار.</p>
+  <p class="who">لقبك <b id="rank"></b> ورصيدك <b id="mcash"></b> ريال</p>
+  <div id="modes"></div>
+  <nav><button id="toGarage">الكراج</button><button id="toHelp">الأزرار والحركات</button><button id="sound"></button><button id="qual"></button><button id="real"></button><button id="full">ملء الشاشة</button></nav>
+  <p class="fine">تحتاج كيبورد أو يد تحكم. الهجولة هنا وبس، وفي الشارع الحقيقي سوق بهدوء.</p>
+</div></section>
+
+<section class="panel" id="online"><div class="col">
+  <h2>أونلاين</h2><p>الجولة ثلاث دقايق، وأعلى نقاط يفوز. الغرفة تاخذ خمسة، وإذا امتلت تنفتح لك غرفة جديدة.</p>
+  <label for="oname">اسمك</label><input id="oname" maxlength="14" autocomplete="off" placeholder="مثلاً: أبو فهد">
+  <button id="oquick" class="main big">ادخل غرفة عامة</button>
+  <div class="two"><button id="onew">افتح غرفة خاصة</button><div class="join"><input id="ocode" maxlength="5" autocomplete="off" placeholder="الكود" aria-label="كود الغرفة"><button id="ojoin">ادخل بالكود</button></div></div>
+  <p id="omsg" role="status"></p>
+  <div id="otopw" hidden><h4>أعلى نتيجة في جولة</h4><ol id="otop"></ol></div>
+  <details><summary>حسابك والحفظ</summary>
+    <div id="ohave"><p>فلوسك وسياراتك محفوظة أونلاين. هذا رمز حسابك، احتفظ به ولا تعطيه أحد:</p><p class="key"><b id="okey"></b><button id="ocopy">انسخ الرمز</button></p></div>
+    <p>عندك حساب من جهاز ثاني؟ اكتب رمزه. بيحل محل التقدم الموجود في هذا الجهاز.</p><div class="join"><input id="oimpk" maxlength="16" autocomplete="off" placeholder="رمز الحساب" aria-label="رمز الحساب"><button id="oimp">استرجع حسابي</button></div>
+    <p class="fine">عشان تكون الحركة سريعة، جهازك يتصل مباشرة بأجهزة لاعبين الغرفة، فعنوان IP حقك يكون ظاهر لأجهزتهم.</p></details>
+  <nav><button id="oback">رجوع</button></nav>
+</div></section>
+
+<section class="panel" id="garage"><div class="col">
+  <h2 id="gtitle">الكراج</h2><p class="who">رصيدك <b id="gcash"></b> ريال</p>
+  <div class="pick"><button id="gPrev" aria-label="السيارة السابقة">‹</button><h3 id="gname"></h3><button id="gNext" aria-label="السيارة التالية">›</button></div>
+  <p id="gtag"></p><div id="gstats"></div><p id="gown">عندك وحدة منها في كراجك</p><button id="gbuy" class="main"></button><button id="gused"></button><div id="gwork"></div><div id="gups"></div>
+  <div id="gcol"><h4>لون السيارة</h4><div class="sw" id="paints"></div><h4>لون الدخان</h4><div class="sw" id="smokes"></div></div>
+  <nav><button id="gBack" class="main">تم</button></nav>
+</div></section>
+
+<section class="panel" id="help"><div class="col">
+  <h2>الأزرار والحركات</h2>
+  <dl><dt><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd></dt><dd>بنزين وفرامل ومقود، والأسهم نفس الشي</dd><dt><kbd>Space</kbd></dt><dd>جلنط: مع اللفّة لحظة يفلت الذيل. بعدها ثبّت البنزين وعدّل الزاوية بالمقود، وفكّ البنزين تستقيم</dd><dt><kbd>Shift</kbd></dt><dd>نيترو، يتعبّى من النقاط والدلال والقهوة بالمخيم</dd><dt><kbd>F</kbd></dt><dd>تنسيم وتعبئة الكفرات: 15 للرمل و35 للشارع</dd><dt><kbd>E</kbd></dt><dd>تجنيب على كفرتين فوق 35 كم/س، وازن بـ A و D</dd><dt><kbd>G</kbd></dt><dd>تنزل من السيارة وتركب أي سيارة واقفة (في الجلسة الحرة). وأنت تمشي: <b>E</b> تعزّز، <b>H</b> تسلّم، والماوس يلف الكاميرا</dd><dt><kbd>X</kbd></dt><dd>في الورشة تعدّل سيارتك، وفي المعرض تشتري، وفي الكراج تبدّل</dd><dt><kbd>N</kbd></dt><dd>تغيير الطقس: صافي، غبار، مطر، ضباب</dd><dt><kbd>C</kbd><kbd>B</kbd></dt><dd>تغيير الكاميرا، والنظر للخلف</dd><dt><kbd>M</kbd><kbd>H</kbd></dt><dd>الراديو والبوري</dd><dt><kbd>T</kbd><kbd>R</kbd><kbd>P</kbd></dt><dd>الوقت، تعديل السيارة، إيقاف مؤقت</dd></dl>
+  <h4>الحركات</h4>
+  <p><b>خمسات</b> دوائر كاملة. <b>استفهام</b> قلب الاتجاه وأنت مفحّط. <b>عقدة</b> لفّة 360 وأنت ماشي. <b>شعرة</b> مرور لصق سيارة ثانية. كل حركة جديدة في نفس السلسلة ترفع المضاعف، والصدمة تطيّرها.</p>
+  <p>ادخل <b>المحطة</b> وأنت مفحّط من طرف لطرف، أو اخرق <b>زقاق الشجعان</b> بين المباني. الكفرات تتصلّخ وتنفجر من كثر التفحيط، والصدمات تكسّر الهيكل وتضعّف المكينة: تصلّحها في <b>الورشة</b> أو عند <b>البنشر</b> في المحطة.</p>
+  <p>علامات الخريطة: <b>ك</b> كراجك، <b>و</b> الورشة، <b>م</b> المعرض، <b>ب</b> البنشر. في المعرض تشتري وكالة أو مستعملة مصدّية بنص السعر وترجّعها في الورشة.</p>
+  <nav><button id="helpBack" class="main">رجوع</button></nav>
+</div></section>
+
+<section class="panel mid" id="pause"><div class="col"><h2>وقفة</h2><p id="pT"></p><nav class="v"><button id="resume" class="main">كمّل</button><button id="copyRoom" hidden>انسخ رابط الغرفة</button><button id="again">من البداية</button><button id="quit">القائمة والكراج</button></nav></div></section>
+<section class="panel mid" id="end"><div class="col"><div id="medals"></div><h2 id="endT"></h2><p id="endL"></p><p id="endP"></p><nav class="v"><button id="retry" class="main">العب مرة ثانية</button><button id="endMenu">القائمة والكراج</button></nav></div></section>
+
+<script src="three.js?v=7c84d7cb"></script>
+<script src="assets.js?v=7c84d7cb"></script>
+<script src="js/world.js?v=7c84d7cb"></script>
+<script src="js/cars.js?v=7c84d7cb"></script>
+<script src="js/audio.js?v=7c84d7cb"></script>
+<script src="js/people.js?v=7c84d7cb"></script>
+<script src="js/doll.js?v=7c84d7cb"></script>
+<script src="js/places.js?v=7c84d7cb"></script>
+<script src="js/damage.js?v=7c84d7cb"></script>
+<script src="js/player.js?v=7c84d7cb"></script>
+<script src="js/net.js?v=7c84d7cb"></script>
+<script src="js/game.js?v=7c84d7cb"></script>
+</body></html>

@@ -1,0 +1,5 @@
+// المتصدرين والإعلانات. كل شي هنا اختياري: اللعبة تكمل بدون نت.
+const U = 'https://celkojpwhhofbjsbppiz.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_70dwj6gxVI6ksJrj_-Mydw_O5ZtIt3X';
+export async function rpc(fn, body = {}, ms = 15000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(U + fn, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(body), signal: c.signal }); clearTimeout(t); const j = await r.json().catch(() => null); if (!r.ok) throw Error(j?.message || r.status); return j; } finally { clearTimeout(t); } }
+export const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem('ltw_' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('ltw_' + k, JSON.stringify(v)); } catch { } } };
+export const dev = () => { let d = LS.get('dev'); if (!d) { d = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); LS.set('dev', d); } return d; };

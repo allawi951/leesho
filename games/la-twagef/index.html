@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>لا توقّف</title>
+<meta name="description" content="لعبة بقاء لانهائية بأسلوب الأنمي: من السيكل للسكيت لجزم السكيتي للطائرة الورقية فوق البحر.">
+<meta name="theme-color" content="#0b56c8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="لا توقّف"><meta property="og:description" content="طريق ساحلي ما ينتهي. اركب، انزلق، اقفز، ولا توقّف."><meta property="og:image" content="https://allawi951.github.io/leesho/games/la-twagef/img/og.jpg">
+<link rel="stylesheet" href="fonts.css?v=a654e7e8"><link rel="stylesheet" href="style.css?v=a654e7e8">
+</head>
+<body class="on-load">
+<canvas id="c"></canvas>
+<div id="load"><h1>لا توقّف</h1><p id="ldt">نجهّز اللعبة...</p></div>
+<div id="hud">
+  <div class="tl"><b id="tm">0:00</b><span id="beat"></span><div id="lv" role="img"></div></div>
+  <div class="tr"><button id="pz" aria-label="إيقاف مؤقت"><i></i><i></i></button><div id="rail" aria-hidden="true"><i id="pr"></i></div></div>
+  <div class="bl"><b id="kmh">0</b><span>كم/س</span></div><div class="br"><span id="dbl"></span><em id="mx"></em><b id="score">0</b></div>
+</div>
+<div id="say" aria-live="polite"></div><div id="tut" hidden></div>
+<div id="air" hidden><i></i></div><div id="bal" hidden><i></i></div>
+<div id="sw" hidden><div class="r"><i></i><i></i></div><div class="t"><b>اقفز!</b><span id="swn"></span></div></div>
+<div id="touch"><div id="pad"></div><div id="nub" hidden><i></i></div><button id="bs">انزلاق</button><button id="bj">قفز</button></div>
+<section class="scr" id="menu" hidden><div class="col">
+  <h1>لا توقّف</h1><p class="sub">طريق ساحلي ما ينتهي. العب مكس وتنقّل بين الأربع، أو اختر وحدة بس.</p>
+  <button id="go" class="main">العب</button>
+  <p class="best">أعلى سكور <span id="bm"></span>: <b id="best">0</b></p>
+  <div id="modes" role="group" aria-label="نوع اللعب"></div>
+  <div class="card"><h2>الشخصية</h2><div id="looks" class="seg"></div><h2>لون المركبات <small>مجموع نقاطك <b id="tot">0</b></small></h2><div id="skins"></div>
+  <details><summary>المتصدرين: <span id="topm"></span></summary><ol id="top"></ol></details>
+  <div class="opts"><button id="qual"></button><button id="mute"></button><button id="full">ملء الشاشة</button></div></div></div></section>
+<section class="scr" id="over" hidden><div class="col">
+  <p class="sub" id="why"></p><div id="fs">0</div><p id="nb" hidden>رقم قياسي جديد!</p>
+  <dl><div><dt>المسافة</dt><dd id="fd"></dd></div><div><dt>النوع</dt><dd id="fr"></dd></div><div><dt>أعلى سكور</dt><dd id="fb"></dd></div></dl>
+  <button id="again" class="main">العب مرة ثانية</button>
+  <form id="nf" class="card"><label for="nm">اسمك في المتصدرين</label><div><input id="nm" maxlength="14" autocomplete="nickname" placeholder="اكتب اسمك"><button>سجّل</button></div><p id="sent" role="status"></p></form>
+  <button id="home" class="txt">القائمة</button></div></section>
+<div id="pause" hidden><div class="col"><h1>وقفة</h1><button id="res" class="main">كمّل</button><button id="quit" class="txt">القائمة</button></div></div>
+<script type="module" src="js/game.js?v=a654e7e8"></script>
+</body></html>

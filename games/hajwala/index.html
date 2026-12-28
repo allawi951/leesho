@@ -5,7 +5,7 @@
 <meta property="og:title" content="هجولة وطعوس أونلاين"><meta property="og:description" content="خمسة لاعبين في نفس الديرة، وأعلى نقاط في ثلاث دقايق يفوز.">
 <meta name="theme-color" content="#2b100f">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="fonts.css?v=e2135e6e"><link rel="stylesheet" href="style.css?v=e2135e6e">
+<link rel="stylesheet" href="fonts.css?v=a812bf9e"><link rel="stylesheet" href="style.css?v=a812bf9e">
 </head><body data-s="load">
 <div id="stage"></div><div id="storm"></div>
 <div id="load"><h1>هجولة وطعوس</h1><p id="ltext">نشغّل السيارة</p><div><i id="lbar"></i></div></div>
@@ -37,7 +37,7 @@
 <section class="panel" id="menu"><div class="col">
   <h1>هجولة وطعوس</h1>
   <p class="lead">من الساحة للبر: فحّط، جنّب، نسّم كفراتك واطلع طعس الجبّار.</p>
-  <p class="who">لقبك <b id="rank"></b> ورصيدك <b id="mcash"></b> ريال</p>
+  <div class="idr"><p class="who">لقبك <b id="rank"></b> ورصيدك <b id="mcash"></b> ريال</p><button id="toAcct"></button></div>
   <div id="modes"></div>
   <nav><button id="toGarage">الكراج</button><button id="toHelp">الأزرار والحركات</button><button id="sound"></button><button id="qual"></button><button id="real"></button><button id="full">ملء الشاشة</button><button id="toTouch" class="tco">إعدادات اللمس</button><button id="inst" class="main" hidden>ثبّت اللعبة على جهازك</button></nav>
   <p class="fine"><span class="kbo">تحتاج كيبورد أو يد تحكم. </span>الهجولة هنا وبس، وفي الشارع الحقيقي سوق بهدوء.</p>
@@ -45,16 +45,26 @@
 
 <section class="panel" id="online"><div class="col">
   <h2>أونلاين</h2><p>الجولة ثلاث دقايق، وأعلى نقاط يفوز. الغرفة تاخذ خمسة، وإذا امتلت تنفتح لك غرفة جديدة.</p>
-  <label for="oname">اسمك</label><input id="oname" maxlength="14" autocomplete="off" placeholder="مثلاً: أبو فهد">
+  <div class="idr"><p>تلعب باسم <b id="oname"></b>، ID <b id="oid"></b></p><button id="oacct">حسابي</button></div>
   <button id="oquick" class="main big">ادخل غرفة عامة</button>
   <div class="two"><button id="onew">افتح غرفة خاصة</button><div class="join"><input id="ocode" maxlength="5" autocomplete="off" placeholder="الكود" aria-label="كود الغرفة"><button id="ojoin">ادخل بالكود</button></div></div>
   <p id="omsg" role="status"></p>
   <div id="otopw" hidden><h4>أعلى نتيجة في جولة</h4><ol id="otop"></ol></div>
-  <details><summary>حسابك والحفظ</summary>
-    <div id="ohave"><p>فلوسك وسياراتك محفوظة أونلاين. هذا رمز حسابك، احتفظ به ولا تعطيه أحد:</p><p class="key"><b id="okey"></b><button id="ocopy">انسخ الرمز</button></p></div>
-    <p>عندك حساب من جهاز ثاني؟ اكتب رمزه. بيحل محل التقدم الموجود في هذا الجهاز.</p><div class="join"><input id="oimpk" maxlength="16" autocomplete="off" placeholder="رمز الحساب" aria-label="رمز الحساب"><button id="oimp">استرجع حسابي</button></div>
-    <p class="fine">عشان تكون الحركة سريعة، جهازك يتصل مباشرة بأجهزة لاعبين الغرفة، فعنوان IP حقك يكون ظاهر لأجهزتهم.</p></details>
+  <p class="fine">عشان تكون الحركة سريعة، جهازك يتصل مباشرة بأجهزة لاعبين الغرفة، فعنوان IP حقك يكون ظاهر لأجهزتهم.</p>
   <nav><button id="oback">رجوع</button></nav>
+</div></section>
+
+<section class="panel" id="acct"><div class="col">
+  <h2 id="atitle"></h2><p id="amsg" role="status"></p>
+  <div class="av" id="av_new"><p>برقمك ترجع لفلوسك وسياراتك من أي جهاز، وتدخل غرف الأونلاين.</p><div class="f two2"><div><label for="aname">اسمك</label><input id="aname" maxlength="14" autocomplete="off" placeholder="مثلاً: أبو فهد"></div><div><label for="apin">رقم سري تختاره</label><input id="apin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 أرقام"></div></div><button id="areg" class="main big">سجّل وخذ رقمك</button><button id="toIn">عندي حساب</button></div>
+  <div class="av" id="av_in"><p>حسابك بيحل محل التقدم الموجود في هذا الجهاز.</p><div class="f two2"><div><label for="iid">رقم الـID</label><input id="iid" maxlength="4" autocomplete="username" placeholder="مثلاً: 4827"></div><div><label for="ipin">الرقم السري</label><input id="ipin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="6 أرقام"></div></div><button id="ain" class="main big">ادخل</button><button id="toRec">نسيت الرقم السري</button><p class="fine">جهازك الأول معك؟ افتح "حسابي" فيه واضغط "باركود لجهاز ثاني"، وصوّره بكاميرا هذا الجهاز.</p></div>
+  <div class="av" id="av_rec"><p>اكتب رمز الاسترجاع اللي في بطاقتك واختر رقم سري جديد. كل الأجهزة الثانية بتطلع من الحساب.</p><div class="f two2"><div><label for="rcode">رمز الاسترجاع</label><input id="rcode" maxlength="16" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div><div><label for="rpin">رقم سري جديد</label><input id="rpin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 أرقام"></div></div><button id="arec" class="main big">رجّع حسابي</button></div>
+  <div class="av" id="av_me"><p class="bigid">ID <b id="aid"></b></p><button id="acgo" class="main big" hidden>ادخل الأونلاين</button><div class="join"><input id="mname" maxlength="14" autocomplete="off" aria-label="اسمك"><button id="aname2">غيّر الاسم</button></div><button id="acard">احفظ بطاقتي</button><p class="fine" id="acardt"></p><div class="g2"><button id="aqrb">باركود لجهاز ثاني</button><button id="toPin">غيّر الرقم السري</button></div><button id="toOut">اطلع من الحساب</button></div>
+  <div class="av" id="av_qr"><p>صوّره بكاميرا الجهاز الثاني ويفتح حسابك فيه. لا ترسله لأحد، اللي يصوّره يدخل حسابك.</p><canvas id="aqr" role="img" aria-label="باركود الدخول"></canvas><p id="aqrt"></p><button id="aqrn" class="main" hidden>باركود جديد</button></div>
+  <div class="av" id="av_pin"><p>كل الأجهزة الثانية بتطلع من الحساب، وبطاقتك القديمة ما تشتغل.</p><div class="f"><div><label for="npin">الرقم السري الجديد</label><input id="npin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 أرقام"></div></div><button id="anpin" class="main big">غيّره</button></div>
+  <div class="av" id="av_link"><p id="alinkt" class="lead"></p><p id="alinkw"></p><button id="alink" class="main big">ادخل بهذا الحساب</button><button id="alinkn">لا، خلني على حالي</button></div>
+  <div class="av" id="av_out"><p>تأكد إنك حافظ الـID والرقم السري. بنمسح التقدم من هذا الجهاز، ويبقى محفوظ في حسابك.</p><button id="aout" class="main big">اطلع من الحساب</button></div>
+  <nav><button id="aback">رجوع</button></nav>
 </div></section>
 
 <section class="panel" id="garage"><div class="col">
@@ -80,17 +90,19 @@
 <section class="panel mid" id="tset"><div class="col"><h2>إعدادات اللمس</h2><nav class="v"><button id="ts_mode"></button><button id="ts_sens"></button><button id="ts_big"></button><button id="ts_flip"></button><button id="ts_as"></button><button id="ts_vib"></button><button id="tsBack" class="main">تم</button></nav></div></section>
 <section class="panel mid" id="end"><div class="col"><div id="medals"></div><h2 id="endT"></h2><p id="endL"></p><p id="endP"></p><nav class="v"><button id="retry" class="main">العب مرة ثانية</button><button id="endMenu">القائمة والكراج</button></nav></div></section>
 
-<script src="three.js?v=e2135e6e"></script>
-<script src="assets.js?v=e2135e6e"></script>
-<script src="js/world.js?v=e2135e6e"></script>
-<script src="js/cars.js?v=e2135e6e"></script>
-<script src="js/audio.js?v=e2135e6e"></script>
-<script src="js/people.js?v=e2135e6e"></script>
-<script src="js/doll.js?v=e2135e6e"></script>
-<script src="js/places.js?v=e2135e6e"></script>
-<script src="js/damage.js?v=e2135e6e"></script>
-<script src="js/player.js?v=e2135e6e"></script>
-<script src="js/net.js?v=e2135e6e"></script>
-<script src="js/touch.js?v=e2135e6e"></script>
-<script src="js/game.js?v=e2135e6e"></script>
+<script src="three.js?v=a812bf9e"></script>
+<script src="assets.js?v=a812bf9e"></script>
+<script src="js/world.js?v=a812bf9e"></script>
+<script src="js/cars.js?v=a812bf9e"></script>
+<script src="js/audio.js?v=a812bf9e"></script>
+<script src="js/people.js?v=a812bf9e"></script>
+<script src="js/doll.js?v=a812bf9e"></script>
+<script src="js/places.js?v=a812bf9e"></script>
+<script src="js/damage.js?v=a812bf9e"></script>
+<script src="js/player.js?v=a812bf9e"></script>
+<script src="js/net.js?v=a812bf9e"></script>
+<script src="js/qr.js?v=a812bf9e"></script>
+<script src="js/acct.js?v=a812bf9e"></script>
+<script src="js/touch.js?v=a812bf9e"></script>
+<script src="js/game.js?v=a812bf9e"></script>
 </body></html>

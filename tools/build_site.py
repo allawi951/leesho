@@ -277,8 +277,11 @@ BUSINESS = {
 def studio_header(depth=0, area='home', inquiry=None):
     up = '../' * depth
     links = ([(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', False),
-              (up + 'hikayah/', 'حكاية', False), (up + '#about', 'عنّا', False), (up + '#search', 'بحث', False)]
+              (up + 'games/', 'ألعاب', False), (up + 'hikayah/', 'حكاية', False), (up + '#about', 'عنّا', False), (up + '#search', 'بحث', False)]
               if area == 'home' else
+             [(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', False), (up + 'games/', 'ألعاب', True),
+              (up + 'blog/', 'المدونة', False), (up + 'episodes/', 'الحلقات', False)]
+              if area == 'games' else
              [(up + '#try', 'الأعمال', False), (up + '#services', 'الخدمات', area == 'service'),
               (up + 'blog/', 'المدونة', area == 'blog'), (up + 'episodes/', 'الحلقات', area == 'episodes')])
     nav = '<nav aria-label="استكشف الاستوديو">' + ''.join(
@@ -300,7 +303,7 @@ def studio_chrome(h, depth=0, mode=''):
     h = h.replace('<link rel="apple-touch-icon" href="' + up + 'assets/logo.png">', '')
     h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
     more = f'<link rel="stylesheet" href="{up}assets/studio-sections.css">\n' if mode else ''
-    return h.replace('</head>\n<body>', f'<link rel="stylesheet" href="{up}assets/studio.css">\n{more}</head>\n<body class="studio{mode}">', 1)
+    return h.replace('</head>\n<body>', f'<link rel="stylesheet" href="{up}assets/studio.css?v=20261211-readability">\n{more}</head>\n<body class="studio{mode}">', 1)
 
 def studio_blog_pages():
     # Blog/post bodies are authored HTML. Retheme only the shared chrome, once per old page.
@@ -319,6 +322,31 @@ def studio_blog_pages():
             continue
         path.write_text(page, encoding='utf-8', newline='\n')
 
+# ---------- ألعاب الاستوديو (فوق في صفحة games/) ----------
+# لعبة جديدة: زد سطر هنا، وحط لقطة 960×540 في media/، ثم شغّل البناء. الترتيب هنا هو ترتيب العرض.
+ARCADE = [
+  dict(u='games/hajwala/', t='هجولة وطعوس', img='media/game-hajwala.jpg', alt='وانيت أحمر يفحّط في ساحة ووراه دخان الكفرات',
+       d='فحّط في الساحة، اطلع طعس الجبّار، واهرب من الدوريات. وتنلعب أونلاين مع أربعة من أخوياك في نفس الديرة.',
+       tags=['ثلاثية الأبعاد', 'أونلاين لين 5 لاعبين', 'جوال وكمبيوتر'], k='لعبة هجولة تفحيط تطعيس طعوس سيارات أونلاين سباق درفت'),
+]
+ARCADE_CSS = '''<style>
+.arcade{display:grid;gap:18px}
+.game{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .2s}
+.game:hover{border-color:var(--teal)}.game:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.game img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.game>span{display:flex;flex-direction:column;justify-content:center;align-items:start;gap:12px;padding:26px}
+.game b{font-size:clamp(24px,2.8vw,36px);line-height:1.25;font-weight:900}
+.game small{font-size:14px;color:var(--muted)}
+.game .btn{margin:4px 0 0}
+#restaurants{scroll-margin-top:16px}#restaurants h3{margin:26px 0 12px;font-size:20px}
+@media(max-width:760px){.game{grid-template-columns:1fr}.game>span{padding:18px}.game .btn{width:100%;text-align:center}}
+</style>
+'''
+
+def game_card(g):
+    return (f'<a class="game" href="../{g["u"]}"><img src="../{g["img"]}" width="960" height="540" alt="{e(g["alt"])}">'
+            f'<span><b>{e(g["t"])}</b><span>{e(g["d"])}</span><small>{e(" · ".join(g["tags"]))}</small><span class="btn wa">العب الحين</span></span></a>')
+
 # ---------- صفحة خدمة ----------
 def service_page(s):
     url = SITE + s['slug'] + '/'
@@ -331,19 +359,33 @@ def service_page(s):
               {'@type': 'ListItem', 'position': 2, 'name': s['title'], 'item': url}]},
           faq_ld(s['faq'])]
     order = e(wa(s['label']))
-    others = ''.join(f'<a href="../{o["slug"]}/">{o["icon"]} {e(o["title"])}</a>' for o in SERVICES if o is not s)
-    body = f'''<a class="skip" href="#main">انتقل إلى المحتوى</a>
-{studio_header(1, 'service', wa(s['label']))}
-<main id="main" class="wrap">
-  <nav class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a> ‹ <span>{e(s['title'])}</span></nav>
-  <section class="hero">
+    arcade = ARCADE if s['slug'] == 'games' else []
+    others = ''.join(f'<a href="../{o["slug"]}/{"#restaurants" if o["slug"] == "games" else ""}">{o["icon"]} {e(o["title"])}</a>' for o in SERVICES if o is not s)
+    crumb, top = s['title'], f'''<section class="hero">
     <span class="studio-kicker">خدمات الاستوديو</span>
     <h1>{e(s['h1'])}</h1>
     <p class="sub">{e(s['short'])}</p>
     <a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب {e(s['label'])} عبر واتساب</a>
+  </section>'''
+    examples = f'''<section><h2>{e(s['examples_title'])}</h2>{s['examples']()}</section>'''
+    if arcade:  # ألعابنا أول، وألعاب المطاعم تحتها
+        crumb = 'ألعاب'
+        top = f'''<section class="hero">
+    <span class="studio-kicker">ألعاب الاستوديو</span>
+    <h1>العب الحين من المتصفح</h1>
+    <p class="sub">بدون تحميل، على الجوال والكمبيوتر.</p>
   </section>
+  <section class="arcade" aria-label="ألعابنا">{''.join(map(game_card, arcade))}</section>'''
+        examples = f'''<section id="restaurants"><span class="studio-kicker">{e(s['title'])}</span><h2>{e(s['h1'])}</h2>
+    <p class="muted">{e(s['short'])}</p>
+    <h3>جرّب النماذج</h3>{s['examples']()}</section>'''
+    body = f'''<a class="skip" href="#main">انتقل إلى المحتوى</a>
+{studio_header(1, 'games' if arcade else 'service', wa(s['label']))}
+<main id="main" class="wrap">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="../">الرئيسية</a> ‹ <span>{e(crumb)}</span></nav>
+  {top}
   {'<section class="card hl"><h2>الأسعار <span>(عرض التأسيس)</span></h2>' + prices_html() + '</section>' if s.get('prices') else ''}
-  <section><h2>{e(s['examples_title'])}</h2>{s['examples']()}</section>
+  {examples}
   <section class="card"><h2>وش نسوي لك؟</h2><ul class="ticks">{''.join(f'<li>{e(b)}</li>' for b in s['bullets'])}</ul></section>
   <section><h2>كيف تطلب؟</h2><ol class="steps"><li>اضغط «اطلب عبر واتساب»، ويفتح لك برسالة جاهزة. أرسلها.</li><li>ضياء، مساعدة علي، تسألك عن طلبك سؤال سؤال.</li><li>علي يرسل لك العرض ويبدأ الشغل بعد موافقتك.</li></ol>
     <p class="center"><a class="btn wa" href="{order}" target="_blank" rel="noopener">اطلب {e(s['label'])} الحين</a></p></section>
@@ -356,7 +398,11 @@ def service_page(s):
 '''
     out = ROOT / s['slug'] / 'index.html'
     out.parent.mkdir(exist_ok=True)
-    out.write_text(studio_chrome(head(f'{s["title"]} — استوديو ليشو', s['meta'], s['slug'] + '/', ld, depth=1), 1, ' studio-inner') + body, encoding='utf-8', newline='\n')
+    title, desc = ('ألعاب عربية تنلعب من المتصفح — استوديو ليشو', f'العب {" و".join(g["t"] for g in arcade)} من المتصفح بدون تحميل، على الجوال والكمبيوتر. وتحتها ألعاب للمطاعم والكافيهات بشعار محلك.') if arcade else (f'{s["title"]} — استوديو ليشو', s['meta'])
+    page = studio_chrome(head(title, desc, s['slug'] + '/', ld, depth=1), 1, ' studio-inner')
+    if arcade:
+        page = page.replace('</head>', ARCADE_CSS + '</head>', 1)
+    out.write_text(page + body, encoding='utf-8', newline='\n')
 
 # ---------- صفحة الحلقات (من tools/videos.json — حدّثه بـ python tools/fetch_videos.py) ----------
 def episodes_page():
@@ -424,6 +470,7 @@ DEMOS = [
 def search_index():
     idx = [{'t': s['title'], 'd': s['short'], 'k': s['label'] + ' ' + ' '.join(s['bullets']), 'u': s['slug'] + '/', 'g': 'خدمة', 'i': s['icon']} for s in SERVICES]
     idx += [{'t': t, 'd': 'نموذج تقدر تجربه', 'k': k, 'u': u, 'g': 'نموذج', 'i': next(s['icon'] for s in SERVICES if s['slug'] == g)} for u, t, k, g in DEMOS if (ROOT / u).exists()]
+    idx += [{'t': 'لعبة ' + g['t'], 'd': g['d'], 'k': g['k'], 'u': g['u'], 'g': 'لعبة', 'i': '🎮'} for g in ARCADE]
     idx.append({'t': 'حلقات علي وليشو وعالم ليشو', 'd': 'كل حلقات القناتين', 'k': 'حلقات يوتيوب قناة عالم ليشو ليشو يدور وظيفة سرقة ماتريكس', 'u': 'episodes/', 'g': 'صفحة', 'i': '📺'})
     idx += [{'t': p['title'], 'd': p.get('description', ''), 'k': ' '.join(p.get('tags', [])), 'u': f'blog/{p["slug"]}/', 'g': 'مقال', 'i': '📰'} for p in POSTS]
     (ROOT / 'assets' / 'search-index.js').write_text('// مولّد من tools/build_site.py — لا تعدّله يدويًا\nwindow.SEARCH_INDEX = ' + json.dumps(idx, ensure_ascii=False, indent=0) + ';\n', encoding='utf-8', newline='\n')
@@ -498,7 +545,7 @@ def home():
     (ROOT / 'index.html').write_text(h + body + tail, encoding='utf-8', newline='\n')
 
 def sitemap():
-    urls = [''] + [s['slug'] + '/' for s in SERVICES] + [u for u, *_ in DEMOS if (ROOT / u).exists() and not u.startswith('demos/')]  # علامات خيالية: noindex وما تدخل sitemap
+    urls = [''] + [s['slug'] + '/' for s in SERVICES] + [g['u'] for g in ARCADE] + [u for u, *_ in DEMOS if (ROOT / u).exists() and not u.startswith('demos/')]  # علامات خيالية: noindex وما تدخل sitemap
     urls.append('episodes/')
     if (ROOT / 'blog' / 'index.html').exists(): urls.append('blog/')
     urls += [f'blog/{p["slug"]}/' for p in POSTS if (ROOT / 'blog' / p['slug']).exists()]

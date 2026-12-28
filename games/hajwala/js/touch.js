@@ -61,7 +61,7 @@ function touchTick(dt) {
   if (!TC.on) return; const play = game.state === 'play'; if (!play) { if (TC.ptr.size) clearTouch(); return; } if (TC.w !== foot.on) { TC.w = foot.on; clearTouch(); }
   if (save.tc.mode === 'tilt' && !foot.on) drawPad(); TC.stuck = !foot.on && !NET.brk && inp.th && P.sp < 1.2 && !game.locked && P.crash <= 0 ? (TC.stuck || 0) + dt : Math.max(0, (TC.stuck || 0) - dt * .6); if ((TC.nT -= dt) > 0) return; TC.nT = .12;
   const z = zone(), nc = foot.on && nearCar(), set = (id, v) => { const e = $(id); e.hidden = !v; if (v && e.textContent !== v) e.textContent = v; };
-  set('t_act', z?.f ? z.t.replace(/^X /, '') : ''); TC.prompt = z && !z.f ? z.t : ''; set('t_foot', foot.on ? nc ? 'اركب ' + (nc.me ? 'سيارتك' : nc.c.S.name) : '' : game.mode === 'free' && P.sp < 1.5 && !P.air && P.crash <= 0 ? 'انزل من السيارة' : '');
+  set('t_act', z?.f ? z.t.replace(/^X /, '') : ''); TC.prompt = z && !z.f ? z.t : ''; set('t_foot', foot.on ? nc ? 'اركب ' + (nc.me ? 'سيارتك' : nc.c.S.name) : '' : game.mode === 'free' && P.sp < 1.5 && !inp.th && !P.air && P.crash <= 0 ? 'انزل من السيارة' : '');
   const low = P.psiT < 30; set('t_psi', foot.on || P.psi !== P.psiT ? '' : P.sand && !low ? 'نسّم الكفرات للرمل' : !P.sand && low ? 'عبّي الكفرات للشارع' : ''); set('t_fix', TC.stuck > 2.5 ? 'عدّل السيارة' : ''); $('t_ski').classList.toggle('off', !P.ski && (P.sp < 9 || P.sand || P.air)); $('t_ni').classList.toggle('off', P.nitro < .03);
 }
 

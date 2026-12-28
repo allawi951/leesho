@@ -1,19 +1,19 @@
-import * as THREE from './three.js?v=1010e4ae';
-import * as X from './gl.js?v=1010e4ae';
-import { buildSky, moveSky } from './sky.js?v=1010e4ae';
-import { buildFlora } from './flora.js?v=1010e4ae';
-import * as Rd from './road.js?v=1010e4ae';
-import * as T from './things.js?v=1010e4ae';
-import { Rider, RIDES, SKINS, LOOKS, loadBody, makeRide } from './rider.js?v=1010e4ae';
-import * as S from './sfx.js?v=1010e4ae';
-import { rpc, LS, dev } from './net.js?v=1010e4ae';
+import * as THREE from './three.js?v=1dd4caf7';
+import * as X from './gl.js?v=1dd4caf7';
+import { buildSky, moveSky } from './sky.js?v=1dd4caf7';
+import { buildFlora } from './flora.js?v=1dd4caf7';
+import * as Rd from './road.js?v=1dd4caf7';
+import * as T from './things.js?v=1dd4caf7';
+import { Rider, RIDES, SKINS, LOOKS, loadBody, makeRide } from './rider.js?v=1dd4caf7';
+import * as S from './sfx.js?v=1dd4caf7';
+import { rpc, LS, dev } from './net.js?v=1dd4caf7';
 const { clamp, lerp, damp, smooth, rnd, pick, V, QT, Euler, TAU, G, post } = X, $ = i => document.getElementById(i), fmt = n => Math.floor(n).toLocaleString('en-US'), up = V(0, 1, 0);
 export const M = { ph: 'load' }; export let H; const save = { bests: LS.get('bests', {}), mode: LS.get('mode', 'mix'), tot: LS.get('tot', 0), skin: LS.get('skin2', 'a'), look: LS.get('look', 'sanad'), name: LS.get('name', ''), mute: LS.get('mute', false), q: LS.get('q', -1), runs: LS.get('runs2', 0) };
 const keep = () => { for (const k in save) LS.set({ skin: 'skin2', runs: 'runs2' }[k] || k, save[k]); }, touch = matchMedia('(pointer:coarse)').matches, ORDER = ['bike', 'board', 'skate', 'kite'], MODES = { mix: 'مكس', bike: 'سيكل', board: 'سكيت', skate: 'جزم سكيتي', kite: 'طائرة ورقية' }, best = () => save.bests[save.mode] || 0, one = () => save.mode !== 'mix', first = () => one() ? save.mode : 'bike'; if (!MODES[save.mode]) save.mode = 'mix';
 let obs = [], gen = 0, pend = null, adk = {}, last = 0, shake = 0, camP = V(), camL = V(), camU = V(0, 1, 0), upT = V(0, 1, 0), camR = 0, camF = 60, fresh = true, tier = 1, orb = 0, body = new QT(), bodyE = V(), pod = null, slow = 1, tut = 0, tutOK = {}, gulls = [], rows = null;
 
 // ===== التجهيز =====
-async function boot() { const st = t => $('ldt').textContent = t; await Promise.all([loadBody(), ...['800 40px Tajawal', '40px Lalezar'].map(f => document.fonts.load(f, 'اب'))].map((p, i) => i ? p.catch(() => 0) : p)); tier = save.q >= 0 ? save.q : touch ? ((navigator.deviceMemory || 4) >= 6 ? 1 : 0) : 2; X.init($('c'), tier); X.common(); st('نرسم الغيوم...'); await tickF(); buildSky(); buildFlora(); Rd.buildRoad(); T.buildFx(); Rd.setAds(defaults(await imgs())); st('نجهّز الطريق...'); await tickF(); H = new Rider(LOOKS[save.look] ? save.look : 'sanad', skinO()); for (let i = 0; i < 7; i++) { const m = T.spawn('gull'); m.castShadow = false; gulls.push({ m, a: rnd(TAU), r: rnd(18, 40), y: rnd(16, 34), u: rnd(20, 90), d: rnd(40, 200) }); } bind(); menu(); $('load').hidden = true; last = performance.now(); requestAnimationFrame(loop); loadAds(); board(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => 0); }
+async function boot() { const st = t => $('ldt').textContent = t; await Promise.all([loadBody(), ...['800 40px Tajawal', '40px Lalezar'].map(f => document.fonts.load(f, 'اب'))].map((p, i) => i ? p.catch(() => 0) : p)); tier = save.q >= 0 ? save.q : touch ? ((navigator.deviceMemory || 4) >= 6 ? 1 : 0) : 2; X.init($('c'), tier); X.common(); st('نرسم الغيوم...'); await tickF(); buildSky(); buildFlora(); Rd.buildRoad(); T.buildFx(); Rd.setAds(defaults(await imgs())); st('نجهّز الطريق...'); await tickF(); H = new Rider(LOOKS[save.look] ? save.look : 'sanad', skinO()); for (let i = 0; i < 7; i++) { const m = T.spawn('gull'); m.castShadow = false; gulls.push({ m, a: rnd(TAU), r: rnd(18, 40), y: rnd(16, 34), u: rnd(20, 90), d: rnd(40, 200) }); } T.warmCars(1); X.frame(1 / 60); T.warmCars(0); bind(); menu(); $('load').hidden = true; last = performance.now(); requestAnimationFrame(loop); loadAds(); board(); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => 0); }
 const tickF = () => new Promise(r => setTimeout(r, 20)), skinO = () => SKINS.find(s => s.id === save.skin) || SKINS[0];
 const imgs = () => Promise.all(['img/logo.png', 'img/wordmark.png', 'img/leesho-studio-logo-02.png'].map(s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; })));
 // لوحات القناة: تطلع إذا ما فيه إعلانات أو بدون نت
@@ -41,7 +41,7 @@ function pts(name, n, o = {}) { M.mT = 4.5; const k = M.mult * (M.dT > 0 ? 2 : 1
 // ===== توليد الطريق =====
 const plan = big => { M.spE = 0; M.spAt = M.ride !== 'kite' && rnd() < .8 ? M.s + rnd(230, 290) : 0; };
 const add = (k, s, u, o = {}) => { const m = T.spawn(k, o.i || 0), a = { k, m, s, u, y: o.y || 0, v: o.v || 0, ...o }; T.put(m, s, u, a.y, o.yaw || 0); obs.push(a); return a; }, diff = () => clamp(M.dist / 5200);
-function carAt(s, on) { const k = pick(['sedan', 'sedan', 'van', 'van', 'truck']); add(k, s, on ? -2.55 : 2.55, { i: rnd(6) | 0, v: on ? -rnd(7, 10) : rnd(7, 10), yaw: on ? Math.PI : 0, car: 1 }); }
+function carAt(s, on) { const k = pick(['sedan', 'sedan', 'suv', 'suv', 'pickup', 'pickup', 'van', 'truck', 'tanker']); add(k, s, on ? -2.55 : 2.55, { i: rnd(8) | 0, v: on ? -rnd(7, 10) : rnd(7, 10), yaw: on ? Math.PI : 0, car: 1 }); }
 function fill() { const kite = M.ride === 'kite', end = M.segE; while (gen < M.s + 330 && gen < end - (kite ? 230 : 120)) { const d = diff(), q = Rd.sample(gen); if (kite) { const a = kiteLine(gen); if (rnd() < .60) for (let i = 0; i < 4; i++) { const p = kiteLine(gen + i * 13); add('ring', gen + i * 13, p[0], { y: p[1], hy: p[1] }); } else for (let i = 0; i < 1 + (rnd() < .4 + d * .5) + (rnd() < d * .7); i++) add('balloon', gen + rnd(18), a[0] + rnd(-11, 11), { y: Math.max(7, a[1] + rnd(-4, 5)), i: rnd(3) | 0 }); gen += 58 - d * 12; continue; }
     if (M.spAt && gen > M.spAt - 16) { const s0 = M.spAt, lp = M.spN++ % 2 === 0; M.spAt = 0; if (lp) { M.spE = s0 + 10; obs.push({ k: 'loop', m: T.loop(s0 + 5), a: s0 + 5, s: s0 + 10, u: 0, y: 0, v: 0, spi: 1, lp }); } else { M.spE = s0 + T.SP.L; obs.push({ k: 'spiral', m: T.spiral(s0), a: s0, s: M.spE, u: 0, y: 0, v: 0, spi: 1 }); } gen = M.spE + 34; continue; } const near = M.spAt && gen > M.spAt - 125 || M.spE && gen < M.spE + 130, r = near ? rnd(.46, 1) : rnd(), st = Math.abs(q.k) < .006; if (r < .30 + d * .12) { carAt(gen + 45, 1); if (rnd() < d * .45) carAt(gen, 0); } else if (r < .46) carAt(gen, 0); else if (r < .62) { const u0 = pick([-2.4, 0, 2.4]); for (let i = 0; i < 4; i++) add('cone', gen + i * 1.5, u0 + (i - 1.5) * .8, { cone: 1, row: gen }); }
     else if (r < .78) { const n = rnd() < d * .7 ? 2 : 1, L = [-3.3, 0, 3.3].sort(() => rnd() - .5); for (let i = 0; i < n; i++) add('barrier', gen, L[i], { bar: 1 }); } else if (st || r > .9) { const u = pick([-2.4, 0, 2.4]); add('kick', gen, u, { kick: 1 }); if (rnd() < .6) for (let i = 0; i < 3; i++) add('ring', gen + 9 + i * 6, u, { y: 2.6 + [.4, .9, .3][i], ring: 1 }); if (rnd() < .3 + d * .4) add('barrier', gen + 13, u, { bar: 1 }); } gen += lerp(46, 27, d) + rnd(16); }

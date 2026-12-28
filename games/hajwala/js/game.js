@@ -317,7 +317,7 @@ function bindUI() {
 function crowdCheer(a) { let n = 0; for (const p of crowd) if (p.down <= 0 && Math.hypot(p.x - foot.x, p.z - foot.z) < 14 && n < 3 && Math.random() < .5) { say(p, a[n++]); } if (n) game.horn = 1.5; }
 const padB = {}, _white = new THREE.Color('#fff');
 function readInput() {
-  if (game.bot) return game.bot(); const k = c => keys[c] ? 1 : 0; let th = Math.max(k('KeyW'), k('ArrowUp')) - Math.max(k('KeyS'), k('ArrowDown')), st = Math.max(k('KeyA'), k('ArrowLeft')) - Math.max(k('KeyD'), k('ArrowRight')), hb = k('Space'), ni = Math.max(k('ShiftLeft'), k('ShiftRight'));
+  const k = c => keys[c] ? 1 : 0; let th = Math.max(k('KeyW'), k('ArrowUp')) - Math.max(k('KeyS'), k('ArrowDown')), st = Math.max(k('KeyA'), k('ArrowLeft')) - Math.max(k('KeyD'), k('ArrowRight')), hb = k('Space'), ni = Math.max(k('ShiftLeft'), k('ShiftRight'));
   let gp; try { gp = [...navigator.getGamepads()].find(g => g); } catch { }
   if (gp && gp.buttons.length > 9) { const v = i => gp.buttons[i]?.value || 0, a = gp.axes[0]; th = th || v(7) - v(6); if (Math.abs(a) > .12) st = -a; hb = hb || v(0); ni = ni || v(5); [[1, 'KeyE'], [2, 'KeyF'], [3, 'KeyC'], [8, 'KeyR'], [9, 'KeyP'], [10, 'KeyH'], [11, 'KeyG'], [12, 'KeyX']].forEach(([i, c]) => { const d = v(i) > .5; if (d && !padB[i]) dispatchEvent(new KeyboardEvent('keydown', { code: c })); padB[i] = d; }); }
   Object.assign(inp, { th, st, hb, ni }); touchInput();

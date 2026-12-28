@@ -1,8 +1,8 @@
 // الطريق الساحلي اللانهائي: منحنى حقيقي يتولّد قدام اللاعب، وحوله التلال والبحر والأشجار.
-import * as THREE from './three.js?v=a654e7e8';
-import { G, R, Q, scene, mat, V, V2, M4, QT, TAU, rnd, clamp, lerp, smooth, pick, part, merge, box, cyl, tube, prop, cv, col } from './gl.js?v=a654e7e8';
-import { WATER } from './sky.js?v=a654e7e8';
-import { GEO, leafM, trunkM, grassM } from './flora.js?v=a654e7e8';
+import * as THREE from './three.js?v=ac7995fc';
+import { G, R, Q, scene, mat, V, V2, M4, QT, TAU, rnd, clamp, lerp, smooth, pick, part, merge, box, cyl, tube, prop, cv, col } from './gl.js?v=ac7995fc';
+import { WATER } from './sky.js?v=ac7995fc';
+import { GEO, leafM, trunkM, grassM } from './flora.js?v=ac7995fc';
 export const DS = 2, L = 64, HW = 5.2, LIM = 6.3; // خطوة العينات، طول القطعة، نصف عرض الشارع، حد السياج
 let S = [], i0 = 0, gen, seed = 1; const r = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const t = seed / 2147483647; return b === undefined ? t * a : a + t * (b - a); };
 // ===== المنحنى =====
@@ -20,7 +20,9 @@ export const ground = (s, u) => height(sample(s), s, u);
 
 // ===== البرك: خريطة وحدة للصورة وللرذاذ =====
 const MW = 1024, MH = 48, MD = new Uint8Array(MW * MH * 4); let maskT;
-function mask() { for (let x = 0; x < MW; x++) for (let y = 0; y < MH; y++) { const u = (y / MH - .5) * 12, w = (a, b, p) => { const n = Math.round(MW / a), q = (i, j) => nz((i % n + n) % n + p, j), f = x / MW * n, i = Math.floor(f), t = smooth(f - i), j = Math.floor(u / b + 50), v = smooth(u / b + 50 - j); return lerp(lerp(q(i, j), q(i + 1, j), t), lerp(q(i, j + 1), q(i + 1, j + 1), t), v); }; const big = w(64, 40, 0), m = w(20, 5, 90), f = w(8, 2.4, 300); const v = clamp(big * .62 + m * .42 + f * .16 - .150 - (Math.abs(u) > 5 ? .06 : 0)); MD[(y * MW + x) * 4] = v * 255; MD[(y * MW + x) * 4 + 3] = 255; } maskT = new THREE.DataTexture(MD, MW, MH); maskT.wrapS = THREE.RepeatWrapping; maskT.magFilter = maskT.minFilter = THREE.LinearFilter; maskT.needsUpdate = true; }
+// برك صغيرة متفرقة: وحدة كل ~55 م، وبينها طريق ناشف
+const PUD = Array.from({ length: 18 }, (_, i) => { const r = n => { const q = Math.sin(i * 91.7 + n * 47.3) * 9176.31; return q - Math.floor(q); }; return { s: 40 + i * 56 + r(1) * 26, u: (r(2) - .5) * 8.4, l: 5 + r(3) * 7, w: 1.5 + r(4) * 1.5 }; });
+function mask() { for (let x = 0; x < MW; x++) for (let y = 0; y < MH; y++) { const u = (y / MH - .5) * 12, w = (a, b, p) => { const n = Math.round(MW / a), q = (i, j) => nz((i % n + n) % n + p, j), f = x / MW * n, i = Math.floor(f), t = smooth(f - i), j = Math.floor(u / b + 50), v = smooth(u / b + 50 - j); return lerp(lerp(q(i, j), q(i + 1, j), t), lerp(q(i, j + 1), q(i + 1, j + 1), t), v); }; let k = 0; for (const p of PUD) { let d = Math.abs(x - p.s); d = Math.min(d, MW - d); k = Math.max(k, 1 - Math.hypot(d / p.l, (u - p.u) / p.w)); } const v = k > 0 ? clamp(.36 + k * .34 + (w(8, 2.4, 300) - .5) * .16) : .34; MD[(y * MW + x) * 4] = v * 255; MD[(y * MW + x) * 4 + 3] = 255; } maskT = new THREE.DataTexture(MD, MW, MH); maskT.wrapS = THREE.RepeatWrapping; maskT.magFilter = maskT.minFilter = THREE.LinearFilter; maskT.needsUpdate = true; }
 export const WET = .50; export const wet = (s, u) => Math.abs(u) < 5.7 && MD[((clamp(Math.floor((u / 12 + .5) * MH), 0, MH - 1)) * MW + ((Math.floor(s) % MW) + MW) % MW) * 4] / 255 > WET;
 
 // ===== المواد =====

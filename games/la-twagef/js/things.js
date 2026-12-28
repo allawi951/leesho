@@ -1,8 +1,8 @@
 // أشياء الطريق: السيارات والحواجز والأقماع والمنصات والحلقات والمناطيد والرذاذ
-import * as THREE from './three.js?v=e5c3cc16';
-import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=e5c3cc16';
-import { P, sample } from './road.js?v=e5c3cc16';
-import { CAR, carMesh, warm } from './cars.js?v=e5c3cc16'; export { CAR };
+import * as THREE from './three.js?v=ef3d250e';
+import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=ef3d250e';
+import { P, sample } from './road.js?v=ef3d250e';
+import { CAR, carMesh, warm } from './cars.js?v=ef3d250e'; export { CAR };
 const geos = {}, pool = {}; 
 function geo(k, i) { const id = k + i; return geos[id] ||= build(k, i); }
 function build(k, i) { if (k === 'cone') return merge([part(box(.42, .04, .42), '#22263a', { at: [0, .02, 0] }), part(cyl(.035, .16, .62, 14), '#ff6a1f', { at: [0, .34, 0] }), part(cyl(.082, .108, .13, 14), '#fff', { at: [0, .40, 0] })]);

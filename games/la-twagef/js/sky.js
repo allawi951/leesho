@@ -1,6 +1,6 @@
 // السماء: غيوم ركامية مبنية من آلاف الكرات المتداخلة، تنرسم مرة وحدة على بانوراما. وبعدها البحر والجبال البعيدة.
-import * as THREE from './three.js?v=c09028f4';
-import { G, R, Q, scene, cam, mat, V, V2, TAU, rnd, clamp, lerp, smooth } from './gl.js?v=c09028f4';
+import * as THREE from './three.js?v=e5c3cc16';
+import { G, R, Q, scene, cam, mat, V, V2, TAU, rnd, clamp, lerp, smooth } from './gl.js?v=e5c3cc16';
 let dome, sea, hills, rt;
 export function bakeClouds() {
   const W = Q.pano, H = Math.round(W * .1432 * 1.25), P = [], add = (a, e, r, z, L, b) => P.push([a, e, r, z, L[0], L[1], L[2], b]); let sd = 4242; const r = (a = 1, b) => { sd = (sd * 16807) % 2147483647; const t = sd / 2147483647; return b === undefined ? t * a : a + t * (b - a); };

@@ -1,5 +1,7 @@
 // الصوت: مكينة مبنية من نبضات الاحتراق + تسجيلات حقيقية (CC0) للصدمات والزجاج والجمهور والمطر
-const snd = { on: false, vol: .7, station: 0, buf: {}, eng: {} };
+// مستوى الصوت: 0 و25 و50 و75 و100، و75 هو المستوى الأصلي
+const vGain = l => (l / 75) ** 1.5, volRow = (k, n, v) => `<div class="vol" role="group" aria-label="${n}"><b>${n}</b><span>${[0, 25, 50, 75, 100].map(l => `<button type="button" data-vol="${k}" data-l="${l}" aria-pressed="${l === v}"${l && l <= v ? ' class="lo"' : ''}>${l}</button>`).join('')}</span></div>`;
+const snd = { on: false, vs: 75, vm: 0, station: 0, buf: {}, eng: {} };
 const STATIONS = ['بدون راديو', 'إيقاع البر', 'ليل المدينة'];
 const BANK = [900, 1700, 2900, 4500, 6600];
 const ENG = { // عدد السلندرات، رنين العادم، خشونة، نعومة
@@ -41,7 +43,7 @@ function initAudio() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; setupAudio(new AC());
 }
 function setupAudio(c) {
-  snd.ctx = c; const m = snd.master = c.createGain(); m.gain.value = snd.vol; const cp = c.createDynamicsCompressor(); cp.threshold.value = -14; cp.ratio.value = 5; const og = c.createGain(); og.gain.value = .78; m.connect(cp).connect(og).connect(c.destination);
+  snd.ctx = c; const m = snd.master = c.createGain(); m.gain.value = .7 * vGain(snd.vs); const mg = snd.mus = c.createGain(); mg.gain.value = .7 * vGain(snd.vm); const cp = c.createDynamicsCompressor(); cp.threshold.value = -14; cp.ratio.value = 5; const og = c.createGain(); og.gain.value = .78; mg.connect(cp); m.connect(cp).connect(og).connect(c.destination);
   const sr = c.sampleRate, ir = c.createBuffer(2, sr * 1.5, sr); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; lp += ((Math.random() * 2 - 1) - lp) * (.7 * Math.exp(-t * 2) + .08); d[i] = lp * Math.exp(-t * 4.6) * (t < .012 ? 0 : 1); } for (const [t, a] of [[.031, .8], [.057, .6], [.09, .45]]) d[(t + ch * .004) * sr | 0] += a; }
   snd.rev = c.createGain(); const cv = c.createConvolver(); cv.buffer = ir; snd.wet = c.createGain(); snd.wet.gain.value = .3; snd.rev.connect(cv).connect(snd.wet).connect(m);
   const nb = snd.noise = c.createBuffer(1, sr * 2, sr), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -49,7 +51,7 @@ function setupAudio(c) {
   snd.wind = snd.loopOf(nb, 'lowpass', 500, .5); snd.sand = snd.loopOf(nb, 'bandpass', 420, .6); snd.roll = snd.loopOf(nb, 'lowpass', 240, .7);
   snd.sq1 = snd.loopOf(squealBuf(760, 1), 'lowpass', 4200, .4, .35); snd.sq2 = snd.loopOf(squealBuf(980, 4), 'lowpass', 4600, .4, .35);
   const sc = c.createBuffer(1, sr * 2, sr), sd = sc.getChannelData(0); for (const [f, q, k] of [[640, 18, .5], [1430, 26, .5], [2380, 30, .45], [3700, 20, .4]]) { const r = reson(d, sr, f, q); norm(r, k); for (let i = 0; i < sd.length; i++) sd[i] += r[i]; } norm(sd, .8); snd.scrape = snd.loopOf(sc, 'highpass', 400, .4, .4);
-  snd.radio = c.createGain(); snd.radio.gain.value = .5; snd.radio.connect(m); snd.next = c.currentTime + .1; snd.step = 0;
+  snd.radio = c.createGain(); snd.radio.gain.value = .5; snd.radio.connect(mg); snd.next = c.currentTime + .1; snd.step = 0;
   snd.ex = c.createGain(); snd.exlp = c.createBiquadFilter(); snd.exlp.type = 'lowpass'; snd.exlp.Q.value = .8; snd.ex.gain.value = 0; snd.exlp.connect(snd.ex).connect(m); const er = c.createGain(); er.gain.value = .3; snd.ex.connect(er).connect(snd.rev);
   setEngine(snd.want || 'i4');
   snd.ready = Promise.all(Object.entries(ASSETS).filter(([k]) => k.endsWith('.mp3')).map(async ([k, v]) => { try { const b = atob(v.split(',')[1]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); snd.buf[k.slice(0, -4)] = await c.decodeAudioData(a.buffer); } catch (e) { console.warn('audio', k, e); } })).then(() => {

@@ -22,21 +22,15 @@ function takeSave(s) {
   _sig = saveSig(); NET.dirty = false; if (game.state === 'menu') { calcStats(); setCar(); drawMenu(); } store();
 }
 async function login(key, force) {
-  const u = await rpc('hj_login', { p_key: key }); NET.key = key; NET.id = u.id; NET.name = u.name; NET.me = u; lsSet('hajwala1_key', key); lsSet('hajwala1_name', u.name);
+  const u = await rpc('hj_login', { p_key: key }); NET.key = key; NET.id = u.id; NET.pid = u.pid; NET.name = u.name; NET.me = u; lsSet('hajwala1_key', key); lsSet('hajwala1_name', u.name); drawId();
   if (u.save && (force || (u.save.ts || 0) > (save.ts || 0))) takeSave(u.save); else if (!u.save || (save.ts || 0) > (u.save.ts || 0)) { NET.dirty = true; pushSave(); } return u;
 }
-async function account(name) { // يضمن وجود حساب بالاسم المكتوب
-  name = name.trim().replace(/\s+/g, ' '); if (NET.key && !NET.id) try { await login(NET.key); } catch (e) { if (e.message !== 'bad_key') throw e; NET.key = null; }
-  if (!NET.key) { const r = await rpc('hj_register', { p_name: name }); NET.key = r.key; NET.id = r.id; NET.name = r.name; lsSet('hajwala1_key', r.key); lsSet('hajwala1_name', r.name); if (!save.paint && !Object.keys(save.pt).length) save.paint = Math.random() * PAINTS.length | 0; NET.dirty = true; pushSave(); }
-  else if (name !== NET.name) { NET.name = await rpc('hj_rename', { p_key: NET.key, p_name: name }); lsSet('hajwala1_name', NET.name); }
-}
-
 /* ---------- الغرفة ---------- */
 async function goOnline(kind, code) {
-  if (NET.busy) return; NET.busy = true; netMsg('ندوّر لك غرفة...'); initAudio();
+  if (NET.busy) return; if (!NET.key) return openAcct('online'); NET.busy = true; netMsg('ندوّر لك غرفة...'); initAudio();
   try {
-    await account($('oname').value); const r = await rpc('hj_join', { p_key: NET.key, p_code: kind === 'code' ? code : null, p_private: kind === 'new' }); if (NET.on) dropRoom(); enterRoom(r); NET.busy = false; netMsg('');
-  } catch (e) { NET.busy = false; netMsg(netErr(e)); if (NET.on) { dropRoom(); toMenu(); } } NET.busy = false;
+    if (!NET.id) await login(NET.key); const r = await rpc('hj_join', { p_key: NET.key, p_code: kind === 'code' ? code : null, p_private: kind === 'new' }); if (NET.on) dropRoom(); enterRoom(r); NET.busy = false; netMsg('');
+  } catch (e) { NET.busy = false; netMsg(netErr(e)); if (NET.on) { dropRoom(); toMenu(); } if (e.message === 'bad_key') { forget(); openAcct('online', 'in', ERRS.bad_key); } } NET.busy = false;
 }
 function enterRoom(r) {
   Object.assign(NET, { on: true, room: r, sid: r.sid, id: r.me, final: null, brk: false, round: r.round, sendT: 0, infoT: 0, relT: 0, retry: 0 }); NET.t0 = performance.now() - r.t * 1000; NET.now0 = r.now - performance.now() / 1000; NET.brk = r.t >= PLAY;
@@ -61,7 +55,7 @@ async function beat() {
 const myScore = () => NET.final ?? game.score;
 function roster(l) {
   const ids = new Set(l.map(m => m.id)); for (const id of [...NET.peers.keys()]) if (!ids.has(id)) { if (NET.peers.get(id).seen) ui.toast(NET.peers.get(id).name + ' طلع من الغرفة', 2.5); dropPeer(id); dropRtc(id); }
-  for (const m of l) if (m.id !== NET.id) { let r = NET.peers.get(m.id); if (!r) { r = { id: m.id, name: m.name, seat: m.seat, score: m.score, since: performance.now(), buf: [], off: null, S: null, c: null, x: 0, y: 0, z: 0, yaw: 0, vx: 0, vz: 0, vy: 0, w: 0, wk: 0, stun: 0, foot: { on: false, x: 0, y: 0, z: 0, yaw: 0, sp: 0, ph: 0, down: 0, downT: 0, wave: 0, dance: 0 } }; NET.peers.set(m.id, r); if (NET.wsOk) link(m.id); } r.name = m.name; r.seat = m.seat; r.dbScore = m.score; }
+  for (const m of l) if (m.id !== NET.id) { let r = NET.peers.get(m.id); if (!r) { r = { id: m.id, pid: m.pid, name: m.name, seat: m.seat, score: m.score, since: performance.now(), buf: [], off: null, S: null, c: null, x: 0, y: 0, z: 0, yaw: 0, vx: 0, vz: 0, vy: 0, w: 0, wk: 0, stun: 0, foot: { on: false, x: 0, y: 0, z: 0, yaw: 0, sp: 0, ph: 0, down: 0, downT: 0, wave: 0, dance: 0 } }; NET.peers.set(m.id, r); if (NET.wsOk) link(m.id); } r.name = m.name; r.seat = m.seat; r.dbScore = m.score; }
   NET.mySeat = l.find(m => m.id === NET.id)?.seat || 0; NET.wins = Object.fromEntries(l.map(m => [m.id, m.wins]));
 }
 function roundTick() { // 180 ثانية لعب و20 نتائج
@@ -69,9 +63,9 @@ function roundTick() { // 180 ثانية لعب و20 نتائج
   if (t >= PLAY && !NET.brk) { NET.brk = true; if (T.chain) bank(); NET.final = game.score; beat(); setTimeout(beat, 9500); sfx('bank'); }
   NET.left = NET.brk ? CYC - t : PLAY - t; const now = NET.now0 + performance.now() / 1000; sky.target = Math.floor(now / 170) % 3; if (game.state === 'play') sky.rate = .3; setWx([0, 0, 2, 0, 1, 0, 0, 3][Math.floor(now / 60) % 8]);
 }
-function ranking() { return [{ id: NET.id, name: NET.name, seat: NET.mySeat, score: myScore(), me: 1, mob: TC.on }, ...[...NET.peers.values()].map(r => ({ id: r.id, name: r.name, seat: r.seat, mob: r.mob, score: Math.max(r.score || 0, r.live ? 0 : r.dbScore || 0) }))].sort((a, b) => b.score - a.score); }
+function ranking() { return [{ id: NET.id, pid: NET.pid, name: NET.name, seat: NET.mySeat, score: myScore(), me: 1, mob: TC.on }, ...[...NET.peers.values()].map(r => ({ id: r.id, pid: r.pid, name: r.name, seat: r.seat, mob: r.mob, score: Math.max(r.score || 0, r.live ? 0 : r.dbScore || 0) }))].sort((a, b) => b.score - a.score); }
 function drawBoard() {
-  const l = ranking(), li = (e, i) => { const q = document.createElement('li'); q.className = e.me ? 'me' : ''; q.style.setProperty('--c', SEATC[e.seat]); const a = document.createElement('span'), b = document.createElement('b'); a.textContent = (i + 1) + '. ' + e.name; if (e.mob) { const m = document.createElement('i'); m.className = 'ph'; m.title = 'على الجوال'; a.append(m); } b.textContent = fmt(e.score); q.append(a, b); return q; }, s = Math.max(0, Math.ceil(NET.left ?? 0)), mm = (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('board').className = 'on'; $('btime').textContent = NET.brk ? 'راحة' : mm; $('blist').replaceChildren(...l.map(li));
+  const l = ranking(), li = (e, i) => { const q = document.createElement('li'); q.className = e.me ? 'me' : ''; q.style.setProperty('--c', SEATC[e.seat]); const a = document.createElement('span'), b = document.createElement('b'); a.textContent = (i + 1) + '. ' + e.name; if (e.mob) { const m = document.createElement('i'); m.className = 'ph'; m.title = 'على الجوال'; a.append(m); } const n = document.createElement('small'); n.className = 'pid'; n.textContent = e.pid || ''; a.append(n); b.textContent = fmt(e.score); q.append(a, b); return q; }, s = Math.max(0, Math.ceil(NET.left ?? 0)), mm = (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('board').className = 'on'; $('btime').textContent = NET.brk ? 'راحة' : mm; $('blist').replaceChildren(...l.map(li));
   if (NET.brk) { const w = l[0]; $('res').className = 'on'; $('rwin').textContent = l.length < 2 ? 'خلصت الجولة' : !w.score ? 'ما أحد جمع نقاط' : w.me ? 'فزت بالجولة!' : 'الفائز ' + w.name; $('rlist').replaceChildren(...l.map(li)); $('rnext').textContent = 'الجولة الجاية بعد ' + s; }
 }
 
@@ -140,16 +134,14 @@ function dropPeer(id) { const r = NET.peers.get(id); if (!r) return; NET.peers.d
 
 /* ---------- الصفحة ---------- */
 const netMsg = t => { $('omsg').textContent = t; for (const b of ['oquick', 'onew', 'ojoin']) $(b).disabled = NET.busy && !!t; };
-function openOnline() { $('oname').value = NET.name; netMsg(''); drawAcc(); show('online'); if (!NET.name && !TC.on) $('oname').focus(); rpc('hj_top').then(l => { $('otop').replaceChildren(...l.map((e, i) => { const q = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = (i + 1) + '. ' + e.name + (e.wins ? '، فاز ' + e.wins : ''); b.textContent = fmt(e.best); q.append(a, b); return q; })); $('otopw').hidden = !l.length; }).catch(() => netMsg('ما قدرنا نوصل للسيرفر. الأونلاين يحتاج نت، وشغّله من صفحة الموقع')); }
-function drawAcc() { $('okey').textContent = NET.key ? NET.key.replace(/(.{4})(?=.)/g, '$1-') : ''; $('ohave').hidden = !NET.key; }
+function openOnline() { if (!NET.key) return openAcct('online'); netMsg(''); drawId(); show('online'); rpc('hj_top').then(l => { $('otop').replaceChildren(...l.map((e, i) => { const q = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = (i + 1) + '. ' + e.name + (e.wins ? '، فاز ' + e.wins : ''); b.textContent = fmt(e.best); q.append(a, b); return q; })); $('otopw').hidden = !l.length; }).catch(() => netMsg('ما قدرنا نوصل للسيرفر. الأونلاين يحتاج نت، وشغّله من صفحة الموقع')); }
 const netBtn = {
   toOnline: openOnline, oquick: () => goOnline('quick'), onew: () => goOnline('new'), ojoin() { const c = $('ocode').value.trim().toUpperCase(); if (c.length !== 5) return netMsg('الكود خمس خانات'); goOnline('code', c); }, oback: () => show('menu'),
-  ocopy() { copyT(NET.key, 'انسخ رمز الحساب', $('ocopy')); }, copyRoom() { copyT(NETC.site + '?room=' + NET.room.code, '', $('copyRoom')); },
-  async oimp() { const k = $('oimpk').value.replace(/[^a-z0-9]/gi, '').toUpperCase(); if (k.length !== 12) return netMsg('رمز الحساب 12 خانة'); try { await login(k, true); $('oname').value = NET.name; $('oimpk').value = ''; drawAcc(); netMsg('هلا ' + NET.name + '، رجع لك حسابك وسياراتك'); } catch (e) { netMsg(netErr(e)); } },
+  copyRoom() { copyT(NETC.site + '?room=' + NET.room.code, '', $('copyRoom')); },
 };
 function copyT(t, _, b) { const o = b.dataset.t ||= b.textContent, ok = () => { b.textContent = 'انتسخ'; setTimeout(() => b.textContent = o, 1600); }; const old = () => { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); ok(); } catch { } a.remove(); }; navigator.clipboard?.writeText ? navigator.clipboard.writeText(t).then(ok, old) : old(); }
 function netBoot() { // بعد ما تجهز اللعبة
   _sig = saveSig();
-  if (NET.key) login(NET.key).catch(e => { if (e.message === 'bad_key') { NET.key = null; lsSet('hajwala1_key', null); } }); setInterval(pushSave, 12000); addEventListener('pagehide', () => { store(); pushSave(true); leaveRoom(); }); for (const [i, b] of [['ocode', 'ojoin'], ['oimpk', 'oimp'], ['oname', 'oquick']]) $(i).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $(i === 'oname' && $('ocode').value.trim() ? 'ojoin' : b).click(); } });
-  const c = new URLSearchParams(location.search).get('room'); if (c && /^[A-Za-z0-9]{5}$/.test(c)) { openOnline(); $('ocode').value = c.toUpperCase(); netMsg('اكتب اسمك واضغط "ادخل بالكود"'); }
+  if (NET.key) login(NET.key).catch(e => { if (e.message === 'bad_key') { forget(); } }); acBoot(); setInterval(pushSave, 12000); addEventListener('pagehide', () => { store(); pushSave(true); leaveRoom(); }); for (const [i, b] of [['ocode', 'ojoin']]) $(i).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $(b).click(); } });
+  const c = new URLSearchParams(location.search).get('room'); if (c && /^[A-Za-z0-9]{5}$/.test(c)) { $('ocode').value = c.toUpperCase(); openOnline(); if (NET.key) netMsg('اضغط "ادخل بالكود" وتدخل غرفة خويك'); else acMsg('خويك عزمك على غرفته. سجّل أول وتدخل عليه', true); }
 }

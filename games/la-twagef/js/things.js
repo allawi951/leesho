@@ -1,7 +1,7 @@
 // أشياء الطريق: السيارات والحواجز والأقماع والمنصات والحلقات والمناطيد والرذاذ
-import * as THREE from './three.js?v=ac7995fc';
-import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=ac7995fc';
-import { P, sample } from './road.js?v=ac7995fc';
+import * as THREE from './three.js?v=1010e4ae';
+import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=1010e4ae';
+import { P, sample } from './road.js?v=1010e4ae';
 const rb = (w, h, d, r = .12, top = 1, ft = 1) => { // صندوق مدوّر الحواف، ويضيق من فوق
   const s = new THREE.Shape(), a = d / 2, b = h; s.moveTo(-a + r, 0); s.lineTo(a - r, 0); s.quadraticCurveTo(a, 0, a, r); s.lineTo(a * top, b - r); s.quadraticCurveTo(a * top - .02, b, a * top - r, b); s.lineTo(-a * ft + r, b); s.quadraticCurveTo(-a * ft + .02, b, -a * ft, b - r); s.lineTo(-a, r); s.quadraticCurveTo(-a, 0, -a + r, 0); const g = new THREE.ExtrudeGeometry(s, { depth: w - .12, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 2, curveSegments: 5 }); g.translate(0, 0, -(w - .12) / 2); g.rotateY(Math.PI / 2); return g; }; // المقدمة باتجاه -z
 function car(kind, c) { const W = { sedan: 1.76, van: 1.72, truck: 1.95 }[kind], L = { sedan: 4.3, van: 3.6, truck: 5.4 }[kind], g = [], gl = '#20345e', dk = '#1c2030', at = (x, y, z) => ({ at: [x, y, z] }); if (kind === 'sedan') g.push(part(rb(W, .62, L, .16), c, { r: .3, at: [0, .32, 0] }), part(rb(W - .18, .56, 2.25, .12, .70, .62), gl, { r: .12, at: [0, .90, .15] }), part(box(W - .34, .05, 1.35), c, { r: .3, at: [0, 1.46, .13] }), ...[-1, 1].map(s => part(box(.03, .5, .07), c, { at: [s * (W / 2 - .10), 1.15, .2] })));

@@ -1,6 +1,6 @@
 // الأشجار والعشب: بطاقات أوراق مرسومة، تتكرر بآلاف النسخ (Instancing) وتتحرك مع الهوا
-import * as THREE from './three.js?v=ef3d250e';
-import { G, mat, V, TAU, cv, rnd, lerp, clamp, tube, cyl } from './gl.js?v=ef3d250e';
+import * as THREE from './three.js?v=56e288cd';
+import { G, mat, V, TAU, cv, rnd, lerp, clamp, tube, cyl } from './gl.js?v=56e288cd';
 let sd = 9; const r = (a = 1, b) => { sd = (sd * 16807) % 2147483647; const t = sd / 2147483647; return b === undefined ? t * a : a + t * (b - a); };
 export let leafM, grassM, trunkM; export const GEO = {};
 const leafTex = () => cv(512, 512, (c, W) => { c.clearRect(0, 0, W, W); for (let k = 0; k < 760; k++) { const t = r(TAU), f = Math.pow(r(), .62), R = 205 * (1 + .13 * Math.sin(t * 5) + .09 * Math.sin(t * 9 + 2)), x = 256 + Math.cos(t) * f * R, y = 256 + Math.sin(t) * f * R * .86, s = r(13, 27) * (1.2 - f * .5), a = t + r(-.9, .9), g = Math.round(clamp(.5 - Math.sin(t) * f * .30 + r(-.30, .30)) * 255); c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = `rgb(${g},${g},${g})`; c.beginPath(); c.moveTo(-s, 0); c.quadraticCurveTo(-s * .2, -s * .62, s, 0); c.quadraticCurveTo(-s * .2, s * .62, -s, 0); c.fill(); c.restore(); } }, { lin: true });

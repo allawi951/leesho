@@ -122,7 +122,7 @@ function sfx(k, v = 1) {
   if (k === 'prop') { play(pick(['mhit2', 'mhit3']), .5, rr(1, 1.4)); play('thud1', .4, 1.3); }
   if (k === 'land') { play('thud1', .9 * v, .62); play('slam', .5 * v, .55); if (v > .6) play('mhit1', .4 * v, .6); }
   if (k === 'body') { play('thud1', 1, .8, .1); play('slam', .35, 1.2, .1); }
-  if (k === 'horn') play('horn', .7, 1, .5);
+  if (k === 'horn') for (const [t, q] of CLUB.item('horn') || [[0, 1]]) play('horn', .7, q, .5, t);
   if (k === 'air') drum(t, 3400, .5, .16, 1);
   if (k === 'click') pluck(t, 660, .06, .05, 'triangle', 3000);
   if (k === 'beep') pluck(t, 880 * v, .22, .1, 'square', 2500);

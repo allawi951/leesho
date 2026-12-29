@@ -5,7 +5,7 @@
 <meta property="og:title" content="هجولة وطعوس أونلاين"><meta property="og:description" content="خمسة لاعبين في نفس الديرة، وأعلى نقاط في ثلاث دقايق يفوز.">
 <meta name="theme-color" content="#2b100f">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="fonts.css?v=91b6a583"><link rel="stylesheet" href="style.css?v=91b6a583">
+<link rel="stylesheet" href="fonts.css?v=b919d937"><link rel="stylesheet" href="style.css?v=b919d937">
 </head><body data-s="load">
 <div id="stage"></div><div id="storm"></div>
 <div id="load"><h1>هجولة وطعوس</h1><p id="ltext">نشغّل السيارة</p><div><i id="lbar"></i></div></div>
@@ -38,6 +38,7 @@
   <h1>هجولة وطعوس</h1>
   <p class="lead">من الساحة للبر: فحّط، جنّب، نسّم كفراتك واطلع طعس الجبّار.</p>
   <div class="idr"><p class="who">لقبك <b id="rank"></b> ورصيدك <b id="mcash"></b> ريال</p><button id="toAcct"></button></div>
+  <div id="clubM"></div>
   <div id="modes"></div>
   <nav><button id="toGarage">الكراج</button><button id="toHelp">الأزرار والحركات</button><button id="qual"></button><button id="real"></button><button id="full">ملء الشاشة</button><button id="toTouch" class="tco">إعدادات اللمس</button><button id="inst" class="main" hidden>ثبّت اللعبة على جهازك</button></nav>
   <div class="vols"></div>
@@ -73,7 +74,7 @@
   <div class="pick"><button id="gPrev" aria-label="السيارة السابقة">‹</button><h3 id="gname"></h3><button id="gNext" aria-label="السيارة التالية">›</button></div>
   <p id="gtag"></p><div id="gstats"></div><p id="gown">عندك وحدة منها في كراجك</p><button id="gbuy" class="main"></button><button id="gused"></button><div id="gwork"></div><div id="gups"></div>
   <div id="gcol"><h4>لون السيارة</h4><div class="sw" id="paints"></div><h4>لون الدخان</h4><div class="sw" id="smokes"></div></div>
-  <nav><button id="gBack" class="main">تم</button></nav>
+  <nav><button id="toAlbum">مجموعتي: دخان ونيون وبوري</button><button id="gBack" class="main">تم</button></nav>
 </div></section>
 
 <section class="panel" id="help"><div class="col">
@@ -89,21 +90,23 @@
 
 <section class="panel mid" id="pause"><div class="col"><h2>وقفة</h2><p id="pT"></p><nav class="v"><button id="resume" class="main">كمّل</button><button id="copyRoom" hidden>انسخ رابط الغرفة</button><div class="tco trio"><button id="pRadio">الراديو</button><button id="pWx">الجو</button><button id="pTime">الوقت</button></div><button id="pFix" class="tco">عدّل السيارة</button><button id="pTouch" class="tco">إعدادات اللمس</button><div class="vols"></div><button id="again">من البداية</button><button id="quit">القائمة والكراج</button></nav></div></section>
 <section class="panel mid" id="tset"><div class="col"><h2>إعدادات اللمس</h2><nav class="v"><button id="ts_mode"></button><button id="ts_sens"></button><button id="ts_big"></button><button id="ts_flip"></button><button id="ts_as"></button><button id="ts_vib"></button><button id="tsBack" class="main">تم</button></nav></div></section>
-<section class="panel mid" id="end"><div class="col"><div id="medals"></div><h2 id="endT"></h2><p id="endL"></p><p id="endP"></p><nav class="v"><button id="retry" class="main">العب مرة ثانية</button><button id="endMenu">القائمة والكراج</button></nav></div></section>
+<section class="panel mid" id="end"><div class="col"><div id="medals"></div><h2 id="endT"></h2><p id="endL"></p><p id="endP"></p><div id="clubE"></div><nav class="v"><button id="retry" class="main">العب مرة ثانية</button><button id="endMenu">القائمة والكراج</button></nav></div></section>
 
-<script src="three.js?v=91b6a583"></script>
-<script src="assets.js?v=91b6a583"></script>
-<script src="js/world.js?v=91b6a583"></script>
-<script src="js/cars.js?v=91b6a583"></script>
-<script src="js/audio.js?v=91b6a583"></script>
-<script src="js/people.js?v=91b6a583"></script>
-<script src="js/doll.js?v=91b6a583"></script>
-<script src="js/places.js?v=91b6a583"></script>
-<script src="js/damage.js?v=91b6a583"></script>
-<script src="js/player.js?v=91b6a583"></script>
-<script src="js/net.js?v=91b6a583"></script>
-<script src="js/qr.js?v=91b6a583"></script>
-<script src="js/acct.js?v=91b6a583"></script>
-<script src="js/touch.js?v=91b6a583"></script>
-<script src="js/game.js?v=91b6a583"></script>
+<script src="three.js?v=b919d937"></script>
+<script src="assets.js?v=b919d937"></script>
+<script src="../shared/catalog.js?v=b919d937"></script>
+<script src="../shared/club.js?v=b919d937"></script>
+<script src="js/world.js?v=b919d937"></script>
+<script src="js/cars.js?v=b919d937"></script>
+<script src="js/audio.js?v=b919d937"></script>
+<script src="js/people.js?v=b919d937"></script>
+<script src="js/doll.js?v=b919d937"></script>
+<script src="js/places.js?v=b919d937"></script>
+<script src="js/damage.js?v=b919d937"></script>
+<script src="js/player.js?v=b919d937"></script>
+<script src="js/net.js?v=b919d937"></script>
+<script src="js/qr.js?v=b919d937"></script>
+<script src="js/acct.js?v=b919d937"></script>
+<script src="js/touch.js?v=b919d937"></script>
+<script src="js/game.js?v=b919d937"></script>
 </body></html>

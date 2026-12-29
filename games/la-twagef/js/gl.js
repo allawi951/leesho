@@ -1,5 +1,5 @@
 // المحرك: مواد مرسومة، ظلال، مراية الماء، وطبقات الصورة النهائية (توهّج، أشعة شمس، ضبابية حركة، ACES)
-import * as THREE from './three.js?v=ef3d250e';
+import * as THREE from './three.js?v=56e288cd';
 export const { Vector2: V2, Vector3: V3, Vector4: V4, Matrix4: M4, Quaternion: QT, Color, Euler } = THREE;
 export const V = (x = 0, y = 0, z = 0) => new V3(x, y, z), TAU = Math.PI * 2;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); }, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];

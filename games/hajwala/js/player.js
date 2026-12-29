@@ -11,7 +11,7 @@ function placePlayer(x, z, yaw) {
 }
 const upOf = id => { const u = save.up[id] ||= []; while (u.length < 6) u.push(0); return u; };
 function calcStats() {
-  const c = CARS.find(c => c.id === (game.ride || save.car)), u = game.ride ? [0, 0, 0, 0, 0, 0] : upOf(c.id), ru = game.ride ? 0 : carOpt(c.id).rust, l = game.ride ? 0 : save.lift[c.id] || 0;
+  const q = game.run, c = CARS.find(c => c.id === (game.ride || q?.car || save.car)), u = game.ride ? [0, 0, 0, 0, 0, 0] : q ? q.up : upOf(c.id), ru = game.ride || q ? 0 : carOpt(c.id).rust, l = game.ride || q ? 0 : save.lift[c.id] || 0;
   stats = { ...c, acc: c.acc * (1 + u[0] * .07 + u[3] * .08) * (1 - ru * .14), vmax: c.vmax * (1 + (u[0] + u[3]) * .04), grip: c.grip * (1 + u[1] * .05 - l * .025), sand: c.sand * (1 + u[1] * .06 + l * .06), nitro: 1 + u[2] * .35, roll: 1 - u[4] * .17 + l * .12, trf: 1 - u[4] * .14, brk: 1 + u[5] * .13 }; P.S = stats;
 }
 
@@ -196,9 +196,9 @@ function dustPuff(x, z, vx, vy, vz, sand, k = 1) {
   const y = groundH(x, z) + .2;
   if (sand) puff(x, y, z, vx, vy, vz, (.7 + Math.random() * .6) * k, 3.4 * k, 1.1 + Math.random() * 1.1, .72, .52, .33, sky.rain > .5 ? .1 : .5); // غبار
   else if (sky.rain > .4) puff(x, y, z, vx, vy * 1.4, vz, .5 * k, 2.6 * k, .7 + Math.random() * .4, .8, .85, .9, .28); // رذاذ
-  else { const c = smokeC, q = .9 + Math.random() * .1; puff(x, y, z, vx * .8, vy * .8, vz * .8, (.8 + Math.random() * .5) * k, 4.4 * k, 2.6 + Math.random() * 2.2, c.r * q, c.g * q, c.b * q, .74); }
+  else { const c = smokeL ? smokeL[Math.random() * smokeL.length | 0] : smokeC, q = .9 + Math.random() * .1; puff(x, y, z, vx * .8, vy * .8, vz * .8, (.8 + Math.random() * .5) * k, 4.4 * k, 2.6 + Math.random() * 2.2, c.r * q, c.g * q, c.b * q, .74); }
 }
-const smokeC = new THREE.Color();
+const smokeC = new THREE.Color(); let smokeL = null; // دخان متعدد الألوان من المجموعة
 let emitAcc = 0;
 function carEffects(dt) {
   const S = stats, slip = Math.abs(P.beta), fx = Math.sin(P.yaw), fz = Math.cos(P.yaw), lx = fz, lz = -fx, sand = P.sand;

@@ -1,6 +1,6 @@
 // الهوا: ثلج يتساقط وورق يطير ويراعات، وغبار ناعم ورذاذ من العجلات، وخيط ضوء وراها
-import * as THREE from './three.js?v=94cfa0af';
-import { G, Q, scene, mat, V, V3, col, rnd, clamp, TIERS } from './gl.js?v=94cfa0af';
+import * as THREE from './three.js?v=26a6d20f';
+import { G, Q, scene, mat, V, V3, col, rnd, clamp, TIERS } from './gl.js?v=26a6d20f';
 // ===== الجو حول الكاميرا =====
 let amb, dust, tr; const BX = [30, 15, 40], AMAX = TIERS[2].amb;
 function buildAmb() { const g = new THREE.BufferGeometry(), P = new Float32Array(AMAX * 3), A = new Float32Array(AMAX * 4); for (let i = 0; i < AMAX; i++) { P.set([Math.random() * BX[0], Math.random() * BX[1], Math.random() * BX[2]], i * 3); A.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4); } g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(AMAX * 3).fill(1), 3)); g.setAttribute('aR', new THREE.BufferAttribute(A, 4));

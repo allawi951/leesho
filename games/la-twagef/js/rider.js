@@ -1,6 +1,6 @@
 // اللاعب: جسم منحوت بنعومة، عظام تتحرك بالحركية العكسية (IK)، شعر مصفّف خصلة خصلة، والمركبات الأربع.
-import * as THREE from './three.js?v=94cfa0af';
-import { G, scene, mat, ink, prop, V, V3, M4, QT, Euler, TAU, clamp, lerp, damp, smooth, rnd, part, merge, box, cyl, sph, tor, tube, cap, cv, col } from './gl.js?v=94cfa0af';
+import * as THREE from './three.js?v=26a6d20f';
+import { G, scene, mat, ink, prop, V, V3, M4, QT, Euler, TAU, clamp, lerp, damp, smooth, rnd, part, merge, box, cyl, sph, tor, tube, cap, cv, col } from './gl.js?v=26a6d20f';
 export const RIDES = { bike: { name: 'السيكل', v: 1.04, grip: .95, jump: 6.4 }, board: { name: 'السكيت', v: 1, grip: 1, jump: 7.2 }, skate: { name: 'جزم السكيتي', v: 1.05, grip: 1.22, jump: 7.0 }, kite: { name: 'الطائرة الورقية', v: 1.12, grip: 1, jump: 0, fly: 1 } };
 export const LOOKS = { sanad: { n: 'سند', top: '#3f78d8', slv: '#2b55ad', tr: '#f4f7ff', pant: '#39415c', str: '#f4f7ff', skin: '#ffe3cb', hair: '#5b3a2c', eye: '#c98a4a', veil: '#000', cap: '#000', capt: '#000', eyeb: '#7a4a38', boy: 1 }, deem: { n: 'ديم', top: '#fff6ea', slv: '#ff9b86', tr: '#ff6f5e', pant: '#4a5f9e', str: '#ff9b86', skin: '#ffe6d2', hair: '#3a241d', eye: '#4fc3a8', veil: '#36b5ac', cap: '#ff6f5e', capt: '#fff6ea', eyeb: '#6a4434' } };
 export const SKINS = [{ id: 'a', n: 'برتقالي', c: '#ff8a1f', d: '#d3263d', price: 0 }, { id: 'b', n: 'فيروزي', c: '#19b8ad', d: '#ffd23f', price: 3000 }, { id: 'c', n: 'توتي', c: '#e0367f', d: '#33d0e6', price: 8000 }, { id: 'd', n: 'ليموني', c: '#c9e02b', d: '#6a3df0', price: 15000 }, { id: 'e', n: 'أبيض', c: '#f6f7fb', d: '#1f5fe0', price: 30000 }, { id: 'f', n: 'ذهبي', c: '#ffc02e', d: '#17181d', price: 60000 }];

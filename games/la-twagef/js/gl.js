@@ -1,10 +1,10 @@
 // المحرك: مواد مرسومة، ظلال، مراية الماء، وطبقات الصورة النهائية (توهّج، أشعة شمس، ضبابية حركة، ACES)
-import * as THREE from './three.js?v=94cfa0af';
+import * as THREE from './three.js?v=26a6d20f';
 export const { Vector2: V2, Vector3: V3, Vector4: V4, Matrix4: M4, Quaternion: QT, Color, Euler } = THREE;
 export const V = (x = 0, y = 0, z = 0) => new V3(x, y, z), TAU = Math.PI * 2;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); }, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 export const col = h => new Color(h);
-import { ENV, zoneAt } from './zones.js?v=94cfa0af';
+import { ENV, zoneAt } from './zones.js?v=26a6d20f';
 export const SUN = new V3(.60, .72, .30).normalize();
 export const G = { uT: { value: 0 }, uSunD: { value: SUN }, uNo: { value: null }, uPano: { value: null }, uClip: { value: new V4(0, 1, 0, 1e6) }, uMir: { value: null }, uMirM: { value: new M4() }, uHero: { value: V() }, uWind: { value: 1 }, uSunC: { value: new V3(1.13, 1.06, .95) }, uShC: { value: new V3(.159, .275, .672) }, uSk: { value: Array.from({ length: 11 }, () => new V3()) }, uAirC: { value: new V3() }, uAirK: { value: new V3() }, uTL: { value: new V3(1, 1, 1) }, uTS: { value: new V3(1, 1, 1) }, uWat: { value: new V4(1, 1, 1, .13) }, uLit: { value: 0 }, uSheen: { value: .5 }, uRim: { value: .5 }, uHalo: { value: .1 }, uZ: { value: new V4(1, 0, 0, 0) }, uWh: { value: [new V3(), new V3()] }, uWhC: { value: new V4(1, .2, .8, 0) } };
 // نخلط إعدادات البيئات حسب مكان اللاعب: الشمس والسماء والهوا والماء

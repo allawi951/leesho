@@ -1,14 +1,17 @@
 // المحرك: مواد مرسومة، ظلال، مراية الماء، وطبقات الصورة النهائية (توهّج، أشعة شمس، ضبابية حركة، ACES)
-import * as THREE from './three.js?v=94cfa0af';
+import * as THREE from './three.js?v=26a6d20f';
 export const { Vector2: V2, Vector3: V3, Vector4: V4, Matrix4: M4, Quaternion: QT, Color, Euler } = THREE;
 export const V = (x = 0, y = 0, z = 0) => new V3(x, y, z), TAU = Math.PI * 2;
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); }, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 export const col = h => new Color(h);
-const SUN = new V3(.60, .72, .30).normalize();
-export const G = { uT: { value: 0 }, uSunD: { value: SUN }, uNo: { value: null }, uPano: { value: null }, uClip: { value: new V4(0, 1, 0, 1e6) }, uMir: { value: null }, uMirM: { value: new M4() }, uHero: { value: V() }, uWind: { value: 1 }, uSunC: { value: new Color(1.13, 1.06, .95) }, uShC: { value: col('#6f8fd6') } };
+import { ENV, zoneAt } from './zones.js?v=26a6d20f';
+export const SUN = new V3(.60, .72, .30).normalize();
+export const G = { uT: { value: 0 }, uSunD: { value: SUN }, uNo: { value: null }, uPano: { value: null }, uClip: { value: new V4(0, 1, 0, 1e6) }, uMir: { value: null }, uMirM: { value: new M4() }, uHero: { value: V() }, uWind: { value: 1 }, uSunC: { value: new V3(1.13, 1.06, .95) }, uShC: { value: new V3(.159, .275, .672) }, uSk: { value: Array.from({ length: 11 }, () => new V3()) }, uAirC: { value: new V3() }, uAirK: { value: new V3() }, uTL: { value: new V3(1, 1, 1) }, uTS: { value: new V3(1, 1, 1) }, uWat: { value: new V4(1, 1, 1, .13) }, uLit: { value: 0 }, uSheen: { value: .5 }, uRim: { value: .5 }, uHalo: { value: .1 }, uZ: { value: new V4(1, 0, 0, 0) }, uWh: { value: [new V3(), new V3()] }, uWhC: { value: new V4(1, .2, .8, 0) } };
+// نخلط إعدادات البيئات حسب مكان اللاعب: الشمس والسماء والهوا والماء
+const eb = {}; export function setEnv(s) { const w = zoneAt(s), mx = (f, n) => { let v = 0; for (let i = 0; i < 4; i++) if (w[i]) v += w[i] * (n === undefined ? f(ENV[i]) : f(ENV[i])[n]); return v; }, v3 = (o, f) => o.set(mx(f, 0), mx(f, 1), mx(f, 2)); const az = mx(e => e.az), el = mx(e => e.el); SUN.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); v3(G.uSunC.value, e => e.sun); v3(G.uShC.value, e => e.sh); v3(G.uAirC.value, e => e.air); v3(G.uAirK.value, e => e.ak); G.uSk.value.forEach((o, i) => v3(o, e => e.sky[i])); const L = G.uSunC.value, D = G.uShC.value; G.uTL.value.set(L.x / 1.13, L.y / 1.06, L.z / .95); G.uTS.value.set(D.x / .159, D.y / .275, D.z / .672); G.uWat.value.set(mx(e => e.wat, 0), mx(e => e.wat, 1), mx(e => e.wat, 2), mx(e => e.wat, 3)); G.uLit.value = mx(e => e.lit); G.uSheen.value = mx(e => e.sheen); G.uRim.value = mx(e => e.rim); G.uHalo.value = mx(e => e.halo); G.uWind.value = mx(e => e.wind); post.envSat = mx(e => e.sat); G.uZ.value.set(...w); return w; }
 export const post = { flash: 0, dark: 0, blur: 1, lines: 0, sat: 1, foc: V() };
 export let R, scene, cam, sun, Q, tierN = 1;
-export const TIERS = [{ px: 1.1, shadow: 1024, msaa: 2, blur: 0, mir: .32, rays: 10, far: 420, pano: 4096, grass: .4 }, { px: 1.5, shadow: 1536, msaa: 4, blur: 5, mir: .42, rays: 16, far: 620, pano: 6144, grass: .75 }, { px: 2, shadow: 2048, msaa: 4, blur: 8, mir: .55, rays: 24, far: 860, pano: 8192, grass: 1 }];
+export const TIERS = [{ px: 1.1, shadow: 1024, sr: 26, amb: 260, msaa: 2, blur: 0, mir: .32, rays: 10, far: 420, pano: 4096, grass: .4 }, { px: 1.5, shadow: 2048, sr: 36, amb: 700, msaa: 4, blur: 5, mir: .42, rays: 16, far: 620, pano: 6144, grass: .75 }, { px: 2, shadow: 3072, sr: 46, amb: 1500, msaa: 4, blur: 8, mir: .55, rays: 24, far: 860, pano: 8192, grass: 1 }];
 
 // ===== نويز متكرر: يغذّي الفرشاة في كل المواد =====
 function noise() {
@@ -20,20 +23,21 @@ function noise() {
 }
 // ===== قالب المواد =====
 export const HEAD = `
- uniform float uT,uWind; uniform vec3 uSunD,uSunC,uShC,uHero; uniform sampler2D uNo,uPano; uniform vec4 uClip; varying vec3 vW,vN;
+ uniform float uT,uWind,uLit,uSheen,uRim,uHalo; uniform vec3 uSunD,uSunC,uShC,uHero,uSk[11],uAirC,uAirK,uTL,uTS; uniform vec4 uWat,uZ; uniform sampler2D uNo,uPano; uniform vec4 uClip; varying vec3 vW,vN;
  const float PI_=3.14159265; vec4 no(vec2 p){ return texture2D(uNo,p); }
  vec3 pal(vec3 c){ return pow(c,vec3(2.2)); }`;
 const FHEAD = `
  // تشتّت رايلي: الأزرق يتشتت أكثر، فالبعيد يزرق مثل الطبيعة
- vec3 air(vec3 c,vec3 w){ float d=distance(w,cameraPosition); vec3 b=1.-exp(-d*vec3(.00017,.00036,.00074)); return c*(1.-b*.92)+vec3(.24,.52,.86)*b; }
- vec3 skyBase(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(vec3(.26,.58,.92),vec3(.016,.125,.58),1.-exp(-h*7.5)); c=mix(c,vec3(.006,.045,.30),smoothstep(.22,.85,h)); return c+vec3(.10,.13,.10)*exp(-h*16.); }
+ vec3 air(vec3 c,vec3 w){ float d=distance(w,cameraPosition); vec3 b=1.-exp(-d*uAirK); float k=max(dot(normalize(w-cameraPosition),uSunD),0.); return c*(1.-b*.92)+(uAirC+uSunC*pow(k,6.)*uHalo*1.6)*b; }
+ vec3 tint(float l){ return mix(uTS,uTL,l); }
+ vec3 skyBase(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(uSk[0],uSk[1],1.-exp(-h*7.5)); c=mix(c,uSk[2],smoothstep(.22,.85,h)); return c+uSk[3]*exp(-h*16.); }
  vec4 pano(vec3 d){ float e=asin(clamp(d.y,-1.,1.)); return texture2D(uPano,vec2(atan(d.x,-d.z)/6.2831853+.5,(e+.035)/.90)); }
  vec3 sky(vec3 d){ vec3 c=skyBase(d); float h=max(d.y,0.);
-  vec2 p=d.xz/(h+.10); float a=no(p*vec2(.052,.020)+uT*.0006).r, q=no(p*vec2(.34,.115)).b, q2=no(p*vec2(.62,.21)+.3).b; float w=smoothstep(.43,.50,a*.55+q*.45)*smoothstep(.44,.50,q2)*smoothstep(.40,.47,q); w=w*.8+.6*smoothstep(.52,.57,q)*smoothstep(.36,.46,a); c=mix(c,vec3(.30,.56,1.0),clamp(w,0.,1.)*.55*smoothstep(.04,.20,h));
-  if(d.y<.88&&d.y>-.04){ vec2 jt=vec2(no(p*1.7+d.xy*9.).b,no(d.xy*13.+p).b)-.5; vec4 k=pano(normalize(d+vec3(jt*.006,0.))); float t=k.r/max(k.a,.004); vec3 s=mix(vec3(.13,.31,.72),vec3(.30,.51,.92),smoothstep(.18,.24,t)); s=mix(s,vec3(.66,.82,1.08),smoothstep(.36,.43,t)); s=mix(s,vec3(1.75,1.76,1.74),smoothstep(.52,.60,t)); s=mix(s,vec3(.50,.76,1.05),.50*exp(-h*15.)); c=mix(c,s,smoothstep(.35,.65,k.a)); }
-  float sn=max(dot(d,uSunD),0.); return c+vec3(1.,.93,.78)*(pow(sn,420.)*2.6+pow(sn,18.)*.10); }
+  vec2 p=d.xz/(h+.10); float a=no(p*vec2(.052,.020)+uT*.0006).r, q=no(p*vec2(.34,.115)).b, q2=no(p*vec2(.62,.21)+.3).b; float w=smoothstep(.43,.50,a*.55+q*.45)*smoothstep(.44,.50,q2)*smoothstep(.40,.47,q); w=w*.8+.6*smoothstep(.52,.57,q)*smoothstep(.36,.46,a); c=mix(c,uSk[9],clamp(w,0.,1.)*.55*smoothstep(.04,.20,h));
+  if(d.y<.88&&d.y>-.04){ vec2 jt=vec2(no(p*1.7+d.xy*9.).b,no(d.xy*13.+p).b)-.5; vec4 k=pano(normalize(d+vec3(jt*.006,0.))); float t=k.r/max(k.a,.004); vec3 s=mix(uSk[4],uSk[5],smoothstep(.18,.24,t)); s=mix(s,uSk[6],smoothstep(.36,.43,t)); s=mix(s,uSk[7],smoothstep(.52,.60,t)); s+=uSk[10]*pow(max(dot(d,uSunD),0.),9.)*uHalo*(.4+t); s=mix(s,uSk[8],.50*exp(-h*15.)); c=mix(c,s,smoothstep(.35,.65,k.a)); }
+  float sn=max(dot(d,uSunD),0.); return c+uSk[10]*(smoothstep(.99955,.99975,sn)*5.*smoothstep(.12,.32,uHalo)+pow(sn,420.)*2.6+pow(sn,18.)*uHalo+pow(sn,4.)*uHalo*.35); }
  #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS>0
-  float shd(){ DirectionalLightShadow q=directionalLightShadows[0]; return getShadow(directionalShadowMap[0],q.shadowMapSize,q.shadowIntensity,q.shadowBias,q.shadowRadius,vDirectionalShadowCoord[0]); }
+  float shd(){ DirectionalLightShadow q=directionalLightShadows[0]; vec4 k=vDirectionalShadowCoord[0]; vec2 e=abs(k.xy/k.w-.5)*2.; return mix(getShadow(directionalShadowMap[0],q.shadowMapSize,q.shadowIntensity,q.shadowBias,q.shadowRadius,k),1.,smoothstep(.80,.98,max(e.x,e.y))); }
  #else
   float shd(){ return 1.; }
  #endif
@@ -41,7 +45,7 @@ const FHEAD = `
  vec3 toon(vec3 a,float l){ return a*mix(uShC*.62,uSunC*1.12,l); }
  // خامة فيزيائية للمعدن والدهان: لمعة GGX مع انعكاس السماء
  vec3 pbr(vec3 a,vec3 n,vec3 v,float r,float m,float s){ float nl=dot(n,uSunD); vec3 h=normalize(v+uSunD); float al=r*r, a2=al*al, nh=max(dot(n,h),0.), nv=max(dot(n,v),.02); float D=a2/(3.14*pow(nh*nh*(a2-1.)+1.,2.)), k=al*.5, g=1./((max(nl,0.)*(1.-k)+k)*(nv*(1.-k)+k)*4.+1e-3); vec3 f0=mix(vec3(.04),a,m), F=f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.), Fe=f0+(max(vec3(1.-r),f0)-f0)*pow(1.-nv,5.);
-  vec3 c=toon(a*(1.-m*.75),smoothstep(-.02,.06,nl)*s); vec3 rf=reflect(-v,n); vec3 e=mix(sky(vec3(rf.x,abs(rf.y)+.02,rf.z)),vec3(.42,.58,.80),r); return c+uSunC*D*g*F*max(nl,0.)*s*2.+e*Fe*(1.-r*.6); }`;
+  vec3 c=toon(a*(1.-m*.75),smoothstep(-.02,.06,nl)*s); vec3 rf=reflect(-v,n); vec3 e=mix(sky(vec3(rf.x,abs(rf.y)+.02,rf.z)),uSk[8]*.72,r); return c+uSunC*D*g*F*max(nl,0.)*s*2.+e*Fe*(1.-r*.6); }`;
 export function mat({ name, vd = '', vs = '', va = '', fd = '', fs, u = {}, def = {}, side = THREE.FrontSide, trans = false, atest = 0, map = null, depthWrite, po, a2c }) {
   const m = new THREE.ShaderMaterial({ name, side, transparent: trans, lights: true, defines: def, depthWrite: depthWrite ?? !trans, uniforms: {} , vertexShader: `#include <common>
 #include <shadowmap_pars_vertex>
@@ -105,7 +109,7 @@ export function frame(dt) {
   const d = mats.down, n = bl.length / 2; for (let i = 0; i < n; i++) { const s = i ? bl[i * 2 - 2] : main; d.uniforms.t.value = s.texture; d.uniforms.px.value.set(1 / s.width, 1 / s.height); d.uniforms.first.value = i ? 0 : 1; pass(d, bl[i * 2]); }
   let last = bl[n * 2 - 2]; for (let i = n - 2; i >= 0; i--) { const u = mats.up.uniforms; u.t.value = last.texture; u.b.value = bl[i * 2].texture; u.px.value.set(1 / last.width, 1 / last.height); pass(mats.up, bl[i * 2 + 1]); last = bl[i * 2 + 1]; }
   sp.copy(SUN).applyQuaternion(cam.quaternion.clone().invert()); const ru = mats.rays.uniforms, fz = Math.max(.25, -sp.z), k = cam.projectionMatrix.elements; ru.sp.value.set(clamp(sp.x / fz * k[0] * .5 + .5, -.6, 1.6), clamp(sp.y / fz * k[5] * .5 + .5, -.6, 1.7)); ru.k.value = .05 + .16 * clamp(-sp.z); ru.t.value = main.texture; ru.dep.value = main.depthTexture; pass(mats.rays, rays);
-  vp.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const f = mats.fin.uniforms; f.t.value = main.texture; f.dep.value = main.depthTexture; f.b1.value = last.texture; f.ry.value = rays.texture; f.iVP.value.copy(vp).invert(); if (first) prev.copy(vp); f.bk.value = first ? 0 : post.blur * clamp(.012 / Math.max(dt, .004), .3, 1.4); f.flash.value = post.flash; f.dark.value = post.dark; f.sat.value = post.sat; f.asp.value = cam.aspect; f.sl.value = post.lines; pass(mats.fin, null); prev.copy(vp); first = false;
+  vp.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const f = mats.fin.uniforms; f.t.value = main.texture; f.dep.value = main.depthTexture; f.b1.value = last.texture; f.ry.value = rays.texture; f.iVP.value.copy(vp).invert(); if (first) prev.copy(vp); f.bk.value = first ? 0 : post.blur * clamp(.012 / Math.max(dt, .004), .3, 1.4); f.flash.value = post.flash; f.dark.value = post.dark; f.sat.value = post.sat * (post.envSat || 1); f.asp.value = cam.aspect; f.sl.value = post.lines; pass(mats.fin, null); prev.copy(vp); first = false;
 }
 export const cut = () => { first = true; };
 
@@ -115,7 +119,16 @@ export function part(g, c, o = {}) { g = g.index ? g.toNonIndexed() : g.clone();
 export function merge(L, keys = [['position', 3], ['normal', 3], ['color', 3], ['aM', 4]]) { L = L.flat(9); const n = L.reduce((s, g) => s + g.attributes.position.count, 0), r = new THREE.BufferGeometry(); for (const [k, z] of keys) { const a = new Float32Array(n * z); let o = 0; for (const g of L) { a.set(g.attributes[k].array, o); o += g.attributes.position.count * z; } r.setAttribute(k, new THREE.BufferAttribute(a, z)); } return r; }
 export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (a, b, h, n = 14, open = false) => new THREE.CylinderGeometry(a, b, h, n, 1, open), sph = (r, a = 18, b = 14) => new THREE.SphereGeometry(r, a, b), cap = (r, h, a = 6, b = 14) => new THREE.CapsuleGeometry(r, h, a, b), tor = (r, t, a = 8, b = 28, arc = TAU) => new THREE.TorusGeometry(r, t, a, b, arc), tube = (pts, r, n = 16, k = 7) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))), n, r, k);
 export const cv = (w, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = o.lin ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = 8; if (o.rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+// aM.w: مع النسخ المتكررة = نوع الدهان (.25 جدار، .5 قرميد، .75 مظلة)، وبدونها = كمية الثلج
+const PVS = `vC=color; vM=aM; vS=aM.w;
+#ifdef USE_INSTANCING_COLOR
+ vS=instanceColor.r; if(aM.w>.1){ float k=floor(fract(instanceColor.g*(aM.w<.3?1.:aM.w<.6?3.7:7.3))*5.); vec3 q=aM.w<.3?(k<1.?vec3(.86,.80,.69):k<2.?vec3(.80,.60,.40):k<3.?vec3(.62,.74,.78):k<4.?vec3(.90,.86,.80):vec3(.78,.50,.42)):aM.w<.6?(k<1.?vec3(.10,.15,.26):k<2.?vec3(.42,.12,.07):k<3.?vec3(.09,.20,.20):k<4.?vec3(.16,.15,.19):vec3(.36,.17,.08)):(k<1.?vec3(.74,.09,.07):k<2.?vec3(.04,.36,.42):k<3.?vec3(.88,.42,.05):k<4.?vec3(.12,.22,.56):vec3(.20,.42,.14)); vC*=q; }
+#endif
+`;
 export let prop, ink; export function common() {
-  prop = mat({ name: 'prop', vd: 'attribute vec3 color; attribute vec4 aM; varying vec3 vC; varying vec4 vM;', vs: 'vC=color; vM=aM;\n#ifdef USE_INSTANCING_COLOR\n vC*=mix(vec3(1.),instanceColor.rgb,aM.w);\n#endif\n', fd: 'varying vec3 vC; varying vec4 vM;', fs: 'vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(cameraPosition-vW); float s=shd(); vec3 c=vM.x>.75?toon(vC,smoothstep(-.02,.05,dot(n,uSunD))*s):pbr(vC,n,v,vM.x,vM.y,s); c+=vC*vM.z; o=vec4(air(c,vW),1.);', side: THREE.DoubleSide });
+  prop = mat({ name: 'prop', vd: 'attribute vec3 color; attribute vec4 aM; varying vec3 vC; varying vec4 vM; varying float vS;', vs: PVS, fd: 'varying vec3 vC; varying vec4 vM; varying float vS;', fs: `vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(cameraPosition-vW); float s=shd(); vec3 b=vC; float sn=vS>.01?vS*smoothstep(.30,.52,n.y+(no(vW.xz*.35).b-.5)*.5):0.; b=mix(b,vec3(.84,.88,.97),sn); vec3 c=vM.x>.75||sn>.5?toon(b,smoothstep(-.02,.05,dot(n,uSunD))*s):pbr(b,n,v,vM.x,vM.y,s);
+     c=mix(c,mix(vec3(.36,.48,.84),vec3(1.0,.95,.93)*uSunC*.9,smoothstep(-.02,.10,dot(n,uSunD))*s),step(.5,sn));
+     if(vM.z>=0.) c+=vC*vM.z; else if(vM.z>-1.5){ vec3 q=floor(vW*vec3(.42,.36,.42)); float h=fract(sin(dot(q,vec3(12.9,78.2,37.7)))*437.5); c=mix(c,vec3(1.95,1.12,.44)*mix(.55,1.1,h),uLit*step(.22,h)); } else c+=vC*(vM.z<-2.5?1.1+uLit*1.2:.15+uLit*2.4);
+     o=vec4(air(c,vW),1.);`, side: THREE.DoubleSide });
   ink = mat({ name: 'ink', vs: 'p+=n*.006;', fs: 'o=vec4(air(vec3(.012,.016,.05),vW),1.);', side: THREE.BackSide });
 }

@@ -1,8 +1,8 @@
 // الطريق الساحلي اللانهائي: منحنى حقيقي يتولّد قدام اللاعب، وحوله التلال والبحر والأشجار.
-import * as THREE from './three.js?v=56e288cd';
-import { G, R, Q, scene, mat, V, V2, M4, QT, TAU, rnd, clamp, lerp, smooth, pick, part, merge, box, cyl, tube, prop, cv, col } from './gl.js?v=56e288cd';
-import { WATER } from './sky.js?v=56e288cd';
-import { GEO, leafM, trunkM, grassM } from './flora.js?v=56e288cd';
+import * as THREE from './three.js?v=94cfa0af';
+import { G, R, Q, scene, mat, V, V2, M4, QT, TAU, rnd, clamp, lerp, smooth, pick, part, merge, box, cyl, tube, prop, cv, col } from './gl.js?v=94cfa0af';
+import { WATER } from './sky.js?v=94cfa0af';
+import { GEO, leafM, trunkM, grassM } from './flora.js?v=94cfa0af';
 export const DS = 2, L = 64, HW = 5.2, LIM = 6.3; // خطوة العينات، طول القطعة، نصف عرض الشارع، حد السياج
 let S = [], i0 = 0, gen, seed = 1; const r = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const t = seed / 2147483647; return b === undefined ? t * a : a + t * (b - a); };
 // ===== المنحنى =====

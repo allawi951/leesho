@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لا تطمع، لعبة نرد وجرأة</title>
 <meta name="description" content="ارمِ أربع نردات وامشِ في الأعمدة، وكل رمية تسأل نفسك: أكمّل ولا أوقف؟ العب أونلاين من 2 إلى 4، أو ضد بوتات، على الجوال والكمبيوتر.">
-<meta name="theme-color" content="#0a4643">
+<meta name="theme-color" content="#0a4643"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="لا تطمع">
 <link rel="stylesheet" href="fonts.css?v=1"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
@@ -20,5 +20,6 @@
 <script src="js/engine.js?v=1"></script><script src="js/gfx.js?v=1"></script>
 <script src="themes/kharaz.js?v=2"></script><script src="themes/nafas.js?v=1"></script><script src="themes/deera.js?v=1"></script>
 <script src="js/sound.js?v=1"></script><script src="js/net.js?v=2"></script><script src="js/board.js?v=3"></script><script src="js/app.js?v=3"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+{"id":"/leesho/games/la-titma/","name":"لا تطمع","short_name":"لا تطمع","description":"لعبة نرد وجرأة، أونلاين أو ضد بوتات","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0a4643","theme_color":"#0a4643","categories":["games"],
+"icons":[{"src":"img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"img/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"img/icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

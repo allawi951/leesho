@@ -57,3 +57,22 @@ ol{list-style:none;padding:0}ol p{font-size:15px;color:#cfdcff;padding:4px 0}.le
 details.card summary{cursor:pointer;font-size:16px}details.card p{font-size:14px;font-weight:500;line-height:1.6}.tk{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:none;padding:0;border-radius:0;text-align:start}.tk dt{font-size:14px;color:var(--y);font-weight:700}.tk dd{font-size:14px;font-weight:500}#pause .col{max-width:430px}
 @media(pointer:coarse){#cm{position:absolute;top:78px;right:32px;margin:0}#dbl{right:8px!important}#ch{bottom:calc(34% + 34px)}#zn{top:24%}}
 @media(prefers-reduced-motion:reduce){#zn.in{animation:none}}
+
+/* السباق */
+.go2{display:flex;flex-wrap:wrap;gap:16px 18px}.main.alt{background:#fff;font-size:26px;padding:15px 26px 17px}.main.alt:hover{background:#e6edff}.main:disabled{opacity:.45;cursor:default}
+#rform,#rroom{display:grid;gap:14px;justify-items:start;width:100%}#rroom h1{font-size:clamp(56px,min(7vw,12vh),88px)}#race label{font-size:15px}#race input{width:100%;min-width:0;background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;font-size:18px;user-select:text;-webkit-user-select:text}#rcf div{display:flex;gap:8px}#rcf input{flex:1;letter-spacing:.18em;text-transform:uppercase;text-align:center}#rcf button{background:#fff;color:var(--ink);border-radius:10px;padding:0 20px}
+.wide{width:100%;min-height:50px;border-radius:14px;background:#101a45d9;font-size:18px;box-shadow:inset 0 0 0 2px #ffffff55}.wide:hover{background:#1a2866}
+#rkey{display:flex;align-items:baseline;gap:12px;font-size:18px}#rkey b{font:400 48px/1 Lalezar,Tajawal,sans-serif;letter-spacing:.12em;color:var(--y);paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink)}
+#rlist{gap:4px;margin:0}#rlist li{align-items:center;font-size:18px;padding:9px 10px}#rlist li b{min-width:1.2em;font:400 24px/1 Lalezar,Tajawal,sans-serif;color:var(--c)}#rlist li b.dot{min-width:0;width:14px;height:14px;border-radius:50%;background:var(--c)}#rlist li.me{background:#ffffff1f;color:#fff}
+#rmsg{font-size:16px;line-height:1.5;min-height:1.5em;paint-order:stroke fill;-webkit-text-stroke:.2em var(--ink)}#rroom:not([hidden])~#rback,#rform:not([hidden])~#rout{display:none}
+#rh,#tags{display:none}.on-play.racing #rh,.on-play.racing #tags{display:block}.racing #score,.racing #mx,.racing #dbl,.racing #lv,.racing #beat,.racing #rail{display:none!important}
+#tags div{position:fixed;left:0;top:0;padding:1px 10px 2px;border-radius:9px;background:#14204fd9;border-bottom:4px solid var(--c);font-size:17px;white-space:nowrap;pointer-events:none;will-change:transform}
+#mp{position:fixed;left:max(18px,env(safe-area-inset-left));top:62px;width:92px;height:128px;right:auto;bottom:auto}
+#gp{position:fixed;right:max(20px,env(safe-area-inset-right));top:74px;display:grid;gap:4px;width:178px;pointer-events:none}#gp li{gap:8px;padding:3px 9px 4px;font-size:15px;background:#14204fb8;border-inline-start:5px solid var(--c)}#gp li b{min-width:.8em}#gp li em{direction:ltr;font-size:14px}#gp li.me{background:var(--y);color:var(--ink)}
+#rk{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:baseline;gap:4px;direction:ltr;pointer-events:none}#rk b{font:400 clamp(64px,9vw,96px)/.8 Lalezar,Tajawal,sans-serif;color:var(--y);paint-order:stroke fill;-webkit-text-stroke:.14em var(--ink)}#rk i{font:400 30px/1 Lalezar,Tajawal,sans-serif;font-style:normal;paint-order:stroke fill;-webkit-text-stroke:.18em var(--ink)}#rk span{order:-1;margin-right:12px;direction:rtl;font-size:17px;paint-order:stroke fill;-webkit-text-stroke:.22em var(--ink)}
+.racing #zn{top:46%}
+@media(pointer:coarse){#rk{bottom:auto;top:max(14px,env(safe-area-inset-top));right:92px}#rk b{font-size:44px}#rk i{font-size:22px}#rk span{font-size:14px;margin-right:8px}.racing #cm{top:auto;right:auto;position:absolute;left:-4px;top:0}.racing .tr{gap:0}.racing #cm{position:static;margin:-9px 0}.racing .tr{gap:8px}#rk{right:126px}#gp{top:62px;width:150px}#gp li{font-size:13px;padding:2px 8px 3px}#gp li em{font-size:12px}.racing .bl{top:58px}#mp{top:104px;width:78px;height:108px}}
+@media(max-width:480px){.racing #kmh{font-size:34px}.racing .bl span{font-size:13px}.racing #tm{font-size:28px}#gp{width:134px}#rk span{display:none}}
+.racing #say span{font-size:19px}
+#gp li span,#rlist li span{white-space:nowrap}
+#rform,#rroom{grid-template-columns:minmax(0,1fr)}

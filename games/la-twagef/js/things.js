@@ -1,8 +1,8 @@
 // أشياء الطريق: السيارات والحواجز والأقماع والمنصات والحلقات والمناطيد والرذاذ
-import * as THREE from './three.js?v=56e288cd';
-import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=56e288cd';
-import { P, sample } from './road.js?v=56e288cd';
-import { CAR, carMesh, warm } from './cars.js?v=56e288cd'; export { CAR };
+import * as THREE from './three.js?v=94cfa0af';
+import { G, scene, cam, smooth, mat, prop, V, M4, QT, TAU, clamp, rnd, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=94cfa0af';
+import { P, sample } from './road.js?v=94cfa0af';
+import { CAR, carMesh, warm } from './cars.js?v=94cfa0af'; export { CAR };
 const geos = {}, pool = {}; 
 function geo(k, i) { const id = k + i; return geos[id] ||= build(k, i); }
 function build(k, i) { if (k === 'cone') return merge([part(box(.42, .04, .42), '#22263a', { at: [0, .02, 0] }), part(cyl(.035, .16, .62, 14), '#ff6a1f', { at: [0, .34, 0] }), part(cyl(.082, .108, .13, 14), '#fff', { at: [0, .40, 0] })]);
@@ -32,8 +32,13 @@ export function loop(sc) { const o = P(sc, 0, 0), N = 72, pt = (a, x, r) => { co
   const post = []; for (const s of [-1, 1]) for (const e of [1]) { const g = P(sc + e * (R + 1.6), s * 2.75, 0), t = P(sc + e * R * .55, s * 1.75, LP.R * 1.78); post.push(tube([[g.x - o.x, g.y - o.y, g.z - o.z], [t.x - o.x, t.y - o.y, t.z - o.z]], .11, 1, 8)); }
   const m = new THREE.Mesh(merge([part(G3(A), '#fff6e6'), part(G3(B), '#2f8fe8'), part(G3(E), '#ffb21f'), part(G3(U), '#ff5a3a'), ...post.map(g => part(g, '#f4f7ff'))]), prop); m.position.copy(o); m.castShadow = m.receiveShadow = true; m.once = 1; m.layers.enable(1); scene.add(m); return m; }
 // ===== رذاذ ودخان: 260 حبة في رسمة وحدة =====
-const N = 260, A = []; let im, aC, ai = 0; const M = new M4(), qq = new QT(), S = V();
-export function buildFx() { const g = new THREE.IcosahedronGeometry(1, 1); aC = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3); g.setAttribute('aC', aC); im = new THREE.InstancedMesh(g, mat({ name: 'fx', vd: 'attribute vec3 aC; varying vec3 vC;', vs: 'vC=aC;', fd: 'varying vec3 vC;', fs: 'vec3 n=normalize(vN); float l=smoothstep(-.1,.1,dot(n,uSunD)); o=vec4(air(vC*mix(vec3(.62,.76,1.),vec3(1.08),l),vW),1.);' }), N); im.frustumCulled = false; im.layers.enable(1); scene.add(im); for (let i = 0; i < N; i++) A.push({ p: V(), v: V(), t: 9, L: 1, s: 0, g: 0, gr: 0, st: 0 }); }
+const N = 420, A = []; let im, aC, ai = 0; const M = new M4(), qq = new QT(), S = V();
+// آثار الانزلاق على الأسفلت: شريط يدور على نفسه
+const SK = 420, sp = new Float32Array(SK * 12), sa = new Float32Array(SK * 4), sL = [null, null]; let sg, si = 0;
+function buildSkid() { sg = new THREE.BufferGeometry(); const ix = []; for (let i = 0; i < SK; i++) { const a = i * 4; ix.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(SK * 12).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); sg.setAttribute('aK', new THREE.BufferAttribute(sa, 1)); sg.setIndex(ix); const m = new THREE.Mesh(sg, mat({ name: 'skid', trans: true, side: THREE.DoubleSide, po: -4, vd: 'attribute float aK; varying float vK;', vs: 'vK=aK;', fd: 'varying float vK;', fs: 'o=vec4(air(vec3(.022,.024,.040),vW),vK);' })); m.frustumCulled = false; m.renderOrder = 2; scene.add(m); }
+export const skidCut = () => { sL[0] = sL[1] = null; };
+export function skid(w, p, n, h, a) { const l = sL[w], d = l ? l.p.distanceTo(p) : 9; if (l && d < .3) return; const c = [p.x + n.x * h, p.y + .012, p.z + n.z * h, p.x - n.x * h, p.y + .012, p.z - n.z * h]; if (l && d < 3) { si = (si + 1) % SK; sp.set(l.c, si * 12); sp.set(c, si * 12 + 6); sa.set([l.a, l.a, a, a], si * 4); sg.attributes.position.needsUpdate = sg.attributes.aK.needsUpdate = true; } sL[w] = { p: p.clone(), c, a }; }
+export function buildFx() { buildSkid(); const g = new THREE.IcosahedronGeometry(1, 1); aC = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3); g.setAttribute('aC', aC); im = new THREE.InstancedMesh(g, mat({ name: 'fx', vd: 'attribute vec3 aC; varying vec3 vC;', vs: 'vC=aC;', fd: 'varying vec3 vC;', fs: 'vec3 n=normalize(vN); float l=smoothstep(-.1,.1,dot(n,uSunD)); o=vec4(air(vC*mix(vec3(.62,.76,1.),vec3(1.08),l),vW),1.);' }), N); im.frustumCulled = false; im.layers.enable(1); scene.add(im); for (let i = 0; i < N; i++) A.push({ p: V(), v: V(), t: 9, L: 1, s: 0, g: 0, gr: 0, st: 0 }); }
 export function puff(p, v, o = {}) { const a = A[ai = (ai + 1) % N]; a.p.copy(p); a.v.copy(v); a.t = 0; a.L = o.L || .5; a.s = o.s || .05; a.g = o.g ?? 9; a.gr = o.gr || 0; a.st = o.st || 0; const c = o.c || W0; aC.setXYZ(ai, c.r, c.g, c.b); aC.needsUpdate = true; } const W0 = col('#e9f6ff');
 export function fxTick(dt) { A.forEach((a, i) => { a.t += dt; const k = a.t / a.L; if (k >= 1) { M.makeScale(0, 0, 0); } else { a.v.y -= a.g * dt; a.p.addScaledVector(a.v, dt); const s = a.s * smooth((a.p.distanceTo(cam.position) - .8) / 2.4) * (1 + a.gr * k) * Math.sin(Math.PI * Math.min(1, .35 + k * .65)); qq.setFromUnitVectors(up, S.copy(a.v).normalize()); M.compose(a.p, qq, S.set(s, s * (1 + a.st * a.v.length()), s)); } im.setMatrixAt(i, M); }); im.instanceMatrix.needsUpdate = true; }
 // نبني السيارات ونرفعها لكرت الشاشة أثناء التحميل عشان ما يصير تقطيع أول ما تطلع

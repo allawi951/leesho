@@ -6,7 +6,7 @@ const T = { chain: 0, mult: 1, timer: 0, tricks: [], kinds: new Set(), yawAcc: 0
 let car, stats;
 
 function placePlayer(x, z, yaw) {
-  Object.assign(P, { x, z, yaw, vx: 0, vy: 0, vz: 0, w: 0, y: groundH(x, z), air: false, airT: 0, drift: 0, sink: 0, ski: null, crash: 0, roll: 0, rollV: 0, pit: 0, pitV: 0, steer: 0, spin: 0, wk: 0, scrape: 0, vw: 0, ws: 0, ax: 0, ay: 0, de: 0, beta: 0, gr: 1, shT: 0 });
+  Object.assign(P, { x, z, yaw, vx: 0, vy: 0, vz: 0, w: 0, y: groundH(x, z), air: false, airT: 0, drift: 0, sink: 0, ski: null, crash: 0, roll: 0, rollV: 0, pit: 0, pitV: 0, steer: 0, spin: 0, wk: 0, scrape: 0, vw: 0, ws: 0, ax: 0, ay: 0, de: 0, beta: 0, gr: 1, shT: 0, dz: 0, hT: 0 });
   skid.last = [null, null, null, null]; P.q = null;
 }
 const upOf = id => { const u = save.up[id] ||= []; while (u.length < 6) u.push(0); return u; };
@@ -89,7 +89,7 @@ function tyreStep(dt, S, sand, soft, th, hb, stIn, nit, flat, hp) {
   if (flat === 1 && fast > 4) tq += (P.ty[2] >= 1 ? 1 : -1) * .5;
   const w0 = P.w; P.w += tq / Iz * dt; // مساعدة خفيفة تمنع اللفة الكاملة إلا إذا اللاعب يبيها
   const ab = Math.abs(P.beta), into = P.steer * -Math.sign(P.beta), asi = save.real ? .45 : 1; P.w *= Math.exp(-dt * .3);
-  if (vf > 1.5 && fast > 4 && !hb) { const wp = (ay * vf - ax * vl) / (fast * fast), bm = th > 0 ? (into > .2 ? .86 : .62) : .4, k = smooth(bm - .22, bm + .2, ab) * asi; if (P.w * -Math.sign(P.beta) > wp * -Math.sign(P.beta)) P.w += (wp + Math.sign(P.beta) * (ab - bm) * 2.4 - P.w) * (1 - Math.exp(-dt * 9 * k)); }
+  const dz0 = P.dz > .3 && !save.real; if (vf > 1.5 && fast > 4 && !hb && !dz0) { const wp = (ay * vf - ax * vl) / (fast * fast), bm = th > 0 ? (into > .2 ? .86 : .62) : .4, k = smooth(bm - .22, bm + .2, ab) * asi; if (P.w * -Math.sign(P.beta) > wp * -Math.sign(P.beta)) P.w += (wp + Math.sign(P.beta) * (ab - bm) * 2.4 - P.w) * (1 - Math.exp(-dt * 9 * k)); }
   // خمسة: بنزين ومقود للآخر على سرعة هادية، تلف على نفسها بدل ما توسّع
   const dn = !hb && th > .5 && (ab > .3 || P.burnT > 0) && P.w * P.steer > 0 ? smooth(.62, .92, Math.abs(P.steer)) * smooth(11, 7.5, fast) * (save.real ? .6 : 1) : 0;
   if (dn) {
@@ -97,8 +97,23 @@ function tyreStep(dt, S, sand, soft, th, hb, stIn, nit, flat, hp) {
     const r = clamp(P.w + angDiff(-.82 * sg, be) * 2.4 - wp, -4, 4) * dt * dn, c = Math.cos(r), n = Math.sin(r), g = 1 + clamp((vt - fast) / Math.max(fast, 1.5), -.5, 1.5) * k * .8, v0 = vf; vf = (v0 * c - vl * n) * g; vl = (v0 * n + vl * c) * g; P.vw = Math.max(P.vw, lerp(P.vw, 15, k));
   }
   if (fast < 2 && !(th > 0 && P.steer)) P.w *= Math.exp(-dt * 5);
+  { const f = driftAssist(dt, S, N, sand, th, hb, flat, nit, dn, { vf, vl, fast: Math.hypot(vf, vl), ax, ay }); if (f) { ax = f.ax; ay = f.ay; } }
   vf += ax * dt; vl += ay * dt; P.vx = vf * sn + vl * cs; P.vz = vf * cs - vl * sn;
   P.ax = lerp(P.ax, ax, 1 - Math.exp(-dt * 9)); P.ay = lerp(P.ay, ay, 1 - Math.exp(-dt * 12)); P.fs = Math.abs(fy1) / den1;
+}
+/* درفت مساعد: المقود يختار زاوية الانزلاق، والبنزين يشيل السرعة، والذيل يلف بوزن بدل ما يقفز.
+   يشتغل فوق فيزياء الكفرات، والوضع «الواقعي الصعب» بدونه. */
+function driftAssist(dt, S, N, sand, th, hb, flat, nit, dn, f) {
+  const { vf, vl, fast } = f, b = P.beta, ab = Math.abs(b), st = P.steer, tn = ab > .12 ? -Math.sign(b) : Math.sign(st), into = st * tn;
+  P.hT = hb ? (P.hT || 0) + dt : 0; const go = !save.real && vf > 0 && fast > 5.5 && !P.burn && P.hT < .7, kick = go && hb && Math.abs(st) > .15, keep = go && ab > .14 && (th > .1 || hb || P.dz > .3);
+  P.dz = clamp((P.dz || 0) + dt * (kick ? 9 : keep ? 5 : -3.2), 0, 1); const k = P.dz * smooth(5.5, 8.5, fast) * (1 - dn) * (1 - flat * .3) * (sand ? .8 : 1) * (1 - smooth(.6, 1.1, P.hT)); if (k < .01) return null;
+  const gas = th > .1 ? 1 : hb ? .85 : .55; let T = into > .06 ? Math.min(1.02, .93 * Math.pow(into, .55) + (hb ? .14 : 0)) * gas : into < -.12 && gas === 1 ? into * .74 : 0; if (into > .06) T += Math.sin(game.t * 2.3) * .025 + Math.sin(game.t * 5.9) * .012; // الزاوية المطلوبة، والعكس يقلبها للجهة الثانية
+  const g = kick && ab < .5 ? 5.4 : into > .06 ? 3.3 : into < -.12 ? 3.7 : 2.1, want = -tn * T, Vd = (sand ? 11 : 13.5) + S.acc * .42 + (nit ? 7 : 0) - Math.max(0, ab - .6) * 5;
+  const al = th > .1 ? clamp((Vd - fast) * .6, -2.4, S.acc * .5) : hb ? -3 : th < 0 ? -7 : -2.6, turn = clamp(st * .72 - b * .75, -1, 1), wc = turn * N * .95 * smooth(.02, .3, ab) / fast;
+  const wp = lerp((f.ay * vf - f.ax * vl) / (fast * fast), wc, k * .75 * smooth(.02, .3, ab)), aa = lerp((f.ax * vf + f.ay * vl) / fast, al, k * .9);
+  f.ax = aa * vf / fast - wp * vl; f.ay = aa * vl / fast + wp * vf; P.w += (clamp(wp - (want - b) * g, -3.4, 3.4) - P.w) * (1 - Math.exp(-dt * 8.5 * k));
+  if (th > .1 && ab > .15) P.vw = Math.max(P.vw, lerp(P.vw, vf + 5.5 + ab * 5, 1 - Math.exp(-dt * 10 * k)));
+  return f;
 }
 function stepCar(dt) {
   const S = stats, sand = !onAsphalt(P.x, P.z);
@@ -143,7 +158,7 @@ function stepCar(dt) {
   scoring(dt, fast, slip, full, sand, hb, th);
   // تعليق وميلان مرئي
   const sf = (S.roll || 1) * (.8 + S.R * .8), ax = P.ax;
-  P.rollV += ((clamp(P.ay * -.0105 * sf, -.17, .17) - P.roll) * 95 - P.rollV * 10) * dt; P.roll += P.rollV * dt;
+  P.rollV += ((clamp(P.ay * -.0105 * (1 + (P.dz || 0) * .35) * sf, -.2, .2) - P.roll) * 95 - P.rollV * 10) * dt; P.roll += P.rollV * dt;
   P.pitV += ((clamp(-ax * .0062 * sf, -.075, .085) * (P.sink < .5 ? 1 : 0) - P.pit) * 85 - P.pitV * 9) * dt; P.pit += P.pitV * dt;
   P.bobV += (-P.bob * 130 - P.bobV * 11) * dt; P.bob = clamp(P.bob + P.bobV * dt, -.22, .2);
   if (sand && !P.air) P.bobV += (Math.random() - .5) * fast * dt * 1.6;
@@ -203,8 +218,8 @@ let emitAcc = 0;
 function carEffects(dt) {
   const S = stats, slip = Math.abs(P.beta), fx = Math.sin(P.yaw), fz = Math.cos(P.yaw), lx = fz, lz = -fx, sand = P.sand;
   const ws = P.air ? 0 : clamp((Math.abs(P.ws) - 2.2) / 9, 0, 1), wheelspin = ws > .1 && P.sp < 9, sl = P.air ? 0 : Math.max(clamp((slip - .13) * 2.2, 0, 1) * clamp(P.sp / 8, 0, 1), ws * .9); P.sl = sl, em = P.air || P.ski || P.crash > 0 ? 0 : sand ? clamp(P.sp / 26, 0, 1) * .7 + sl + (wheelspin ? .7 : 0) : sl + (wheelspin ? .6 : 0);
-  const bq = P.burn ? 1 - clamp(Math.abs(P.w) / 1.4, 0, 1) : 0; emitAcc += em * dt * (game.low ? 80 : 240) * (1 + bq * .5); let n = Math.min(18, emitAcc | 0); emitAcc -= emitAcc | 0;
-  while (n-- > 0) { const s = Math.random() < .5 ? -1 : 1, x = P.x - fx * S.wb + lx * s * .8, z = P.z - fz * S.wb + lz * s * .8, k = sand ? .32 : .22; dustPuff(x, z, P.vx * k - fx * (wheelspin ? 7 - bq * 6 : 2) + lx * s * bq * (4 + Math.random() * 5) + (Math.random() - .5) * 2, .8 + Math.random() * (sand ? 2.4 : 1.4), P.vz * k - fz * (wheelspin ? 7 - bq * 6 : 2) + lz * s * bq * (4 + Math.random() * 5) + (Math.random() - .5) * 2, sand, 1 - bq * .35); }
+  const bq = P.burn ? 1 - clamp(Math.abs(P.w) / 1.4, 0, 1) : 0; const dz = sand ? 0 : (P.dz || 0) * clamp(slip * 1.6, 0, 1); emitAcc += em * dt * (game.low ? 80 : 240) * (1 + bq * .5 + dz * (game.low ? .8 : -.25)); let n = Math.min(18, emitAcc | 0); emitAcc -= emitAcc | 0;
+  while (n-- > 0) { const s = Math.random() < .5 ? -1 : 1, x = P.x - fx * S.wb + lx * s * .8, z = P.z - fz * S.wb + lz * s * .8, k = sand ? .32 : .22; dustPuff(x, z, P.vx * k - fx * (wheelspin ? 7 - bq * 6 : 2) + lx * s * bq * (4 + Math.random() * 5) + (Math.random() - .5) * 2, .8 + Math.random() * (sand ? 2.4 : 1.4), P.vz * k - fz * (wheelspin ? 7 - bq * 6 : 2) + lz * s * bq * (4 + Math.random() * 5) + (Math.random() - .5) * 2, sand, 1 - bq * .35 + dz * (game.low ? .45 : -.05)); }
   if (P.nit && Math.random() < dt * 90) puff(P.x - fx * (S.L / 2 + .2) - lx * .5, P.y + .45, P.z - fz * (S.L / 2 + .2) - lz * .5, P.vx * .9 - fx * 4, .2, P.vz * .9 - fz * 4, .42, -.9, .22, 1.2, 2.2, 6, .9);
   if (!P.air && !sand) tyreWear(dt, sl + (wheelspin ? .7 : 0), inp.th); else if (sand && sl) tyreWear(dt, sl * .12, 0);
   for (const i of [2, 3]) if (P.ty[i] >= 1 && P.sp > 3 && !sand && !P.air && Math.random() < dt * 60) { const q = wheelPos(i); spark(q[0], groundH(q[0], q[2]) + .05, q[2], P.vx * .2, P.vz * .2, 2); }

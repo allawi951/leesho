@@ -1,12 +1,12 @@
 // السباق الأونلاين: من 2 إلى 5 لاعبين على نفس الطريق. الغرفة من السيرفر، والحركة مباشرة بين الأجهزة (WebRTC)، واحتياطي عبر القناة
-import * as THREE from './three.js?v=1e74e0e4';
-import * as X from './gl.js?v=1e74e0e4';
-import * as Rd from './road.js?v=1e74e0e4';
-import * as T from './things.js?v=1e74e0e4';
-import * as A from './air.js?v=1e74e0e4';
-import { Rider, LOOKS } from './rider.js?v=1e74e0e4';
-import * as S from './sfx.js?v=1e74e0e4';
-import { rpc, LS, dev, KEY, WS } from './net.js?v=1e74e0e4';
+import * as THREE from './three.js?v=700fa657';
+import * as X from './gl.js?v=700fa657';
+import * as Rd from './road.js?v=700fa657';
+import * as T from './things.js?v=700fa657';
+import * as A from './air.js?v=700fa657';
+import { Rider, LOOKS } from './rider.js?v=700fa657';
+import * as S from './sfx.js?v=700fa657';
+import { rpc, LS, dev, KEY, WS } from './net.js?v=700fa657';
 const { clamp, lerp, V, QT, rnd } = X, $ = i => document.getElementById(i), now = () => performance.now();
 export const LEN = 3000, S0 = 60, END = S0 + LEN, COL = ['#ffc22e', '#43c6ff', '#7dffb0', '#ff7ab8', '#c79bff'];
 const NAMES = { board: 'سكيت', skate: 'جزم سكيتي', bike: 'سيكل' }, TK = ['', 'back', 'body', 'flip', 'heel', 'shuv', 'tre', 'big', 'nohand', 'whip', 'bar', 'split', 'grab', 'roll'];

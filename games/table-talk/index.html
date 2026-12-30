@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="../shared/lang.js?v=1" data-en="en.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سوالف الطاولة — لعبة بطاقات للطاولة | علي وليشو</title>
 <meta name="description" content="سوالف الطاولة: جوال واحد وبطاقات أسئلة وتحديات خفيفة تجمع اللمّة وتخلي الكل يسولف بدل الجوالات. لعبة نموذج لمطاعم من علي وليشو.">
@@ -16,7 +17,7 @@
 
   <!-- الإعداد -->
   <section id="s-setup" class="screen active">
-    <div class="brand"><span class="logo">🍽️</span><span>مطعم ليشو <small>(نموذج)</small></span></div>
+    <div class="brand"><span class="logo">🍽️</span><span>مطعم ليشو <small>(نموذج)</small></span><button data-lang-sw class="lng">English</button></div>
     <h1>سوالف الطاولة</h1>
     <p class="sub">جوال واحد، وطاولة وحدة، وسوالف للكل 🗣️<br><small>حطّوا جوالاتكم جنب وخلّوا هذا يمرّ بينكم</small></p>
 
@@ -78,6 +79,7 @@
 </div>
 
 <script src="cards.js"></script>
+<script>if (LANG.en) document.write('<script src="cards.en.js"><\/script>');</script>
 <script src="game.js"></script>
 <script src="../../assets/demo-bar.js" data-service="لعبة" data-back="../" data-demo="سوالف الطاولة" data-what="لعبة مثلها لمطعمك" defer></script>
 </body>

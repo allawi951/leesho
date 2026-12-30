@@ -17,7 +17,7 @@ form,.row{display:grid;gap:10px}.line{display:flex;gap:10px;flex-wrap:wrap}.line
  <details><summary>تغيير المفتاح</summary><form id="nk" class="line" style="margin-top:10px"><input id="k2" type="password" minlength="8" placeholder="مفتاح جديد، 8 خانات أو أكثر" aria-label="المفتاح الجديد" autocomplete="new-password" required><button>غيّره</button></form></details>
 </div></main>
 <script type="module">
-import { rpc } from './js/net.js?v=1e74e0e4';
+import { rpc } from './js/net.js?v=700fa657';
 const $ = i => document.getElementById(i), E = { bad_key: 'المفتاح غلط', busy: 'محاولات كثيرة. جرّب بعد ساعة', bad_img: 'الصورة ما تنفع. جرّب صورة ثانية', full: 'وصلت 20 إعلان. احذف واحد أول', short: 'المفتاح قصير' }; let key = sessionStorage.getItem('ltw_k') || '', img = null, fill = true;
 const say = (t, e) => { $('msg').textContent = t; $('msg').className = e ? 'e' : ''; };
 async function op(o, p = {}, ok = '') { say('لحظة...'); try { const r = await rpc('hj_ads_admin', { p_key: key, p_op: o, p }, 40000); if (r.error) { say(E[r.error] || r.error, 1); if (r.error === 'bad_key') { sessionStorage.removeItem('ltw_k'); $('in').hidden = true; $('login').hidden = false; } return false; } sessionStorage.setItem('ltw_k', key); $('login').hidden = true; $('in').hidden = false; draw(r.ads); say(ok); return true; } catch { say('ما وصلنا للسيرفر. تأكد من النت وجرّب مرة ثانية', 1); return false; } }

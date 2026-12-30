@@ -1,5 +1,5 @@
 // الصفحة من النت أول عشان توصل التحديثات، والملفات المرقّمة من الجهاز
-const C = 'hajwala-e64e0ad1';
+const C = 'hajwala-792b6a49';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.add('./')).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('hajwala-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

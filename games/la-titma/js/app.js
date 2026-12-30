@@ -54,7 +54,7 @@ let wl; const wakeLock = () => navigator.wakeLock?.request('screen').then(w => w
 /* ---- الشاشات ---- */
 function top() {
   $('clubE').hidden = !(playing() && R?.phase === 'end' && !busy && R.me != null);
-  const p = playing(); $('bk').hidden = screen === 'home'; $('bTalk').hidden = !(p && R?.me != null && R.phase !== 'wait'); $('eyes').textContent = p && R?.eyes ? R.eyes + ' يتفرج' : ''; $('ttl').textContent = p && R?.code ? 'غرفة ' + R.code : p && R?.me == null ? 'تتفرج' : screen === 'home' ? '' : screen === 'learn' ? 'كيف تنلعب؟' : 'لا تطمع';
+  const p = playing(); $('bk').hidden = screen === 'home'; $('bLang').hidden = screen !== 'home' || playing(); $('bTalk').hidden = !(p && R?.me != null && R.phase !== 'wait'); $('eyes').textContent = p && R?.eyes ? R.eyes + ' يتفرج' : ''; $('ttl').textContent = p && R?.code ? 'غرفة ' + R.code : p && R?.me == null ? 'تتفرج' : screen === 'home' ? '' : screen === 'learn' ? 'كيف تنلعب؟' : 'لا تطمع';
   const e = $('pl'); if (!p || !V.g || R.phase === 'wait') { e.innerHTML = ''; return; } if (mode === 'solo') { e.innerHTML = `<div class="on"><b>النتيجة ${V.g.score || 0}</b></div><div><b>باقي ${V.g.left} من 8</b></div>`; return; } e.innerHTML = Array.from({ length: R.size }, (_, i) => `<div class="${V.g.turn === i && R.phase === 'play' ? 'on' : ''}"><span class="n"><i style="background:${PC[i]}"></i><b>${i === R.me ? 'أنت' : esc(nameOf(i))}</b></span><span class="w">${[0, 1, 2].map(k => `<i style="${k < score(V.g, i) ? 'background:' + PC[i] : ''}"></i>`).join('')}${isBot(i) ? '<small>بوت</small>' : ''}</span>${V.g.turn === i ? '<span class="t" id="tm" style="transform:scaleX(0)"></span>' : ''}${talks[i] ? `<p>${TALK[talks[i].i]}</p>` : ''}</div>`).join('');
 }
 const VIEW = {

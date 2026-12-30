@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="../shared/lang.js?v=1" data-en="en.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المصعد، لعبة تعاون وخيانة</title>
 <meta name="description" content="لعبة تعاون وخيانة بالعربي للاعب واحد أو فريق من 2 إلى 4: جيبوا الشنطة مع بعض، ثم شوفوا من يسرقها. تشتغل في المتصفح ومناسبة للبث المباشر.">
@@ -16,7 +17,7 @@
   <div id="tc" hidden><button data-k="1" aria-label="يسار">‹</button><button data-k="2" aria-label="يمين">›</button><button data-k="8">تفاعل</button><button data-k="4">قفز</button></div>
 </main>
 <div id="pad" hidden></div>
-<script src="js/qr.js?v=2"></script><script src="js/art.js?v=2"></script><script src="js/sfx.js?v=2"></script><script src="js/input.js?v=2"></script><script src="js/player.js?v=2"></script><script src="js/floors.js?v=2"></script><script src="js/match.js?v=2"></script><script src="js/ui.js?v=2"></script><script src="js/pad.js?v=2"></script>
+<script src="js/qr.js?v=2"></script><script src="js/art.js?v=2"></script><script src="js/sfx.js?v=2"></script><script src="js/input.js?v=2"></script><script src="js/player.js?v=2"></script><script src="js/floors.js?v=2"></script><script src="js/match.js?v=3"></script><script src="js/ui.js?v=3"></script><script src="js/pad.js?v=2"></script>
 <script>
 { const q = new URLSearchParams(location.search).get('pad'); if (q !== null) bootPad(q.slice(0, 6)); else { if (TC) document.body.classList.add('tch'); fit(); addEventListener('resize', fit); go('menu'); touchPad($('tc'), b => { TOUCH.b = b; TOUCH.h |= b; }); if (TC) $('tc').hidden = false; document.fonts.ready.then(() => { BG = null; }); requestAnimationFrame(loop); } }
 </script>

@@ -76,3 +76,4 @@ details.card summary{cursor:pointer;font-size:16px}details.card p{font-size:14px
 .racing #say span{font-size:19px}
 #gp li span,#rlist li span{white-space:nowrap}
 #rform,#rroom{grid-template-columns:minmax(0,1fr)}
+#menu .lng{position:absolute;background:var(--ink,#1c2350);color:#fff;border-radius:12px;z-index:3;top:max(12px,env(safe-area-inset-top));inset-inline-end:max(12px,env(safe-area-inset-right));padding:8px 14px;font-size:15px}

@@ -68,3 +68,5 @@ h3{margin:12px 0 6px;font-size:15px}h3 small{color:var(--mut);font-weight:400}
 .offer{background:#3a2a1c;border:1px dashed var(--or);border-radius:14px;padding:10px;font-size:14px;font-weight:700}.offer small{color:var(--mut);font-weight:400}
 @media (max-height:640px){h1{font-size:32px}.txt{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.lng{margin-inline-start:auto;padding:6px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}

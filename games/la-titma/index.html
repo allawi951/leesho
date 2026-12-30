@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="../shared/lang.js?v=1" data-en="en.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لا تطمع، لعبة نرد وجرأة</title>
 <meta name="description" content="ارمِ أربع نردات وامشِ في الأعمدة، وكل رمية تسأل نفسك: أكمّل ولا أوقف؟ العب أونلاين من 2 إلى 4، أو ضد بوتات، على الجوال والكمبيوتر.">
@@ -10,16 +11,16 @@
 </head>
 <body>
 <div id="app">
-  <header id="bar"><button id="bk" aria-label="رجوع">‹</button><b id="ttl"></b><span id="eyes"></span><button id="bTalk">سوالف</button><button id="bTheme">الشكل</button><button id="bSet">الصوت</button></header>
+  <header id="bar"><button id="bk" aria-label="رجوع">‹</button><b id="ttl"></b><span id="eyes"></span><button id="bLang" data-lang-sw>English</button><button id="bTalk">سوالف</button><button id="bTheme">الشكل</button><button id="bSet">الصوت</button></header>
   <main id="st"><canvas id="cv" role="img" aria-label="لوحة اللعب"></canvas><div id="pl"></div><div id="say" aria-live="polite"></div><div id="clubE" hidden></div></main>
   <section id="pn"></section>
 </div>
 <div id="sheet" hidden><div id="sh" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" hidden></div>
-<script src="../shared/catalog.js?v=1"></script><script src="../shared/club.js?v=1"></script>
+<script src="../shared/catalog.js?v=1"></script><script src="../shared/club.js?v=2"></script>
 <script src="js/engine.js?v=1"></script><script src="js/gfx.js?v=1"></script>
 <script src="themes/kharaz.js?v=2"></script><script src="themes/nafas.js?v=1"></script><script src="themes/deera.js?v=1"></script>
-<script src="js/sound.js?v=1"></script><script src="js/net.js?v=2"></script><script src="js/board.js?v=3"></script><script src="js/app.js?v=3"></script>
+<script src="js/sound.js?v=1"></script><script src="js/net.js?v=2"></script><script src="js/board.js?v=3"></script><script src="js/app.js?v=4"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

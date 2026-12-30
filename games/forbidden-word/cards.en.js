@@ -1,0 +1,30 @@
+// بطاقات الإنجليزي، مكتوبة من جديد عشان الكلمات الممنوعة تناسب اللغة
+window.FW_THEMES = [
+  { id: 'food', name: 'Food & restaurants', icon: '🍽️', cards: [
+    ['Kabsa', ['rice', 'chicken', 'meat', 'Saudi', 'plate']], ['Shawarma', ['wrap', 'chicken', 'garlic', 'bread', 'spit']], ['Burger', ['beef', 'bun', 'cheese', 'patty', 'fries']], ['Pizza', ['Italy', 'cheese', 'dough', 'slice', 'oven']], ['Coffee', ['cup', 'beans', 'caffeine', 'morning', 'drink']],
+    ['Tea', ['cup', 'mint', 'sugar', 'hot', 'bag']], ['Pancakes', ['breakfast', 'syrup', 'flat', 'stack', 'batter']], ['Dates', ['palm', 'Ramadan', 'sweet', 'fruit', 'dried']], ['Omelette', ['eggs', 'breakfast', 'pan', 'fold', 'cheese']], ['Hummus', ['chickpeas', 'dip', 'tahini', 'oil', 'bread']],
+    ['Pasta', ['Italy', 'spaghetti', 'sauce', 'noodles', 'boil']], ['Ice cream', ['cold', 'cone', 'scoop', 'vanilla', 'dessert']], ['Sushi', ['Japan', 'fish', 'rice', 'raw', 'roll']], ['Soup', ['bowl', 'spoon', 'hot', 'liquid', 'starter']], ['Samosa', ['triangle', 'fried', 'filling', 'pastry', 'India']],
+    ['Menu', ['prices', 'dishes', 'restaurant', 'order', 'list']], ['Bill', ['pay', 'restaurant', 'money', 'check', 'tax']], ['Waiter', ['restaurant', 'order', 'serve', 'table', 'tip']], ['Buffet', ['open', 'table', 'yourself', 'hotel', 'eat']], ['Juice', ['orange', 'fruit', 'glass', 'drink', 'fresh']],
+    ['Salad', ['lettuce', 'vegetables', 'healthy', 'tomato', 'green']], ['Barbecue', ['grill', 'fire', 'meat', 'charcoal', 'outside']], ['Water', ['drink', 'thirsty', 'bottle', 'cold', 'glass']], ['Donut', ['ring', 'hole', 'sugar', 'fried', 'sweet']], ['Falafel', ['chickpeas', 'balls', 'fried', 'sandwich', 'vegetarian']], ['Popcorn', ['cinema', 'corn', 'butter', 'pop', 'movie']]
+  ] },
+  { id: 'life', name: 'Everyday life', icon: '🏠', cards: [
+    ['Living room', ['sofa', 'guests', 'TV', 'house', 'sit']], ['Camping', ['tent', 'desert', 'fire', 'outdoors', 'sleep']], ['Market', ['buy', 'sell', 'prices', 'shops', 'stalls']], ['Traffic', ['cars', 'street', 'road', 'jam', 'late']], ['Ramadan', ['fasting', 'month', 'iftar', 'dates', 'sunset']],
+    ['Birthday', ['cake', 'candles', 'age', 'party', 'born']], ['Snapchat', ['app', 'photo', 'story', 'filter', 'ghost']], ['Phone', ['call', 'screen', 'apps', 'mobile', 'text']], ['Charger', ['phone', 'electricity', 'battery', 'cable', 'plug']], ['Air conditioner', ['cold', 'summer', 'room', 'cool', 'heat']],
+    ['Car', ['drive', 'wheels', 'petrol', 'engine', 'road']], ['Petrol', ['car', 'station', 'fill', 'gas', 'fuel']], ['Football', ['goal', 'player', 'kick', 'team', 'ball']], ['Sandstorm', ['dust', 'wind', 'desert', 'weather', 'air']], ['Rain', ['clouds', 'wet', 'water', 'umbrella', 'weather']],
+    ['Get-together', ['friends', 'family', 'meet', 'chat', 'party']], ['Appointment', ['time', 'meet', 'doctor', 'late', 'book']], ['Work', ['job', 'office', 'boss', 'salary', 'morning']], ['Salary', ['month', 'money', 'job', 'bank', 'paid']], ['Dinner', ['eat', 'evening', 'food', 'table', 'lunch']],
+    ['Alarm clock', ['wake', 'morning', 'ring', 'time', 'snooze']], ['Perfume', ['smell', 'bottle', 'spray', 'scent', 'oud']], ['Graduation', ['university', 'certificate', 'students', 'cap', 'finish']], ['Wedding', ['bride', 'groom', 'marry', 'ring', 'party']], ['Money', ['cash', 'pay', 'bank', 'rich', 'coins']]
+  ] },
+  { id: 'places', name: 'Places', icon: '📍', cards: [
+    ['Airport', ['plane', 'travel', 'flight', 'bags', 'passport']], ['Hospital', ['doctor', 'sick', 'nurse', 'emergency', 'bed']], ['School', ['students', 'teacher', 'class', 'lesson', 'homework']], ['University', ['college', 'students', 'degree', 'lecture', 'study']], ['Beach', ['sea', 'sand', 'swim', 'waves', 'sun']],
+    ['Desert', ['sand', 'camel', 'hot', 'dunes', 'dry']], ['Mall', ['shops', 'shopping', 'clothes', 'buy', 'stores']], ['Petrol station', ['car', 'fill', 'fuel', 'gas', 'pump']], ['Library', ['books', 'read', 'shelves', 'quiet', 'borrow']], ['Park', ['trees', 'grass', 'kids', 'picnic', 'play']],
+    ['Cinema', ['film', 'screen', 'popcorn', 'ticket', 'watch']], ['Stadium', ['football', 'players', 'fans', 'match', 'seats']], ['Hotel', ['room', 'guest', 'book', 'bed', 'reception']], ['Swimming pool', ['water', 'dive', 'summer', 'swim', 'blue']], ['Restaurant', ['eat', 'table', 'menu', 'waiter', 'food']],
+    ['Zoo', ['animals', 'cage', 'lion', 'visit', 'monkey']], ['Cafe', ['coffee', 'sit', 'tea', 'laptop', 'drink']], ['Corner shop', ['buy', 'small', 'snacks', 'store', 'neighbourhood']], ['Train', ['track', 'station', 'carriage', 'fast', 'rail']], ['Mountain', ['climb', 'top', 'high', 'rock', 'peak']],
+    ['Farm', ['animals', 'crops', 'cow', 'field', 'tractor']], ['Museum', ['history', 'old', 'art', 'visit', 'exhibition']]
+  ] },
+  { id: 'jobs', name: 'Jobs', icon: '👨‍🍳', cards: [
+    ['Chef', ['kitchen', 'food', 'cook', 'restaurant', 'hat']], ['Doctor', ['hospital', 'patient', 'medicine', 'sick', 'clinic']], ['Teacher', ['school', 'students', 'explain', 'class', 'board']], ['Engineer', ['build', 'project', 'design', 'machine', 'plan']], ['Pilot', ['plane', 'airport', 'fly', 'sky', 'captain']],
+    ['Traffic officer', ['street', 'fine', 'car', 'police', 'signal']], ['Taxi driver', ['car', 'ride', 'road', 'fare', 'yellow']], ['Photographer', ['camera', 'picture', 'shoot', 'flash', 'lens']], ['Barber', ['hair', 'scissors', 'cut', 'beard', 'salon']], ['Farmer', ['farm', 'crops', 'land', 'plant', 'animals']],
+    ['Cashier', ['pay', 'shop', 'receipt', 'money', 'till']], ['Delivery driver', ['order', 'bike', 'home', 'app', 'food']], ['Nurse', ['hospital', 'needle', 'patient', 'doctor', 'care']], ['Lawyer', ['case', 'court', 'law', 'judge', 'defend']], ['Pharmacist', ['medicine', 'prescription', 'pills', 'drugs', 'sick']],
+    ['Carpenter', ['wood', 'nail', 'table', 'hammer', 'saw']], ['Baker', ['bread', 'oven', 'dough', 'flour', 'cake']], ['Programmer', ['computer', 'code', 'app', 'software', 'laptop']], ['Painter', ['colours', 'brush', 'art', 'canvas', 'wall']], ['Firefighter', ['fire', 'truck', 'hose', 'water', 'burn']]
+  ] }
+];

@@ -94,3 +94,5 @@ h2{text-align:center;margin:10px 0}
 @keyframes floatup{to{transform:translateY(-60px);opacity:0}}
 @media (max-height:640px){.cust{min-height:116px}.face{width:44px;height:44px;font-size:30px}.ing{min-height:56px;font-size:28px}h1{font-size:36px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+
+.lng{margin-inline-start:auto;padding:6px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}

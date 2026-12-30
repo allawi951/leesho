@@ -86,3 +86,5 @@ h3{margin:12px 0 6px;font-size:15px}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (max-height:640px){h1{font-size:30px}.word{font-size:36px}.forb li{font-size:18px;padding:3px}.hand h2{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.lng{margin-inline-start:auto;padding:6px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}

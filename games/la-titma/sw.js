@@ -1,5 +1,5 @@
 // كل شي من النت أول عشان توصل التحديثات، والنسخة المحفوظة للي بدون نت. قائمة الملفات تنقرا من الصفحة نفسها
-const C = 'titma-1';
+const C = 'titma-2';
 self.addEventListener('install', e => { e.waitUntil((async () => { const c = await caches.open(C), q = await fetch('./', { cache: 'no-cache' }), h = await q.clone().text(); await c.put('./', q); await c.addAll([...new Set([...h.matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => m[1]))]); await self.skipWaiting(); })()); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => /^titma-/.test(n) && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

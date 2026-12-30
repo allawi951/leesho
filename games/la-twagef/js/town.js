@@ -1,6 +1,6 @@
 // تفاصيل العالم: بيوت الحارة والأكواخ والدكاكين والفوانيس وثلج الشجر وزهور الساحل. تصاميم خاصة باللعبة.
-import * as THREE from './three.js?v=1e74e0e4';
-import { mat, V, M4, QT, TAU, clamp, lerp, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=1e74e0e4';
+import * as THREE from './three.js?v=700fa657';
+import { mat, V, M4, QT, TAU, clamp, lerp, part, merge, box, cyl, sph, tor, tube, cv, col } from './gl.js?v=700fa657';
 export const TOWN = {}; export let signM;
 const WD = '#4a3024', WD2 = '#6d4a33', WH = '#efe6d4', GL = '#56779f', ST = '#8d8f9a', MT = '#59627a';
 const W1 = { p: .25 }, RF = { p: .5 }, AW = { p: .75 }, LIT = { e: -1 }, LAMP = { e: -2 };

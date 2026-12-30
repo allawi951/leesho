@@ -1,6 +1,6 @@
 // السيارات والشاحنات: هيكل منحوت بمقاطع، تفاصيل مرسومة على أربع واجهات، ودهان معدني بطبقة لمعة
-import * as THREE from './three.js?v=1e74e0e4';
-import { mat, part, merge, box, cyl, tube, clamp, lerp, smooth, TAU, col } from './gl.js?v=1e74e0e4';
+import * as THREE from './three.js?v=700fa657';
+import { mat, part, merge, box, cyl, tube, clamp, lerp, smooth, TAU, col } from './gl.js?v=700fa657';
 // نصف العرض، نصف الطول، الارتفاع: للاصطدام
 export const CAR = { sedan: [.92, 2.37, 1.45], suv: [.98, 2.45, 1.82], pickup: [.96, 2.7, 1.82], van: [.94, 2.5, 2.08], truck: [1.16, 3.6, 3.0], tanker: [1.16, 3.6, 2.9] };
 export const PAINT = ['#d9dcdf', '#8f979e', '#23272c', '#0a0c10', '#0d2f6e', '#7d0c14', '#8a6a45', '#123c33'];

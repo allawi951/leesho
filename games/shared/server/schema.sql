@@ -38,13 +38,14 @@ create function public.hj_club_week(d date) returns date language sql immutable 
 create function public.hj_club_tok(p text) returns bytea language plpgsql immutable set search_path = '' as $$ begin if p is null or p !~ '^[0-9a-f]{32}$' then raise exception 'bad_tok'; end if; return sha256(convert_to(p, 'UTF8')); end $$;
 create function public.hj_club_id(p_tok text) returns bigint language plpgsql stable set search_path = '' as $$
 declare v bigint; begin select player into v from public.hj_club_devs where tok = public.hj_club_tok(p_tok); if v is null then raise exception 'no_player'; end if; return v; end $$;
-create function public.hj_club_g(p text) returns text language plpgsql immutable set search_path = '' as $$ begin if p is null or p not in ('titma', 'twagef', 'hajwala') then raise exception 'bad_game'; end if; return p; end $$;
+create function public.hj_club_g(p text) returns text language plpgsql immutable set search_path = '' as $$ begin if p is null or p not in ('titma', 'twagef', 'hajwala', 'faris') then raise exception 'bad_game'; end if; return p; end $$;
 -- تحدي اليوم: نفس الطريق والسيارة والنردات للكل
 create function public.hj_club_daily(p_game text, d date, out mode text, out seed integer) language plpgsql stable set search_path = '' as $$
 declare h bytea := sha256(convert_to((select v from public.hj_club_conf where k = 'seed') || p_game || d, 'UTF8')); n int := d - date '2026-01-01';
 begin
   seed := 1 + get_byte(h, 0) + get_byte(h, 1) * 256 + (get_byte(h, 2) % 64) * 65536;
-  mode := case p_game when 'twagef' then (array['board', 'bike', 'skate'])[1 + n % 3] when 'hajwala' then (array['classic', 'wanit', 'sedan', 'muscle', 'jeep', 'lux', 'ghamara'])[1 + n % 7] else 'solo' end;
+  mode := case p_game when 'twagef' then (array['board', 'bike', 'skate'])[1 + n % 3] when 'hajwala' then (array['classic', 'wanit', 'sedan', 'muscle', 'jeep', 'lux', 'ghamara'])[1 + n % 7] when 'faris' then 'daily' else 'solo' end;
+  if p_game = 'faris' then seed := d - date '1970-01-01'; end if;
 end $$;
 -- أول صندوق بعد دقيقتين، وبعده كل 10 دقايق لعب
 create function public.hj_club_need(n integer) returns integer language sql immutable set search_path = '' as $$ select 120 + 600 * n $$;
@@ -55,8 +56,9 @@ create function public.hj_club_boxv(p bigint, p_game text) returns jsonb languag
   from (select public.hj_club_left(p, p_game) l) q left join public.hj_club_box b on b.player = p and b.game = p_game $$;
 
 -- الدوري الأسبوعي: مجموعات من 20، والنقاط مجموع أفضل 25 جولة في الأسبوع
+-- فارس الظلال: المرحلة تنحسب مرة وحدة بأحسن نتيجة، عشان ما يعيد نفس المرحلة 25 مرة
 create function public.hj_club_wpts(p bigint, p_game text, w date) returns integer language sql stable set search_path = '' as $$
-  select coalesce(sum(pts), 0)::int from (select pts from public.hj_club_runs where player = p and game = p_game and week = w and done_at is not null order by pts desc limit 25) q $$;
+  select coalesce(sum(pts), 0)::int from (select max(pts) pts from public.hj_club_runs where player = p and game = p_game and week = w and done_at is not null group by case when p_game = 'faris' and mode <> 'surv' then mode || case when mode = 'daily' then seed else 0 end else id::text end order by 1 desc limit 25) q $$;
 create function public.hj_club_seat(p bigint, p_game text, w date) returns void language plpgsql volatile set search_path = '' as $$
 declare o public.hj_club_league; t int := 0; k int; n int; mine int; g int;
 begin
@@ -124,6 +126,7 @@ begin
     insert into public.hj_club_sess (player, sid, game) values (p, p_sid, g) on conflict (player) do update set sid = p_sid, game = g, at = now(), secs = 0; 
   else
     e := extract(epoch from clock_timestamp() - s.at); a := case when e > 25 then 0 else least(greatest(e, 0), 15) end;
+    if g = 'faris' then update public.hj_club_sess set at = clock_timestamp(), game = g, secs = secs + a where player = p; return jsonb_build_object('secs', s.secs + a); end if; -- له فضته وصناديقه في اللعبة، فما يلمس الرصيد
     select coalesce(sum(secs), 0) into t from public.hj_club_days where player = p and day = d; s.acc := s.acc + case when t < 14400 then a else 0 end;
     c := floor((s.acc + .6) / 10); update public.hj_club_sess set at = clock_timestamp(), game = g, secs = secs + a, acc = s.acc - c * 10 where player = p;
     if t < 14400 and a > 0 then
@@ -172,7 +175,7 @@ end $$;
 
 -- الجولات: تذكرة من الخادم عند البداية، والنتيجة ما تنقبل إلا إذا الوقت والسرعة والنبضات منطقية
 create function public.hj_club_pts(p_game text, p_mode text, s bigint) returns integer language sql immutable set search_path = '' as $$
-  select greatest(1, least(100, round(case when p_game = 'twagef' then 100 * sqrt(s / 20000.0) when p_game = 'titma' then s / 5.0 when p_mode = 'online' then 100 * sqrt(s / 70000.0) when p_mode = 'chase' then s / 1.2 when p_mode = 'dune' then s / .36 else 100 * sqrt(s / 35000.0) end)))::int $$;
+  select greatest(1, least(100, round(case when p_game = 'faris' then s / 100.0 when p_game = 'twagef' then 100 * sqrt(s / 20000.0) when p_game = 'titma' then s / 5.0 when p_mode = 'online' then 100 * sqrt(s / 70000.0) when p_mode = 'chase' then s / 1.2 when p_mode = 'dune' then s / .36 else 100 * sqrt(s / 35000.0) end)))::int $$;
 create function public.hj_club_solo0() returns jsonb language sql immutable set search_path = '' as $$ select '{"n":1,"pos":[{}],"own":{},"turn":0,"run":{},"dice":null,"rolls":0,"win":null,"st":"go","ev":{"k":"start"},"k":0,"left":8}'::jsonb $$;
 create function public.hj_club_start(p_tok text, p_sid uuid, p_game text, p_kind text, p_mode text default null, p_seed integer default null, p_code text default null) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare p bigint := public.hj_club_id(p_tok); g text := public.hj_club_g(p_game); d date := public.hj_club_today(); m text := p_mode; sd int := p_seed; r public.hj_club_runs; q public.hj_club_duels; b numeric;
@@ -186,7 +189,7 @@ begin
     select * into q from public.hj_club_duels where code = upper(btrim(p_code)) and game = g; if q.code is null then raise exception 'no_duel'; end if; m := q.mode; sd := q.seed;
     if g = 'titma' then select * into r from public.hj_club_runs where player = p and code = q.code order by started_at limit 1; if r.done_at is not null then raise exception 'no_tries'; end if; end if;
   elsif p_kind = 'free' then
-    if m is null or not (case g when 'titma' then m = 'solo' when 'twagef' then m in ('mix', 'bike', 'board', 'skate', 'kite') else m in ('dune', 'chase', 'online') or m in ('classic', 'wanit', 'sedan', 'muscle', 'jeep', 'lux', 'ghamara', 'van', 'buggy') end) then raise exception 'bad_mode'; end if;
+    if m is null or not (case g when 'titma' then m = 'solo' when 'twagef' then m in ('mix', 'bike', 'board', 'skate', 'kite') when 'faris' then m ~ '^(l([1-9]|[1-9][0-9]|100)|surv)$' else m in ('dune', 'chase', 'online') or m in ('classic', 'wanit', 'sedan', 'muscle', 'jeep', 'lux', 'ghamara', 'van', 'buggy') end) then raise exception 'bad_mode'; end if;
     sd := case when g = 'titma' then 1 + floor(random() * 4000000)::int else greatest(1, abs(coalesce(sd, 0) % 4194304)) end;
   else raise exception 'bad_kind'; end if;
   select case when sid = p_sid then secs else 0 end into b from public.hj_club_sess where player = p;
@@ -198,6 +201,10 @@ begin
   perform public.hj_club_seat(r.player, r.game, r.week);
   return jsonb_build_object('run', r.id, 'kind', r.kind, 'mode', r.mode, 'score', r.score, 'pts', r.pts, 'daily', public.hj_club_dailyv(r.player, r.game), 'league', public.hj_club_leaguev(r.player, r.game), 'box', public.hj_club_boxv(r.player, r.game), 'duel', case when r.code is not null then public.hj_club_duelv(r.player, r.code) end);
 end $$;
+-- فارس الظلال: أعلى نتيجة ممكنة حسب صعوبة المرحلة ووقتها. نفس أرقام net.js (الحرف = صعوبة المرحلة، 0 تعليمية)
+create function public.hj_club_faris(p_mode text, s integer) returns integer language sql immutable set search_path = '' as $$
+  select case p_mode when 'surv' then 700 + s * 220 when 'daily' then 10000
+    else (array[400, 1000, 2000, 3500, 5500, 8000])[1 + substr('0000000000132421534321435231432135142343123243435312334243541233443354123342435412334343542344344355', substr(p_mode, 2)::int, 1)::int] * 5 / 4 end $$;
 create function public.hj_club_finish(p_tok text, p_run uuid, p_score bigint, p_secs integer, p_dist integer default 0) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare p bigint := public.hj_club_id(p_tok); r public.hj_club_runs; s public.hj_club_sess; e numeric; ok boolean;
 begin
@@ -205,6 +212,7 @@ begin
   select * into s from public.hj_club_sess where player = p; e := extract(epoch from now() - r.started_at);
   ok := p_score >= 0 and p_secs >= 1 and p_secs <= e + 4 and e < 7200 and s.sid = r.sid and s.at > now() - interval '40 seconds' and s.secs - r.base >= p_secs * .7 - 15;
   if r.game = 'twagef' then ok := ok and p_dist >= 0 and p_dist <= p_secs * 50 + 100 and p_score <= p_dist::bigint * 90 + 3000;
+  elsif r.game = 'faris' then ok := ok and p_secs >= 4 and p_score <= public.hj_club_faris(r.mode, p_secs);
   elsif r.mode = 'chase' then ok := ok and p_score <= 120 and p_score <= p_secs + 2; elsif r.mode = 'dune' then ok := ok and p_score <= 110 and p_secs >= 8;
   elsif r.mode = 'online' then ok := ok and p_secs <= 200 and p_score <= p_secs * 4000::bigint; else ok := ok and p_secs >= 85 and p_score <= 400000; end if;
   if ok is not true then raise exception 'bad_run'; end if;

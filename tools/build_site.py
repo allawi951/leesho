@@ -325,6 +325,9 @@ def studio_blog_pages():
 # ---------- ألعاب الاستوديو (فوق في صفحة games/) ----------
 # لعبة جديدة: زد سطر هنا، وحط لقطة 960×540 في media/، ثم شغّل البناء. الترتيب هنا هو ترتيب العرض.
 ARCADE = [
+  dict(u='games/faris/', t='فارس الظلال', img='media/game-faris.jpg', alt='فارس ظله أسود يهجم بسيفه على ذيب ضخم في غابة ضبابية',
+       d='عالم كله ظلال تحت القمر: سيف وألغاز وزعماء في مئة مرحلة. والدوري الأسبوعي وتحدي الأصحاب يخلونك ترجع كل يوم.',
+       tags=['مئة مرحلة', 'دوري وتحديات', 'جوال وكمبيوتر'], k='لعبة فارس الظلال ظل ظلال سيف نينجا ألغاز زعماء مراحل قمر ليل منصات مغامرة'),
   dict(u='games/la-titma/', t='لا تطمع', img='media/game-la-titma.jpg', alt='صينية حمراء فيها أعمدة خانات من 2 إلى 12 وكور زجاج ملونة',
        d='ارمِ النرد وامشِ في الأعمدة، وكل رمية تسأل نفسك: أكمّل ولا أوقف؟ غرف عامة وخاصة، وتقدر تتفرج أو تلعب ضد بوتات.',
        tags=['أونلاين لين 4 لاعبين', 'ضد بوتات', 'جوال وكمبيوتر'], k='لعبة لا تطمع لاتطمع نرد زهر حظ جرأة لوحية طاولة أونلاين غرف بوتات'),
@@ -339,6 +342,7 @@ ARCADE = [
        tags=['لحالك مع بوتات أو فريق لين 4', 'على شاشة وحدة'], k='لعبة المصعد تعاون خيانة شنطة فريق جماعية بوت'),
 ]
 ARCADE_CSS = '''<style>
+.lng{margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:700 15px Cairo,system-ui,sans-serif;cursor:pointer}
 .arcade{display:grid;gap:18px}
 .game{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .2s}
 .game:hover{border-color:var(--teal)}.game:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -383,6 +387,7 @@ def service_page(s):
     <span class="studio-kicker">ألعاب الاستوديو</span>
     <h1>العب الحين من المتصفح</h1>
     <p class="sub">بدون تحميل، على الجوال والكمبيوتر.</p>
+    <button data-lang-sw class="lng">English</button>
   </section>
   <section class="arcade" aria-label="ألعابنا">{''.join(map(game_card, arcade))}</section>'''
         examples = f'''<section id="restaurants"><span class="studio-kicker">{e(s['title'])}</span><h2>{e(s['h1'])}</h2>
@@ -410,7 +415,7 @@ def service_page(s):
     title, desc = ('ألعاب عربية تنلعب من المتصفح — استوديو ليشو', f'العب {" و".join(g["t"] for g in arcade)} من المتصفح بدون تحميل، على الجوال والكمبيوتر. وتحتها ألعاب للمطاعم والكافيهات بشعار محلك.') if arcade else (f'{s["title"]} — استوديو ليشو', s['meta'])
     page = studio_chrome(head(title, desc, s['slug'] + '/', ld, depth=1), 1, ' studio-inner')
     if arcade:
-        page = page.replace('</head>', ARCADE_CSS + '</head>', 1)
+        page = page.replace('</head>', ARCADE_CSS + '</head>', 1).replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script src="shared/lang.js?v=1" data-en="en.js"></script>\n', 1)
     out.write_text(page + body, encoding='utf-8', newline='\n')
 
 # ---------- صفحة الحلقات (من tools/videos.json — حدّثه بـ python tools/fetch_videos.py) ----------

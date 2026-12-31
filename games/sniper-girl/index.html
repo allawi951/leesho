@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sniper Girl</title>
+<meta name="description" content="لعبة قنص بأسلوب الأنمي: المسافة تحدد كم خط ترفع، والهوا يحدد كم خط تلف.">
+<meta name="claude:search" content="Sniper Girl anime sniper game prototype لعبة سنايبر">
+<meta name="theme-color" content="#1b1433">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="c"></canvas>
+<div id="scope"><canvas id="ret"></canvas></div>
+<div id="ghost" hidden></div><div id="mk" hidden></div><div id="arrow" hidden></div>
+<div id="marks"></div>
+
+<div id="hud">
+  <div class="top"><button type="button" id="bPause" aria-label="إيقاف مؤقت"><i></i><i></i></button><div id="ammo" aria-label="الطلقات"></div><div id="time" hidden></div></div>
+  <div class="read">
+    <div class="chip" id="dist"><small>المسافة</small><b><span id="dV">0</span> م</b><em id="dL"></em></div>
+    <div class="chip" id="wind"><small id="wT">الهوا</small><b dir="ltr"><span id="wA"></span><span id="wV">0</span></b></div>
+  </div>
+  <p id="guide" hidden></p>
+  <div id="smart" hidden><small>ضبط آلي · باقي <span id="sN">3</span></small><button type="button" id="sD">المسافة</button><button type="button" id="sW">الهوا</button></div>
+  <div class="act"><button type="button" id="bZoom" aria-label="التقريب">×1</button><button type="button" id="bScope">السكوب</button><button type="button" id="bFire" aria-label="الزناد"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/></svg></button></div>
+</div>
+<p id="toast" role="status"></p><div id="pop"></div>
+<div id="skip"><span>اضغط للتخطي</span></div>
+
+<section id="menu">
+  <h1 dir="ltr">Sniper <br>Girl</h1>
+  <p class="sub">المسافة: كم خط ترفع. الهوا: كم خط تلف.</p>
+  <button type="button" id="go" class="big">ابدأ</button>
+  <div class="rifles"><button type="button" id="r_classic">كلاسيك</button><button type="button" id="r_smart">سمارت</button></div>
+  <p id="rT"></p>
+  <div id="mis"></div>
+  <button type="button" id="bSet" class="line">التحكم والصوت</button>
+</section>
+
+<section id="brief"><h2 id="bN"></h2><p id="bT"></p><small id="bA"></small><button type="button" id="bGo" class="big">جاهز</button></section>
+<section id="over"><h2 id="oT"></h2><div id="oS"></div><p id="oD"></p><button type="button" id="oN" class="big"></button><div class="row"><button type="button" id="oR" class="line">إعادة</button><button type="button" id="oM" class="line">القائمة</button></div></section>
+
+<section id="set"><div>
+  <h2>التحكم والصوت</h2>
+  <div class="opt"><span>التصويب</span><div class="seg"><button type="button" id="gOff">سحب بس</button><button type="button" id="gOn">سحب + تحريك الجوال</button></div></div>
+  <p id="gMsg" role="status"></p>
+  <label class="opt"><span>سرعة السحب</span><input type="range" id="sens" min=".4" max="2" step=".1"></label>
+  <label class="opt" id="gRow"><span>سرعة تحريك الجوال</span><input type="range" id="gsens" min=".3" max="3" step=".1"></label>
+  <div class="opt"><span>الصوت</span><button type="button" id="snd" class="line"></button></div>
+  <div class="row" id="pRow" hidden><button type="button" id="pR" class="line">إعادة المهمة</button><button type="button" id="pM" class="line">القائمة</button></div>
+  <button type="button" id="setX" class="big">تمام</button>
+</div></section>
+<div id="load"><b dir="ltr">Sniper Girl</b><span id="ld">نحمّل...</span></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

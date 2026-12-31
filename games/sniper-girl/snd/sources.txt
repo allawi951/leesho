@@ -1,0 +1,25 @@
+كل الأصوات والموسيقى هنا برخصة CC0 (ملكية عامة)، ومعدلة بالقص والدمج والفلترة.
+
+المؤثرات من freesound.org
+- shot: 514228 و427596 و210531
+- quiet: 627087
+- bolt: 620928
+- hit: 244513 و276600
+- fall: 417994
+- glass: 440773
+- alarm: 51747
+- radio: 321906
+- boom: 132929
+- whiz: 505238
+- metal: 392975
+- panic: 491405
+- car: 119829
+- heart: 506909
+- in و out: 95567
+- city: 444660
+
+الموسيقى من opengameart.org
+- menu: Chill Lofi Inspired
+- m1: Covert Action
+- m2: Tense Drive
+- m3: Unsolved Investigation

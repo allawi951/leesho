@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Sniper Girl</title>
-<meta name="description" content="لعبة قنص بأسلوب الأنمي: المسافة تحدد كم خط ترفع، والهوا يحدد كم خط تلف.">
+<meta name="description" content="لعبة قنص قصصية بأسلوب الأنمي: ثمان مهمات، اعرف المجرم من وصفه وصيده قبل الجريمة.">
 <meta name="claude:search" content="Sniper Girl anime sniper game prototype لعبة سنايبر">
 <meta name="theme-color" content="#1b1433">
 <meta name="robots" content="noindex">
@@ -17,30 +17,34 @@
 <div id="ghost" hidden></div><div id="mk" hidden></div><div id="arrow" hidden></div>
 <div id="marks"></div>
 
+<div id="hurt"></div>
 <div id="hud">
-  <div class="top"><button type="button" id="bPause" aria-label="إيقاف مؤقت"><i></i><i></i></button><div id="ammo" aria-label="الطلقات"></div><div id="time" hidden></div></div>
+  <div class="top"><button type="button" id="bPause" aria-label="إيقاف مؤقت"><i></i><i></i></button><div id="ammo" aria-label="الطلقات"></div><div id="hp"></div></div>
   <div class="read">
     <div class="chip" id="dist"><small>المسافة</small><b><span id="dV">0</span> م</b><em id="dL"></em></div>
     <div class="chip" id="wind"><small id="wT">الهوا</small><b dir="ltr"><span id="wA"></span><span id="wV">0</span></b></div>
   </div>
+  <div class="info"><div id="clue"></div><div id="time" hidden><small id="tL"></small><b id="tV"></b></div></div>
   <p id="guide" hidden></p>
-  <div id="smart" hidden><small>ضبط آلي · باقي <span id="sN">3</span></small><button type="button" id="sD">المسافة</button><button type="button" id="sW">الهوا</button></div>
-  <div class="act"><button type="button" id="bZoom" aria-label="التقريب">×1</button><button type="button" id="bScope">السكوب</button><button type="button" id="bFire" aria-label="الزناد"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/></svg></button></div>
+  <button type="button" id="bFire" aria-label="إطلاق"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/></svg></button>
+  <div class="mid"><div id="smart" hidden><button type="button" id="sD">ضبط المسافة</button><button type="button" id="sW">ضبط الهوا</button><small>باقي <span id="sN">3</span></small></div><button type="button" id="bZoom" aria-label="التقريب">×1</button><button type="button" id="bScope">السكوب</button></div>
+  <button type="button" id="bHold" aria-label="حبس النفس"><b id="hT"></b><span>نفَس</span></button>
 </div>
+<div id="radio" role="status"><b>نور</b><span></span></div>
 <p id="toast" role="status"></p><div id="pop"></div>
 <div id="skip"><span>اضغط للتخطي</span></div>
 
 <section id="menu">
   <h1 dir="ltr">Sniper <br>Girl</h1>
-  <p class="sub">المسافة: كم خط ترفع. الهوا: كم خط تلف.</p>
+  <p class="sub">8 قصص. طلقة وحدة تغيّر كل شي.</p>
   <button type="button" id="go" class="big">ابدأ</button>
-  <div class="rifles"><button type="button" id="r_classic">كلاسيك</button><button type="button" id="r_smart">سمارت</button></div>
+  <div class="rifles"><button type="button" id="r_classic">كلاسيك</button><button type="button" id="r_smart">سمارت</button><button type="button" id="r_silent">صامت</button></div>
   <p id="rT"></p>
   <div id="mis"></div>
   <button type="button" id="bSet" class="line">التحكم والصوت</button>
 </section>
 
-<section id="brief"><h2 id="bN"></h2><p id="bT"></p><small id="bA"></small><button type="button" id="bGo" class="big">جاهز</button></section>
+<section id="brief"><small id="bK"></small><h2 id="bN"></h2><p id="bT"></p><div id="bC"></div><small id="bA"></small><button type="button" id="bGo" class="big">جاهز</button></section>
 <section id="over"><h2 id="oT"></h2><div id="oS"></div><p id="oD"></p><button type="button" id="oN" class="big"></button><div class="row"><button type="button" id="oR" class="line">إعادة</button><button type="button" id="oM" class="line">القائمة</button></div></section>
 
 <section id="set"><div>
@@ -49,7 +53,8 @@
   <p id="gMsg" role="status"></p>
   <label class="opt"><span>سرعة السحب</span><input type="range" id="sens" min=".4" max="2" step=".1"></label>
   <label class="opt" id="gRow"><span>سرعة تحريك الجوال</span><input type="range" id="gsens" min=".3" max="3" step=".1"></label>
-  <div class="opt"><span>الصوت</span><button type="button" id="snd" class="line"></button></div>
+  <label class="opt"><span>المؤثرات</span><input type="range" id="sv" min="0" max="1" step=".05"></label>
+  <label class="opt"><span>الموسيقى</span><input type="range" id="mv" min="0" max="1" step=".05"></label>
   <div class="row" id="pRow" hidden><button type="button" id="pR" class="line">إعادة المهمة</button><button type="button" id="pM" class="line">القائمة</button></div>
   <button type="button" id="setX" class="big">تمام</button>
 </div></section>

@@ -1,6 +1,7 @@
 // المدينة: عمارات بشبابيك مضاءة، شوارع فيها سيارات، لوحات نيون، وسطح البطلة.
 // المتر هو الوحدة، والبطلة عند نقطة الأصل على سطح ارتفاعه ROOF، ووجهها لجهة سالب Z.
 import * as THREE from './three.js';
+import { district, STAGE } from './district.js';
 import { scene, mat, prop, ink, V, TAU, clamp, lerp, part, merge, box, cyl, sph, tor, tube, cv } from './gl.js';
 
 export const ROOF = 62, RAIL = 1.0;
@@ -8,8 +9,8 @@ const RAD = Math.PI / 180;
 export const at = (d, az, y) => V(Math.sin(az * RAD) * d, y, -Math.cos(az * RAD) * d);
 // الأسطح اللي توقف عليها الأهداف: مسافة، زاوية، ارتفاع، عرض، عمق
 export const SPOTS = {
-  A: { d: 200, az: -8, y: 47, w: 30, l: 26 }, B: { d: 300, az: 5, y: 45, w: 34, l: 28 }, C: { d: 200, az: 12, y: 50, w: 26, l: 26 },
-  D: { d: 300, az: -3, y: 40, w: 32, l: 28 }, E: { d: 400, az: -13, y: 38, w: 44, l: 34 }, F: { d: 500, az: 9.5, y: 57, w: 34, l: 34 }, G: { d: 300, az: 15, y: 44, w: 30, l: 26 } };
+  B: { d: 300, az: 7, y: 45, w: 34, l: 28 },
+  D: { d: 300, az: -3, y: 40, w: 32, l: 28 }, E: { d: 400, az: -13, y: 38, w: 44, l: 34 }, F: { d: 500, az: 9.5, y: 57, w: 34, l: 34 }, G: { d: 300, az: 17, y: 44, w: 30, l: 26 } };
 for (const k in SPOTS) SPOTS[k].p = at(SPOTS[k].d, SPOTS[k].az, SPOTS[k].y);
 export const blocks = [];   // صناديق العمارات، نحتاجها لتصادم الطلقة
 
@@ -56,10 +57,10 @@ function roofKit(x, y, z, w, l, o, clear) {
   if (!clear) { const [a, b] = spot(); if (rs() < .5) g.push(part(cyl(1.5, 1.5, 2.6, 14), '#8a6a62', { at: [a, y + 3, b] }), part(new THREE.ConeGeometry(1.7, .9, 14), '#5d4654', { at: [a, y + 4.7, b] }), ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(q => part3(.16, 1.8, .16, '#4a3d50', a + q[0], y + .9, b + q[1]))); else g.push(part3(4, 3, 4.6, c, a, y + 1.5, b), part3(4.5, .3, 5.1, '#4a4060', a, y + 3.1, b), part3(1.1, 2, .1, '#ffd08a', a, y + 1.1, b + 2.33, { e: .7 })); }
   if (rs() < .6) { const [a, b] = spot(), h = rs(4, 9); g.push(part(cyl(.05, .09, h, 6), '#4a4560', { at: [a, y + h / 2, b] }), part(sph(.16, 8, 6), '#ff4a55', { at: [a, y + h, b], e: 2.4 })); for (let i = 1; i < 4; i++) g.push(part3(1.2 - i * .2, .05, .05, '#4a4560', a, y + h * (.5 + i * .14), b)); }
 }
-const SIGN = [['NOVA', '#ff5c8a'], ['ORBIT', '#4fe0ff'], ['قمر', '#ffd45c'], ['HALO', '#b48cff'], ['24H', '#63ffb0'], ['PIXEL', '#ff8a4f'], ['ECHO', '#4fb8ff'], ['نجمة', '#ff6fd0'], ['SKY BAR', '#ffb14f'], ['RAMEN', '#ff5a4a'], ['LUNA', '#8ff0ff'], ['METRO', '#ffe06a']];
+const SIGN = [['NOVA', '#ff5c8a'], ['ORBIT', '#4fe0ff'], ['قمر', '#ffd45c'], ['HALO', '#b48cff'], ['24H', '#63ffb0'], ['PIXEL', '#ff8a4f'], ['ECHO', '#4fb8ff'], ['نجمة', '#ff6fd0'], ['SKY BAR', '#ffb14f'], ['RAMEN', '#ff5a4a'], ['LUNA', '#8ff0ff'], ['METRO', '#ffe06a'], ['BANK', '#ffe9a8'], ['GOLD', '#ffc93a'], ['HOTEL', '#ff8fb0'], ['CAFE', '#7dffd0'], ['روضة', '#ff9a4f']];
 function signs(list) {
-  const W = 1024, H = 1024, cw = W / 4, ch = H / 3, t = cv(W, H, c => { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle'; SIGN.forEach(([s, k], i) => { const x = (i % 4 + .5) * cw, y = ((i / 4 | 0) + .5) * ch; c.save(); c.translate(x, y); c.strokeStyle = k; c.lineWidth = 7; c.shadowColor = k; c.shadowBlur = 22; c.strokeRect(-cw * .42, -ch * .22, cw * .84, ch * .44); c.font = (s.length > 5 ? 62 : 84) + 'px Lalezar'; c.fillStyle = '#fff'; c.fillText(s, 0, 8); c.shadowBlur = 0; c.globalAlpha = .55; c.fillStyle = k; c.fillText(s, 0, 8); c.restore(); }); });
-  const p = [], n = [], u = [], ix = []; list.forEach(([x, y, z, w, k], i) => { const h = w * .62, b = i * 4, a = k % 4 / 4, d = 1 - ((k / 4 | 0) + 1) / 3; p.push(x - w / 2, y - h / 2, z, x + w / 2, y - h / 2, z, x + w / 2, y + h / 2, z, x - w / 2, y + h / 2, z); for (let j = 0; j < 4; j++) n.push(0, 0, 1); u.push(a, d + .07, a + .25, d + .07, a + .25, d + .263, a, d + .263); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); });
+  const W = 1024, H = 1024, cw = W / 4, ch = H / 5, t = cv(W, H, c => { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle'; SIGN.forEach(([s, k], i) => { const x = (i % 4 + .5) * cw, y = ((i / 4 | 0) + .5) * ch; c.save(); c.translate(x, y); c.strokeStyle = k; c.lineWidth = 7; c.shadowColor = k; c.shadowBlur = 22; c.strokeRect(-cw * .42, -ch * .37, cw * .84, ch * .74); c.font = (s.length > 5 ? 62 : 84) + 'px Lalezar'; c.fillStyle = '#fff'; c.fillText(s, 0, 8); c.shadowBlur = 0; c.globalAlpha = .55; c.fillStyle = k; c.fillText(s, 0, 8); c.restore(); }); });
+  const p = [], n = [], u = [], ix = []; list.forEach(([x, y, z, w, k], i) => { const h = w * .62, b = i * 4, a = k % 4 / 4, d = 1 - ((k / 4 | 0) + 1) / 5; p.push(x - w / 2, y - h / 2, z, x + w / 2, y - h / 2, z, x + w / 2, y + h / 2, z, x - w / 2, y + h / 2, z); for (let j = 0; j < 4; j++) n.push(0, 0, 1); u.push(a, d + .016, a + .25, d + .016, a + .25, d + .184, a, d + .184); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('aU', new THREE.Float32BufferAttribute(u, 2)); g.setIndex(ix);
   const m = new THREE.Mesh(g, mat({ name: 'sign', u: { uS: { value: t } }, vd: 'attribute vec2 aU; varying vec2 vU;', vs: 'vU=aU;', fd: 'varying vec2 vU; uniform sampler2D uS;', fs: 'vec3 t=texture2D(uS,vU).rgb; float k=.92+.08*sin(uT*9.+vW.x); o=vec4(air(vec3(.03,.025,.06)+t*2.1*k,vW),1.);' })); m.frustumCulled = false; scene.add(m);
 }
@@ -69,14 +70,14 @@ export function buildCity() {
   const cap = (x, z, w, l) => { let m = 1e9; for (const s of S) for (let t = .06; t < 1.45; t += .02) { const px = s.p.x * t, pz = s.p.z * t; if (Math.abs(px - x) < w / 2 + 9 && Math.abs(pz - z) < l / 2 + 7) m = Math.min(m, lerp(eye, s.y, Math.min(t, 1)) - (t > 1 ? 1 : 5)); } return m; };
   for (const s of S) { slab(s.p.x, s.p.z, s.w, s.l, 0, s.y, rs(), rs(3) | 0); roofKit(s.p.x, s.y, s.p.z, s.w, s.l, kit, true); }
   slab(0, 6, 20, 16.6, 0, ROOF - .05, .3, 0);
-  const put = (x, z, C) => { const d = Math.hypot(x, z), az = Math.abs(Math.atan2(x, -z)) / RAD, w = rs(.58, .76) * C, l = rs(.58, .76) * C; if (!fits(x, z, w, l)) return; let h = rs(20, 54); const far = d > 560, side = az > 24; if ((far || side) && d > 90 && rs() < (far ? .34 : .4)) h = rs(70, far ? 185 : 135); if (z > 30) h = rs(24, 120); if (d < 170 && z < 0) h = Math.min(h, 44); const m = cap(x, z, w, l); if (h > m) h = m - rs(0, 6); if (h < 9) return; const sd = rs(), ty = h > 65 ? 1 + (rs() < .4 ? 1 : 0) : rs(3) | 0;
+  const put = (x, z, C) => { const d = Math.hypot(x, z), az = Math.abs(Math.atan2(x, -z)) / RAD, w = rs(.58, .76) * C, l = rs(.58, .76) * C; if (!fits(x, z, w, l) || Math.abs(x) < STAGE.x1 + w / 2 + 2 && z + l / 2 > STAGE.back - 2 && z - l / 2 < STAGE.z1 + 2) return; let h = rs(20, 54); const far = d > 560, side = az > 24; if ((far || side) && d > 90 && rs() < (far ? .34 : .4)) h = rs(70, far ? 185 : 135); if (z > 30) h = rs(24, 120); if (d < 170 && z < 0) h = Math.min(h, 44); const m = cap(x, z, w, l); if (h > m) h = m - rs(0, 6); if (z < 0 && z > STAGE.z1 - 40 && Math.abs(x) - w / 2 < 26 - z * .55) h = Math.min(h, 58 * (1 + (z - l / 2) / 150) - rs(0, 5)); if (h < 9) return; const sd = rs(), ty = h > 65 ? 1 + (rs() < .4 ? 1 : 0) : rs(3) | 0;
     if (h > 85) { const a = h * rs(.55, .75); slab(x, z, w, l, 0, a, sd, ty); slab(x, z, w * .74, l * .74, a, h, sd, ty); if (rs() < .6) { const q = rs(14, 30); kit.push(part(cyl(.12, .5, q, 6), '#4a4560', { at: [x, h + q / 2, z] }), part(sph(.7, 8, 6), '#ff4a55', { at: [x, h + q, z], e: 2.6 })); } } else { slab(x, z, w, l, 0, h, sd, ty); if (d < 430 && z < 20) roofKit(x, h, z, w, l, kit); }
     if (z < -60 && d < 720 && h > 26 && rs() < .30) sg.push([x + rs(-.15, .15) * w, h - rs(5, 9), z + l / 2 + .4, rs(9, 14), rs(12) | 0]); };
   for (let i = -20; i <= 20; i++) for (let j = -9; j <= 17; j++) { const x = i * 46, z = -j * 46; if (Math.hypot(x, z) < 800) put(x, z, 46); }
   for (let i = -15; i <= 15; i++) for (let j = 6; j <= 15; j++) { const x = i * 92, z = -j * 92; if (Math.hypot(x, z) >= 830) put(x, z, 84); }
+  district(slab, sg); for (const s of [['B', 1], ['D', 8], ['G', 10]]) { const q = SPOTS[s[0]]; sg.push([q.p.x, q.y - 7, q.p.z + q.l / 2 + .4, 13, s[1]]); } signs(sg);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aF', new THREE.Float32BufferAttribute(F, 4)); g.setIndex(I);
-  facM = mat({ name: 'facade', vd: 'attribute vec4 aF; varying vec4 vF;', vs: 'vF=aF;', fd: 'varying vec4 vF;' + FACADE, fs: FACADE_FS }); const m = new THREE.Mesh(g, facM); m.frustumCulled = false; m.receiveShadow = m.castShadow = true; scene.add(m);
-  for (const s of [['A', 0], ['B', 1], ['D', 8], ['G', 10]]) { const q = SPOTS[s[0]]; sg.push([q.p.x, q.y - 7, q.p.z + q.l / 2 + .4, 13, s[1]]); } signs(sg);
+  facM = mat({ name: 'facade', vd: 'attribute vec4 aF; varying vec4 vF;', vs: 'vF=aF;', fd: 'varying vec4 vF;' + FACADE, fs: FACADE_FS }); const m = new THREE.Mesh(g, facM); m.frustumCulled = false; m.receiveShadow = true; scene.add(m);   // العمارات ما ترمي ظل عشان الشارع يبقى مضيء والناس واضحين
   const k = new THREE.Mesh(merge(kit), prop); k.castShadow = k.receiveShadow = true; k.frustumCulled = false; scene.add(k);
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(3000, 2100).rotateX(-Math.PI / 2), mat({ name: 'ground', fs: GROUND_FS })); gr.position.set(0, .4, -480); gr.frustumCulled = false; scene.add(gr);
   ownRoof();

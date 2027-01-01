@@ -30,23 +30,27 @@
   <div class="mid"><div id="smart" hidden><button type="button" id="sD">ضبط المسافة</button><button type="button" id="sW">ضبط الهوا</button><small>باقي <span id="sN">3</span></small></div><button type="button" id="bZoom" aria-label="التقريب">×1</button><button type="button" id="bScope">السكوب</button></div>
   <button type="button" id="bHold" aria-label="حبس النفس"><b id="hT"></b><span>نفَس</span></button>
 </div>
+<div id="dhud"><div class="sc"><small>أنت</small><b id="dSc" dir="rtl">0 - 0</b><small id="dOp"></small><span id="dTi">3:00</span></div><div class="mv"><button type="button" id="bRt" aria-label="تحرك يمين"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z"/></svg></button><button type="button" id="bL" aria-label="تحرك يسار"><svg viewBox="0 0 24 24"><path d="M16 4l-9 8 9 8z"/></svg></button><button type="button" id="bDuck" aria-pressed="false">اختبئ</button></div><button type="button" id="bJump">انتقل<small id="jT">مبنى ثاني</small></button></div>
 <div id="radio" role="status"><b>نور</b><span></span></div>
 <p id="toast" role="status"></p><div id="pop"></div>
 <div id="skip"><span>اضغط للتخطي</span></div>
 
 <section id="menu">
   <h1 dir="ltr">Sniper <br>Girl</h1>
-  <p class="sub">ابدأ بالتدريب، وبعدها 8 قصص.</p>
-  <button type="button" id="go" class="big">ابدأ</button>
-  <div class="rifles"><button type="button" id="r_classic">كلاسيك</button><button type="button" id="r_smart">سمارت</button><button type="button" id="r_silent">صامت</button></div>
-  <p id="rT"></p>
-  <div class="chs"><button type="button" id="ch0">البداية</button><button type="button" id="ch1">القصص</button></div>
-  <div id="mis"></div>
+  <p class="cash"><i class="coin"></i><b data-cash>0</b></p>
+  <button type="button" id="go" class="big"><span id="goT">ابدأ</span><small id="goS"></small></button>
+  <nav><button type="button" data-pg="map">المهمات<small>10 فصول</small></button><button type="button" data-pg="shop">الأسلحة<small>شراء وتخصيص</small></button><button type="button" data-pg="quests">التحديات<small>يومية وأسبوعية</small><em id="qN" hidden></em></button><button type="button" data-pg="duel">أونلاين<small>قناص ضد قناص</small></button></nav>
   <button type="button" id="bSet" class="line">التحكم والصوت</button>
 </section>
 
-<section id="brief"><small id="bK"></small><h2 id="bN"></h2><p id="bT"></p><div id="bC"></div><small id="bA"></small><button type="button" id="bGo" class="big">جاهز</button></section>
-<section id="over"><h2 id="oT"></h2><div id="oS"></div><p id="oD"></p><button type="button" id="oN" class="big"></button><div class="row"><button type="button" id="oR" class="line">إعادة</button><button type="button" id="oM" class="line">القائمة</button></div></section>
+<section id="page">
+  <header><button type="button" id="pgX" class="line">رجوع</button><h2 id="pgT"></h2><p class="cash"><i class="coin"></i><b data-cash>0</b></p></header>
+  <div id="pgB"></div>
+  <div id="duel" hidden></div>
+</section>
+
+<section id="brief"><small id="bK"></small><h2 id="bN"></h2><p id="bT"></p><div id="bC"></div><small id="bA"></small><div id="kit"></div><div class="row"><button type="button" id="bBack" class="line">القائمة</button><button type="button" id="bGo" class="big"><span id="bG">جاهز</span></button></div></section>
+<section id="over"><h2 id="oT"></h2><div id="oS"></div><p id="oD"></p><p id="oC"></p><div id="oQ"></div><button type="button" id="oN" class="big"></button><div class="row"><button type="button" id="oR" class="line">إعادة</button><button type="button" id="oG" class="line">الأسلحة</button><button type="button" id="oM" class="line">القائمة</button></div></section>
 
 <section id="set"><div>
   <h2>التحكم والصوت</h2>

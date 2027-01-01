@@ -1,18 +1,25 @@
 // أغراض المهمات: سيارات، مولّد، رافعة، والمؤثرات (شرر، غبار، لمعة الإصابة). ما فيه دم.
 import * as THREE from './three.js';
 import { scene, cam, mat, prop, ink, G, V, QT, Euler, TAU, clamp, lerp, damp, smooth, rnd, part, merge, box, cyl, sph, tor } from './gl.js';
-import { SPOTS } from './city.js';
+import { SPOTS, ROOFS } from './city.js';
 import { carMesh } from './cars.js';
 
 const both = (geo, par, base = prop) => { const g = merge(geo); for (const m of [base, ink]) { const q = new THREE.Mesh(g, m); q.castShadow = m === base; q.receiveShadow = true; par.add(q); } };
 // هدف جامد: مولّد أو كشاف. ينضرب فيسوي ضجة وتلهي الحراس
 export class Box {
-  constructor(o) { Object.assign(this, { kind: 'box', alive: true, mid: .8, ...o }); this.g = new THREE.Group(); this.g.position.set(o.x, o.y, o.z); const L = o.look === 'lamp' ? [part(cyl(.06, .09, 2.6, 8), '#3a3048', { at: [0, 1.3, 0] }), part(box(1.1, .55, .30), '#3a3048', { at: [0, 2.75, 0] }), part(box(.96, .42, .08), '#fff0c0', { at: [0, 2.75, .17], e: 2.2 })] : [part(box(1.7, 1.15, 1.0), '#3f7a5c', { at: [0, .75, 0], r: .6 }), part(box(1.5, .75, .06), '#24323a', { at: [0, .8, .51] }), part(cyl(.09, .09, .7, 10), '#8d94a3', { at: [.6, 1.6, 0] }), part(box(.42, .30, .05), '#ffd45c', { at: [-.45, .85, .55], e: .9 }), part(box(1.8, .16, 1.1), '#2b2236', { at: [0, .12, 0] })]; this.mid = o.look === 'lamp' ? 2.75 : .8; both(L, this.g); this.R = o.look === 'lamp' ? .62 : .85; scene.add(this.g); }
+  constructor(o) { Object.assign(this, { kind: 'box', alive: true, mid: .8, ...o }); this.g = new THREE.Group(); this.g.position.set(o.x, o.y, o.z); const L = o.look === 'none' ? [] : o.look === 'bomb' ? [part(box(.9, .6, .6), '#c9a24a', { at: [0, .34, 0], r: .6 }), part(box(.92, .10, .62), '#3a3048', { at: [0, .34, 0] }), part(box(.5, .30, .08), '#1b1d26', { at: [0, .78, .1], rot: [-.3, 0, 0] }), part(box(.42, .20, .03), '#ff3b2f', { at: [0, .79, .15], rot: [-.3, 0, 0], e: 2.4 }), part(cyl(.05, .05, .34, 8), '#ff4a3c', { at: [.3, .8, -.1], e: 1 })] : o.look === 'lamp' ? [part(cyl(.06, .09, 2.6, 8), '#3a3048', { at: [0, 1.3, 0] }), part(box(1.1, .55, .30), '#3a3048', { at: [0, 2.75, 0] }), part(box(.96, .42, .08), '#fff0c0', { at: [0, 2.75, .17], e: 2.2 })] : [part(box(1.7, 1.15, 1.0), '#3f7a5c', { at: [0, .75, 0], r: .6 }), part(box(1.5, .75, .06), '#24323a', { at: [0, .8, .51] }), part(cyl(.09, .09, .7, 10), '#8d94a3', { at: [.6, 1.6, 0] }), part(box(.42, .30, .05), '#ffd45c', { at: [-.45, .85, .55], e: .9 }), part(box(1.8, .16, 1.1), '#2b2236', { at: [0, .12, 0] })]; this.mid = o.look === 'lamp' ? 2.75 : o.look === 'bomb' ? .5 : .8; if (L.length) both(L, this.g); this.R = o.look === 'lamp' ? .62 : o.look === 'bomb' ? .6 : .85; scene.add(this.g); }
   aim(o = V()) { return o.copy(this.g.position).add(V(0, this.mid, 0)); }
   update(dt) { this.t = (this.t || 0) + dt; if (!this.alive && Math.random() < dt * 7) FX.sparks(this.aim(), 4, 3); if (!this.alive && Math.random() < dt * 2) FX.smoke(this.aim(), 1, 1); }
   hit(a, b) { if (!this.alive) return null; const q = this.aim(), d = V().copy(b).sub(a), u = clamp(V().copy(q).sub(a).dot(d) / d.lengthSq()); return V().copy(a).addScaledVector(d, u).distanceTo(q) < this.R ? { u } : null; }
   kill() { this.alive = false; FX.sparks(this.aim(), 46, 8); FX.smoke(this.aim(), 7, 1.5); FX.shake = .3; }
   gone() { scene.remove(this.g); }
+}
+// طيارة مسيّرة: path(t) يرجع مكانها. تنضرب وتطيح
+export class Drone extends Box {
+  constructor(o) { super({ ...o, look: 'none', bad: true, x: 0, y: 0, z: 0 }); scene.remove(this.g); this.g = new THREE.Group(); const c = o.c || '#e23b3b', L = [part(box(.9, .26, .7), '#2b2f40', { r: .4 }), part(box(.5, .10, .5), c, { at: [0, .16, 0], e: .5 }), part(box(.5, .5, .5), c, { at: [0, -.42, 0], r: .6 }), part(sph(.10, 10, 8), '#ff4a3c', { at: [0, -.05, .38], e: 2 })]; for (const a of [-1, 1]) for (const b of [-1, 1]) L.push(part(box(.9, .07, .10), '#3d424e', { at: [a * .6, .06, b * .45], rot: [0, -a * b * .6, 0] }), part(cyl(.50, .50, .025, 20), '#aeb8cc', { at: [a * .95, .18, b * .72] })); both(L, this.g); this.R = .95; this.mid = -.1; this.v = 0; scene.add(this.g); this.move(0); }
+  move(dt) { this.t = (this.t || 0) + dt; const p = this.path(this.t); this.g.position.set(...p); this.g.rotation.set(Math.sin(this.t * 2) * .05, this.t * .2, Math.sin(this.t * 1.7) * .06); }
+  update(dt) { if (this.alive) return this.move(dt); if (this.out) return; this.v += 16 * dt; this.g.position.y -= this.v * dt; this.g.rotation.x += dt * 5; this.g.rotation.z += dt * 3; if (this.g.position.y < .7) { this.out = true; this.g.visible = false; FX.smoke(this.g.position.clone(), 8, 1.6); } }
+  kill() { this.alive = false; FX.sparks(this.aim(), 34, 7); FX.smoke(this.aim(), 5, 1.1); }
 }
 // سيارة: القزاز جهة السواق، والكفرات، والهيكل كل واحد له نتيجة
 export class Car {
@@ -26,7 +33,7 @@ export class Car {
   gone() { scene.remove(this.g); this.g.material.dispose(); }
 }
 // ديكور أسطح المهمات: غرفتين درج تحجب النظر بين الحراس
-export function roofSet() { const g = [], S = SPOTS.D, hut = (x, z, w, d, h) => { g.push(part(box(w, h, d), '#7d6670', { at: [S.p.x + x, S.y + h / 2, S.p.z + z] }), part(box(w + .5, .25, d + .5), '#4a4060', { at: [S.p.x + x, S.y + h + .1, S.p.z + z] }), part(box(1.1, 2.1, .1), '#ffd08a', { at: [S.p.x + x, S.y + 1.05, S.p.z + z + d / 2 + .03], e: .6 })); }; hut(8, -3, 3.4, 4.6, 3); hut(-8.6, -3, 3.4, 4.6, 2.8); for (const [x, z, k] of [[1.5, -5, 1], [2.6, -5.2, .8], [1.9, -4.7, .7]]) g.push(part(box(1.1 * k, .9 * k, 1.1 * k), k === 1 ? '#a0663e' : '#c08a52', { at: [S.p.x + x, S.y + .45 * k + (k < .75 ? .9 : 0), S.p.z + z] })); const o = new THREE.Group(); both(g, o); scene.add(o); }
+export function roofSet() { const g = [], S = SPOTS.D, hut = (x, z, w, d, h) => { g.push(part(box(w, h, d), '#7d6670', { at: [S.p.x + x, S.y + h / 2, S.p.z + z] }), part(box(w + .5, .25, d + .5), '#4a4060', { at: [S.p.x + x, S.y + h + .1, S.p.z + z] }), part(box(1.1, 2.1, .1), '#ffd08a', { at: [S.p.x + x, S.y + 1.05, S.p.z + z + d / 2 + .03], e: .6 })); }; hut(8, -3, 3.4, 4.6, 3); hut(-8.6, -3, 3.4, 4.6, 2.8); for (const [x, z, k] of [[1.5, -5, 1], [2.6, -5.2, .8], [1.9, -4.7, .7]]) g.push(part(box(1.1 * k, .9 * k, 1.1 * k), k === 1 ? '#a0663e' : '#c08a52', { at: [S.p.x + x, S.y + .45 * k + (k < .75 ? .9 : 0), S.p.z + z] })); for (const k in ROOFS) if (k !== 'D') { const q = ROOFS[k]; g.push(part(box(2.8, 2.7, 2.6), '#7d6670', { at: [q.x + 7.6, q.y + 1.35, q.z - 2.6] }), part(box(3.2, .22, 3), '#4a4060', { at: [q.x + 7.6, q.y + 2.8, q.z - 2.6] }), part(box(1.2, 2.1, .1), '#ffd08a', { at: [q.x + 7.6, q.y + 1.05, q.z - 1.27], e: .6 })); } const o = new THREE.Group(); both(g, o); scene.add(o); }
 
 // ===== الرافعة والحمولة =====
 export class Crane {

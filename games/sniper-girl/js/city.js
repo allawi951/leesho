@@ -12,6 +12,9 @@ export const SPOTS = {
   B: { d: 300, az: 7, y: 45, w: 34, l: 28 },
   D: { d: 300, az: -3, y: 40, w: 32, l: 28 }, E: { d: 400, az: -13, y: 38, w: 44, l: 34 }, F: { d: 500, az: 9.5, y: 57, w: 34, l: 34 }, G: { d: 300, az: 17, y: 44, w: 30, l: 26 } };
 for (const k in SPOTS) SPOTS[k].p = at(SPOTS[k].d, SPOTS[k].az, SPOTS[k].y);
+// أسطح المهمات بالترتيب من القريب للبعيد: نقطة الوقوف قدّام السطح
+const sp = (k, dz) => ({ x: SPOTS[k].p.x, y: SPOTS[k].y + .05, z: SPOTS[k].p.z + dz });
+export const ROOFS = { D: sp('D', 1), B: sp('B', 9), G: sp('G', 8), E: sp('E', 8), F: sp('F', 12), A: { x: 0, y: 48, z: -446 }, C: { x: 184, y: 54, z: -448 }, H: { x: 46, y: 50, z: -541 }, L: { x: -46, y: 46, z: -540 }, J: { x: 92, y: 56, z: -585 }, K: { x: -92, y: 53, z: -629 }, M: { x: -184, y: 78, z: -631 } };
 export const blocks = [];   // صناديق العمارات، نحتاجها لتصادم الطلقة
 
 let seed = 90210; const rs = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const t = seed / 2147483647; return b === undefined ? t * a : a + t * (b - a); };

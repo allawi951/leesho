@@ -7,6 +7,7 @@
 - [مونتاج فيديو](https://allawi951.github.io/leesho/editing/): يوتيوب، ريلز، تيك توك، إعلانات، مناسبات. السعر حسب الطلب.
 - [مواقع ومتاجر](https://allawi951.github.io/leesho/websites/): موقع تعريفي، متجر، صفحة هبوط، مدونة. السعر حسب الطلب.
 - [برامج وتطبيقات](https://allawi951.github.io/leesho/apps/): لوحة مبيعات ومصروفات، منيو QR بطلب واتساب، حجز مواعيد، بطاقة ولاء — نماذج تشتغل.
+- [Sniper Girl](https://allawi951.github.io/leesho/games/sniper-girl/): لعبة قنص بأسلوب الأنمي، 10 فصول ومتجر أسلحة ومواجهة أونلاين.
 - [هجولة وطعوس](https://allawi951.github.io/leesho/games/hajwala/): لعبة تفحيط وتطعيس ثلاثية الأبعاد أونلاين، من المتصفح.
 - [لا توقّف](https://allawi951.github.io/leesho/games/la-twagef/): لعبة بقاء لانهائية بأسلوب الأنمي على طريق ساحلي.
 - [المصعد](https://allawi951.github.io/leesho/games/elevator/): لعبة تعاون وخيانة للاعب واحد أو فريق لين 4.

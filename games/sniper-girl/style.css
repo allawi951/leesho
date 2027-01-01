@@ -128,3 +128,14 @@ section{animation:none}body.menu #menu,body.brief #brief,body.over #over{animati
 @media (orientation:portrait){#page,.p-shop #page{inset:0;width:auto;background:rgba(23,18,48,.94)}.p-shop #page{inset:36% 0 0;background:linear-gradient(to top,rgba(23,18,48,.97) 90%,transparent)}#mis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.qs li{flex-wrap:wrap}.dl .mid{bottom:calc(130px + var(--sb))}.mv{left:calc(14px + var(--sl));bottom:calc(132px + var(--sb))}.mv button{width:56px;height:56px}#bJump{right:calc(14px + var(--sr));bottom:calc(132px + var(--sb))}.dl .mid{bottom:calc(20px + var(--sb))}.sc{top:calc(64px + var(--st))}.dl .read{top:calc(132px + var(--st));right:auto}#brief{background:linear-gradient(to top,rgba(23,18,48,.95) 52%,transparent 86%)}}
 @media (orientation:landscape){.dl .mid{bottom:calc(128px + var(--sb))!important}#brief{align-items:stretch;inset:0 0 0 auto;width:min(560px,62vw)}#brief>*{max-width:470px}#brief #bC,#brief small{align-self:flex-start}}
 @media (orientation:landscape) and (max-height:480px){#menu{gap:8px;padding-block:8px}#menu h1{font-size:40px;line-height:.95}#menu h1 br{display:none}.big{min-height:48px}#menu nav button{min-height:54px}#menu>.line{min-height:40px}#mis button{min-height:88px}#brief{gap:5px;padding-bottom:calc(12px + var(--sb))}#brief h2{font-size:32px}#brief p{font-size:16px;line-height:1.4}#page{gap:5px}#pgB{gap:5px}.guns button{min-height:46px}#over{gap:6px}#oS i{width:36px;height:36px}#over h2{font-size:34px}}
+
+/* مكافأة البقاء */
+#cpill{position:fixed;z-index:30;top:calc(14px + var(--st));left:calc(14px + var(--sl));pointer-events:none}
+@media (orientation:landscape){#cpill{left:calc(128px + var(--sl))}}
+.cine #cpill{visibility:hidden}
+#clB{display:flex;align-items:center;gap:9px;text-align:start}#clB small{display:block;font:500 13px/1.2 Tajawal}#clB b{font-weight:800}#clB .star{width:24px;height:24px;flex:none;border-radius:50%;background:radial-gradient(circle,#ffd04a 52%,#e09a12 56%)}#clB.hot{background:var(--gold);color:#1b1433}
+#club{overflow-y:auto;min-height:0;display:grid;gap:12px;align-content:start;max-width:560px}#club[hidden]{display:none}#club p{margin:0;font-weight:700;line-height:1.5}#club .dim{opacity:.75;font-size:15px}
+#clubE{width:100%;max-width:340px}
+#clB{line-height:1.25;padding-block:8px}
+@media (orientation:landscape) and (max-height:620px){#over #clubE{position:fixed;left:calc(16px + var(--sl));bottom:calc(16px + env(safe-area-inset-bottom));width:min(290px,34vw)}}
+@media (orientation:landscape) and (max-height:620px){#over #clubE{background:#1b1433e6!important;border-radius:18px}}#clubE:empty{display:none!important}

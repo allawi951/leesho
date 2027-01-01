@@ -1,6 +1,7 @@
 // صفحات القائمة: المهمات، المتجر، التحديات، والأسلحة قبل المهمة
 import { RIFLES, SLOTS, SKINS, NEED, cash, owns, fitOf, price, fits, has, buy, load, lacks } from './arsenal.js';
 import { CHAPTERS, MISSIONS, CH, pay } from './chapters.js';
+import * as RW from './reward.js';
 import { quests, waiting, claim, until, target } from './quests.js';
 const $ = i => document.getElementById(i), money = n => n.toLocaleString('en-US'), coin = '<i class="coin"></i>', stars = n => `<em class="st">${[1, 2, 3].map(k => `<i class="${k <= n ? 'y' : ''}"></i>`).join('')}</em>`;
 let G, pg = '', tab = -1, sel = 'classic', slot = 'muzzle', tryF = null, from = -1;
@@ -10,11 +11,11 @@ export const wallet = () => { for (const e of document.querySelectorAll('[data-c
 export function initUI(g) {
   G = g; const on = (i, f) => $(i).addEventListener('click', f); for (const b of document.querySelectorAll('[data-pg]')) b.addEventListener('click', () => { G.fx('ui'); open(b.dataset.pg); }); on('pgX', back);
   $('pgB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.m) { G.fx('ui'); close(); G.begin(+d.m); } else if (d.ch) { tab = +d.ch; G.fx('ui'); map(); } else if (d.gun) { sel = d.gun; tryF = null; G.fx('scope'); shop(); } else if (d.slot) { slot = d.slot; tryF = null; G.fx('ui'); shop(); } else if (d.opt) { const i = +d.opt; if (has(sel, slot, i) && owns(sel)) { buy(sel, slot, i); tryF = null; G.refit(); } else tryF = { ...fitOf(sel), [slot]: i }; G.fx('ui'); shop(); }
+    if (d.m) { G.fx('ui'); close(); G.begin(+d.m); } else if (d.ch) { tab = +d.ch; G.fx('ui'); map(); } else if (d.gun) { sel = d.gun; tryF = null; G.fx('scope'); shop(); } else if (d.slot) { slot = d.slot; tryF = null; G.fx('ui'); shop(); } else if (d.opt) { const i = +d.opt; if (has(sel, slot, i) && owns(sel)) { buy(sel, slot, i); if (slot === 'skin') RW.plain(); tryF = null; G.refit(); } else tryF = { ...fitOf(sel), [slot]: i }; G.fx('ui'); shop(); }
     else if (b.id === 'buy') pay1(); else if (d.claim) { const n = claim(...d.claim.split(':')); if (n) { G.fx('win'); G.toast(`وصلك ${money(n)}`); wallet(); list(); } } else if (d.go) { if (d.go === 'duel') open('duel'); else { const i = target(d.go); if (i >= 0) { close(); G.begin(i); } } } });
   $('kit').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) { buy(b.dataset.k); G.fx('scope'); G.refit(); kit(G.mission()); } else { from = G.index(); sel = G.S.rifle; G.fx('ui'); G.toMenu(); open('shop'); } });
 }
-export function open(p) { pg = p; document.body.className = 'menu pg p-' + p; $('pgT').textContent = { map: 'المهمات', shop: 'الأسلحة', quests: 'التحديات', duel: 'مواجهة قناصين' }[p]; $('duel').hidden = p !== 'duel'; $('pgB').hidden = p === 'duel'; $('pgB').scrollTop = 0; G.arm(p === 'shop'); if (p === 'map') { tab = -1; map(); } if (p === 'shop') { if (from < 0) sel = G.S.rifle; tryF = null; slot = 'muzzle'; shop(); } if (p === 'quests') list(); if (p === 'duel') G.duelPage(); wallet(); }
+export function open(p) { pg = p; document.body.className = 'menu pg p-' + p; $('pgT').textContent = { map: 'المهمات', shop: 'الأسلحة', quests: 'التحديات', duel: 'مواجهة قناصين', club: 'مكافأة البقاء' }[p]; $('club').hidden = p !== 'club'; $('duel').hidden = p !== 'duel'; $('pgB').hidden = p === 'duel' || p === 'club'; $('pgB').scrollTop = 0; G.arm(p === 'shop'); if (p === 'map') { tab = -1; map(); } if (p === 'shop') { if (from < 0) sel = G.S.rifle; tryF = null; slot = 'muzzle'; shop(); } if (p === 'quests') list(); if (p === 'duel') G.duelPage(); if (p === 'club') RW.clear(); wallet(); }
 function close() { pg = ''; from = -1; G.arm(false); G.preview(G.S.rifle); }
 function back() { G.fx('ui'); const f = from; if (pg === 'duel') G.duelLeave(); close(); if (f >= 0) G.start(f); else G.menu(); }
 // ===== المهمات =====
@@ -27,7 +28,7 @@ function map() {
 // ===== المتجر =====
 const bar = (n, v, w) => `<div class="bar"><span>${n}</span><i style="--v:${Math.max(.06, Math.min(1, v)).toFixed(2)};--w:${Math.max(.06, Math.min(1, w)).toFixed(2)}"></i></div>`, ST = { range: x => x.range / 850, speed: x => (1.75 - x.rate) / 1.5, steady: x => (1.4 - x.sway) / 1, kick: x => (1.9 - x.kick) / 1.6 };
 function shop() {
-  const r = RIFLES[sel], own = owns(sel), f0 = fitOf(sel), f = tryF || f0, x = load(sel, f), y = load(sel, f0), i = tryF ? tryF[slot] : -1; G.preview(sel, f);
+  const r = RIFLES[sel], own = owns(sel), f0 = fitOf(sel), f = tryF || f0, x = load(sel, f), y = load(sel, f0), i = tryF ? tryF[slot] : -1; G.preview(sel, f, slot === 'skin' && !!tryF);
   const cost = !own ? r.p : tryF ? price(sel, slot, i) : 0, use = own && !tryF && G.S.rifle === sel, sl = [...Object.entries(SLOTS), ['skin', { n: 'اللون', L: SKINS }]], cur = sl.find(q => q[0] === slot)[1], o = tryF && (slot === 'skin' ? SKINS[i] : SLOTS[slot].L[i]);
   const st = $('pgB').querySelector('.guns')?.scrollLeft, so = $('pgB').querySelector('.opts')?.scrollLeft, keepO = $('pgB').dataset.s === sel + slot; $('pgB').dataset.s = sel + slot;
   $('pgB').innerHTML = `<div class="guns">${Object.entries(RIFLES).map(([k, q]) => `<button type="button" data-gun="${k}" aria-pressed="${k === sel}"><b>${q.n}</b><small>${G.S.rifle === k ? 'معك الحين' : owns(k) ? 'تملكه' : coin + money(q.p)}</small></button>`).join('')}</div>
@@ -38,13 +39,14 @@ function shop() {
    <button type="button" id="buy" class="big" ${use ? 'disabled' : ''}>${use ? 'هذا سلاحك الحين' : own && !tryF ? 'خذ هذا السلاح' : `${tryF ? 'اشتر وركّب' : 'اشتر'} ${coin}${money(cost)}`}</button>`;
   if (st) $('pgB').querySelector('.guns').scrollLeft = st; else $('pgB').querySelector('.guns [aria-pressed=true]').scrollIntoView({ inline: 'center', block: 'nearest' }); if (keepO && so) { const q = $('pgB').querySelector('.opts'); if (q) q.scrollLeft = so; } wallet();
 }
-function pay1() { const cost = owns(sel) ? tryF ? price(sel, slot, tryF[slot]) : 0 : RIFLES[sel].p, r = owns(sel) && tryF ? buy(sel, slot, tryF[slot]) : buy(sel); if (r === 'no') { G.fx('dry'); G.toast(`ناقصك ${money(cost - cash())}. المهمات والتحديات تعطيك فلوس`); return; } G.fx(r === 'ok' ? 'win' : 'scope'); if (r === 'ok') G.toast(tryF ? 'تركبت' : `${RIFLES[sel].n} صار لك`); tryF = null; G.refit(); shop(); }
+function pay1() { const cost = owns(sel) ? tryF ? price(sel, slot, tryF[slot]) : 0 : RIFLES[sel].p, r = owns(sel) && tryF ? buy(sel, slot, tryF[slot]) : buy(sel); if (r === 'no') { G.fx('dry'); G.toast(`ناقصك ${money(cost - cash())}. المهمات والتحديات تعطيك فلوس`); return; } G.fx(r === 'ok' ? 'win' : 'scope'); if (tryF && slot === 'skin') RW.plain(); if (r === 'ok') G.toast(tryF ? 'تركبت' : `${RIFLES[sel].n} صار لك`); tryF = null; G.refit(); shop(); }
 // ===== التحديات =====
 function list() { const q = quests(), one = (w, x) => { const d = x.k >= x.n; return `<li class="${x.got ? 'got' : d ? 'done' : ''}"><div><b>${x.t}</b>${x.h ? `<small>${x.h}</small>` : ''}<i style="--v:${x.k / x.n}"></i></div><span>${x.got ? 'استلمتها' : d ? '' : `${x.k} من ${x.n}`}<u>${coin}${money(x.p)}</u></span>${d && !x.got ? `<button type="button" data-claim="${w}:${x.id}">استلم</button>` : x.go && !d ? `<button type="button" data-go="${x.go}" class="go">العب</button>` : ''}</li>`; }; $('pgB').innerHTML = [['D', 'تحديات اليوم'], ['W', 'تحديات الأسبوع']].map(([w, t]) => `<section class="qs"><h3>${t}<small>تتبدل بعد ${until(w)}</small></h3><ul>${q[w].map(x => one(w, x)).join('')}</ul></section>`).join(''); }
 // ===== قبل المهمة =====
 // الأسلحة اللي تناسب: أرخص ثلاث طرق، وإذا عندك شي جاهز يطلع أول
 function suits(m) { const out = []; for (const id in RIFLES) { const f0 = fitOf(id), own = owns(id), base = own ? 0 : RIFLES[id].p, w = [[0, 0], ['muzzle', 2], ['scope', 1], ['scope', 2], ['bolt', 1], ['bolt', 2]]; let b = null; for (const a of w) for (const c of w) { const f = { ...f0 }, add = []; let p = base; for (const [s, i] of [a, c]) if (s && f[s] !== i) { if (!fits(id, s, i)) { p = 1e9; break; } f[s] = i; add.push(SLOTS[s].L[i].n); p += has(id, s, i) ? 0 : price(id, s, i); } if (p < 1e9 && !lacks(m, id, f).length && (!b || p < b.p || p === b.p && add.length < b.add.length)) b = { p, add }; } if (b) out.push({ id, p: b.p, t: RIFLES[id].n + (b.add.length ? ' + ' + [...new Set(b.add)].join(' + ') : '') }); } return out.sort((a, b) => a.p - b.p).slice(0, 3); }
-export function kit(m) {
+export function kit(m, ln) {
+  if (ln) { const g = load(ln.id, ln.f), a = [ln.f.muzzle === 2 ? 'كاتم صوت' : '', ln.f.scope === 1 ? 'منظار ×8' : ln.f.scope === 2 ? 'عدسة ضد اللمعان' : ''].filter(Boolean); $('kit').className = 'ok'; $('kit').innerHTML = `<p><b>السلاح علينا</b> ${g.n}${a.length ? ' + ' + a.join(' + ') : ''}. نفس المهمة ونفس السلاح لكل اللاعبين، والنتيجة من السرعة والدقة والهيدشوت.</p>`; $('bG').textContent = 'ابدأ التحدي'; return; }
   const S = G.S, g = load(), L = lacks(m), need = m.need || [], ids = Object.keys(RIFLES).filter(owns); $('kit').className = !need.length ? '' : L.length ? 'no' : 'ok'; let s;
   if (!need.length) s = '<b>أي سلاح ينفع هنا</b>'; else if (!L.length) s = `<b>سلاحك مناسب</b> ${need.map(k => NEED[k].ok).join('، و')}.`; else s = `<b>سلاحك مو مناسب</b> ${L.map(k => NEED[k].no).join('، و')}. لو فزت فيه تاخذ 50% زيادة.`;
   if (need.length) s += `<small>المهمة تحتاج: ${need.map(k => NEED[k].n).join(' و')}. يناسبها: ${suits(m).map(q => q.t).join('، أو ')}</small>`; if (!L.includes('long') && (m.max || 0) > g.range) s += `<small>أبعد هدف ${m.max} م ومدى سلاحك ${g.range} م: صوّب على الراس</small>`;

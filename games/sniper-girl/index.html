@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sniper Girl</title>
+<meta name="description" content="لعبة قنص بأسلوب الأنمي: 10 فصول و80 مرحلة، متجر أسلحة وتخصيص، تحديات يومية وأسبوعية، ومواجهة قناصين أونلاين. من المتصفح على الجوال والكمبيوتر.">
+<meta name="theme-color" content="#1b1433">
+<link rel="canonical" href="https://allawi951.github.io/leesho/games/sniper-girl/">
+<link rel="icon" href="../../assets/leesho-studio-logo-02.png">
+<meta property="og:title" content="Sniper Girl"><meta property="og:description" content="لعبة قنص بأسلوب الأنمي: 10 فصول، متجر أسلحة، تحديات يومية، ومواجهة أونلاين."><meta property="og:image" content="https://allawi951.github.io/leesho/media/game-sniper-girl.jpg"><meta property="og:url" content="https://allawi951.github.io/leesho/games/sniper-girl/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="c"></canvas>
+<div id="scope"><i id="lens"></i><canvas id="ret"></canvas></div><div id="hit"></div>
+<div id="look"></div><div id="ghost" hidden></div><div id="mk" hidden></div><div id="arrow" hidden></div>
+<div id="marks"></div><div id="cpill"></div>
+
+<div id="hurt"></div>
+<div id="hud">
+  <div class="top"><button type="button" id="bPause" aria-label="إيقاف مؤقت"><i></i><i></i></button><div id="ammo" aria-label="الطلقات"></div><div id="hp"></div></div>
+  <div class="read">
+    <div class="chip" id="dist"><small id="dT">المسافة</small><b><span id="dV">0</span> م</b><em id="dL"></em></div>
+    <div class="chip" id="wind"><small id="wT">الهوا</small><b dir="ltr"><span id="wA"></span><span id="wV">0</span></b></div>
+  </div>
+  <div class="info"><div id="clue"></div><div id="time" hidden><small id="tL"></small><b id="tV"></b></div></div>
+  <p id="guide" hidden></p>
+  <button type="button" id="bFire" aria-label="إطلاق"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/></svg></button>
+  <div class="mid"><div id="smart" hidden><button type="button" id="sD">ضبط المسافة</button><button type="button" id="sW">ضبط الهوا</button><small>باقي <span id="sN">3</span></small></div><button type="button" id="bZoom" aria-label="التقريب">×1</button><button type="button" id="bScope">السكوب</button></div>
+  <button type="button" id="bHold" aria-label="حبس النفس"><b id="hT"></b><span>نفَس</span></button>
+</div>
+<div id="dhud"><div class="sc"><small>أنت</small><b id="dSc" dir="rtl">0 - 0</b><small id="dOp"></small><span id="dTi">3:00</span></div><div class="mv"><button type="button" id="bRt" aria-label="تحرك يمين"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z"/></svg></button><button type="button" id="bL" aria-label="تحرك يسار"><svg viewBox="0 0 24 24"><path d="M16 4l-9 8 9 8z"/></svg></button><button type="button" id="bDuck" aria-pressed="false">اختبئ</button></div><button type="button" id="bJump">انتقل<small id="jT">مبنى ثاني</small></button></div>
+<div id="radio" role="status"><b>نور</b><span></span></div>
+<p id="toast" role="status"></p><div id="pop"></div>
+<div id="skip"><span>اضغط للتخطي</span></div>
+
+<section id="menu">
+  <h1 dir="ltr">Sniper <br>Girl</h1>
+  <p class="cash"><i class="coin"></i><b data-cash>0</b></p>
+  <button type="button" id="go" class="big"><span id="goT">ابدأ</span><small id="goS"></small></button>
+  <nav><button type="button" data-pg="map">المهمات<small>10 فصول</small></button><button type="button" data-pg="shop">الأسلحة<small>شراء وتخصيص</small></button><button type="button" data-pg="quests">التحديات<small>يومية وأسبوعية</small><em id="qN" hidden></em></button><button type="button" data-pg="duel">أونلاين<small>قناص ضد قناص</small></button></nav>
+  <div class="row"><button type="button" id="clB" data-pg="club" class="line"><i class="star"></i><span>مكافأة البقاء<small><b id="clN"></b> <span id="clS">قطعة كل 10 ثواني</span></small></span></button><button type="button" id="bSet" class="line">التحكم والصوت</button></div>
+</section>
+
+<section id="page">
+  <header><button type="button" id="pgX" class="line">رجوع</button><h2 id="pgT"></h2><p class="cash"><i class="coin"></i><b data-cash>0</b></p></header>
+  <div id="pgB"></div>
+  <div id="duel" hidden></div>
+  <div id="club" hidden><p>كل 10 ثواني لعب تعطيك قطعة، في المهمات والمواجهة. رصيد القطع واحد في الهجولة ولا توقّف ولا تطمع وهنا، وتشتري فيه نقشات للسلاح ولبس وأثر للطلقة.</p><div id="clubM"></div><p class="dim">القطع غير فلوس المهمات: الفلوس تشتري الأسلحة، والقطع للشكل بس.</p></div>
+</section>
+
+<section id="brief"><small id="bK"></small><h2 id="bN"></h2><p id="bT"></p><div id="bC"></div><small id="bA"></small><div id="kit"></div><div class="row"><button type="button" id="bBack" class="line">القائمة</button><button type="button" id="bGo" class="big"><span id="bG">جاهز</span></button></div></section>
+<section id="over"><h2 id="oT"></h2><div id="oS"></div><p id="oD"></p><p id="oC"></p><div id="oQ"></div><div id="clubE"></div><button type="button" id="oN" class="big"></button><div class="row"><button type="button" id="oR" class="line">إعادة</button><button type="button" id="oG" class="line">الأسلحة</button><button type="button" id="oM" class="line">القائمة</button></div></section>
+
+<section id="set"><div>
+  <h2>التحكم والصوت</h2>
+  <div class="opt"><span>التصويب</span><div class="seg"><button type="button" id="gOff">سحب بس</button><button type="button" id="gOn">سحب + تحريك الجوال</button></div></div>
+  <p id="gMsg" role="status"></p>
+  <label class="opt"><span>سرعة السحب</span><input type="range" id="sens" min=".4" max="2" step=".1"></label>
+  <label class="opt" id="gRow"><span>سرعة تحريك الجوال</span><input type="range" id="gsens" min=".3" max="3" step=".1"></label>
+  <label class="opt"><span>المؤثرات</span><input type="range" id="sv" min="0" max="1" step=".05"></label>
+  <label class="opt"><span>الموسيقى</span><input type="range" id="mv" min="0" max="1" step=".05"></label>
+  <div class="row" id="pRow" hidden><button type="button" id="pR" class="line">إعادة المهمة</button><button type="button" id="pM" class="line">القائمة</button></div>
+  <button type="button" id="setX" class="big">تمام</button>
+</div></section>
+<div id="load"><b dir="ltr">Sniper Girl</b><span id="ld">نحمّل...</span><i id="lb"></i></div>
+<script>const LANG = { en: false, dir: 'rtl', t: s => s, add() { } }; // اللعبة عربي بس حالياً، والنادي يحتاجه</script>
+<script src="../shared/catalog.js?v=2"></script><script src="../shared/club.js?v=3"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

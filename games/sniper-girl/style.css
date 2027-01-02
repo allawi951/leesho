@@ -129,6 +129,12 @@ section{animation:none}body.menu #menu,body.brief #brief,body.over #over{animati
 @media (orientation:landscape){.dl .mid{bottom:calc(128px + var(--sb))!important}#brief{align-items:stretch;inset:0 0 0 auto;width:min(560px,62vw)}#brief>*{max-width:470px}#brief #bC,#brief small{align-self:flex-start}}
 @media (orientation:landscape) and (max-height:480px){#menu{gap:8px;padding-block:8px}#menu h1{font-size:40px;line-height:.95}#menu h1 br{display:none}.big{min-height:48px}#menu nav button{min-height:54px}#menu>.line{min-height:40px}#mis button{min-height:88px}#brief{gap:5px;padding-bottom:calc(12px + var(--sb))}#brief h2{font-size:32px}#brief p{font-size:16px;line-height:1.4}#page{gap:5px}#pgB{gap:5px}.guns button{min-height:46px}#over{gap:6px}#oS i{width:36px;height:36px}#over h2{font-size:34px}}
 
+/* ساحات المواجهة */
+.ez .mv,.ez #bJump,.ez #bHold,.ez #bZoom,.ez #ammo,.ez #dist,.ez #smart{display:none!important}.ez #bFire{width:104px;height:104px}.sc small span{grid-column:auto;font:inherit;display:block}#dHp{display:flex!important;gap:3px;justify-content:center}#dHp i{width:12px;height:5px;border-radius:3px;background:#ff5a6e}#dHp i.x{background:rgba(255,246,232,.25)}
+#duel .big{width:100%;gap:10px}#duel .card{display:grid;gap:8px;align-content:start;min-width:0}#duel h3{font:400 24px/1.1 Lalezar}#dM:empty{display:none}#dM{margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}#dQ+#dM+.two{margin-top:14px}#dF.hot .line{background:var(--gold);color:var(--ink)}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:44px;border-radius:10px;background:rgba(10,8,26,.6);font-weight:800;font-size:16px;box-shadow:inset 0 0 0 2px rgba(255,246,232,.25)}.seg button[aria-pressed=true]{background:var(--sky);color:var(--ink);box-shadow:none}
+.lad{display:flex;gap:6px;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:3px}.lad button{flex:0 0 104px;display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:rgba(10,8,26,.6)}.lad i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:400 20px/1 Lalezar;font-style:normal;color:#17122f;padding-top:3px}.lad b{font-size:16px}.lad small{font-size:12px;font-weight:700}.lad .nx{box-shadow:inset 0 0 0 2px var(--gold)}.lad :disabled{opacity:.55}
+
 /* مكافأة البقاء */
 #cpill{position:fixed;z-index:30;top:calc(14px + var(--st));left:calc(14px + var(--sl));pointer-events:none}
 @media (orientation:landscape){#cpill{left:calc(128px + var(--sl))}}
@@ -140,3 +146,5 @@ section{animation:none}body.menu #menu,body.brief #brief,body.over #over{animati
 @media (orientation:landscape) and (max-height:620px){#over #clubE{position:fixed;left:calc(16px + var(--sl));bottom:calc(16px + env(safe-area-inset-bottom));width:min(290px,34vw)}}
 @media (orientation:landscape) and (max-height:620px){#over #clubE{background:#1b1433e6!important;border-radius:18px}}#clubE:empty{display:none!important}
 .lng{position:absolute;top:calc(12px + var(--st));right:calc(16px + var(--sr));min-height:38px;padding:4px 14px;border-radius:12px;background:rgba(23,18,48,.72);font:700 15px/1.2 Tajawal}html[dir=ltr] #menu h1{text-align:left}html[dir=ltr] .top{flex-direction:row-reverse}html[dir=ltr] .bar i{background:linear-gradient(to right,var(--sky) calc(var(--w)*100%),#7dffb0 0 calc(var(--v)*100%),rgba(255,246,232,.16) 0)}html[dir=ltr] .qs li i:not(.coin){background:linear-gradient(to right,var(--gold) calc(var(--v)*100%),rgba(255,246,232,.18) 0)}
+
+#dQ{display:grid;gap:1px;justify-items:center;padding-block:7px 6px}#dQ small{font:800 14px/1.3 Tajawal}

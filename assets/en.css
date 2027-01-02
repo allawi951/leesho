@@ -1,0 +1,11 @@
+/* النسخة الإنجليزية en/: تعكس القواعد المكتوبة لاتجاه العربي فقط */
+html[dir=ltr] body,html[dir=ltr] body.studio{direction:ltr}
+html[dir=ltr] .studio .identity small{text-align:left}
+html[dir=ltr] .menu{padding:0 18px 0 0;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
+html[dir=ltr] .ticks li::before,html[dir=ltr] .steps li::before{margin:0 8px 0 0}
+html[dir=ltr] .fab{left:auto;right:16px}
+html[dir=ltr] .story .lang{right:auto;left:10px}
+html[dir=ltr] .sb h3[dir=auto]{text-align:left}
+html[dir=ltr] .face{direction:ltr}html[dir=ltr] .face figcaption{text-align:left}
+html[dir=ltr] body:not(.studio) .steps li:before{content:counter(steps)}
+@media(min-width:721px){html[dir=ltr] .film-stack{left:auto;right:clamp(1rem,9vw,9rem)}html[dir=ltr] .shade{background:linear-gradient(90deg,#0e0d11f5 2%,#0e0d11b5 28%,transparent 70%),linear-gradient(0deg,#110f12 0%,transparent 27%,transparent 78%,#100c16 100%)}}

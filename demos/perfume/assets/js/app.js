@@ -25,7 +25,8 @@
   function load() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-      if (raw.lang && I18N[raw.lang]) state.lang = raw.lang;
+      const site = new URLSearchParams(location.search).get('lang') || localStorage.getItem('leesho-lang') || raw.lang; // لغة الموقع كله
+      if (site && I18N[site]) state.lang = site;
       if (Array.isArray(raw.cart)) {
         state.cart = raw.cart.filter((l) => PRODUCTS.some((p) => p.id === l.id) && l.qty > 0);
       }
@@ -45,6 +46,7 @@
     const cfg = I18N[state.lang];
     document.documentElement.lang = cfg.htmlLang;
     document.documentElement.dir = cfg.dir;
+    document.title = state.lang === 'en' ? 'Leesho Parfums — Perfume house' : 'عطورات ليشو — دار عطور | Leesho Parfums';
 
     $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
 
@@ -308,7 +310,7 @@
   document.addEventListener('click', (e) => {
     const hit = (sel) => e.target.closest(sel);
 
-    if (hit('#langBtn')) { state.lang = state.lang === 'ar' ? 'en' : 'ar'; applyLang(); return; }
+    if (hit('#langBtn')) { state.lang = state.lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('leesho-lang', state.lang); } catch { /* */ } applyLang(); return; }
     if (hit('#cartBtn')) { openDrawer(); return; }
     if (hit('#menuBtn')) { open($('#mobileMenu')); return; }
     if (hit('#checkoutBtn')) { openCheckout(); return; }

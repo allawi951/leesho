@@ -11,6 +11,11 @@ https://allawi951.github.io/leesho/ — GitHub Pages من فرع main (أي push
 - `games/`, `apps/` (نماذج)، `demos/perfume` و`demos/landing` (علامات خيالية، noindex وخارج sitemap).
 - `media/`: فيديوهات الإعلانات المضغوطة. `assets/demo-bar.js`: شريط «أبي واحد مثله» أسفل كل نموذج.
 
+## النسخة الإنجليزية
+- `en/` **مولّدة** من الصفحات العربية: `tools/build_site.py` يشغّل `tools/build_en.py` في النهاية. لا تعدّل داخل `en/`.
+- القواميس في `tools/en/` (`site.json` و`prompts.json` و`extra.json` و`js/inline.json`). أي نص عربي جديد يحتاج سطر ترجمة، والبناء يطبع الناقص. والنماذج والألعاب ترجمتها في `en.js` داخل مجلدها.
+- تعديلات الاتجاه من اليسار في `assets/en.css`. رسائل الواتساب تبقى بالعربي وتحتها سطر إنجليزي، عشان ضياء تتعرف على الخدمة.
+
 ## الواتساب وضياء
 كل زر يفتح واتساب الخط التجاري برسالة «أبي أطلب خدمة: <الخدمة> (من موقع علي وليشو)».
 ضياء تتعرف عليها في `D:\Projects\Dhiaa\app\src\site-requests.js` — أسماء الخدمات (`label` و`data-service`) لازم تطابق `SITE_SERVICES` هناك.

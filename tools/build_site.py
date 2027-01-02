@@ -303,7 +303,7 @@ def studio_chrome(h, depth=0, mode=''):
     h = h.replace('<link rel="apple-touch-icon" href="' + up + 'assets/logo.png">', '')
     h = h.replace('<meta property="og:image:width"', '<meta property="og:image:alt" content="استوديو ليشو: موشن ومواقع وتطبيقات">\n<meta property="og:image:width"')
     more = f'<link rel="stylesheet" href="{up}assets/studio-sections.css">\n' if mode else ''
-    return h.replace('</head>\n<body>', f'<link rel="stylesheet" href="{up}assets/studio.css?v=20261211-readability">\n{more}</head>\n<body class="studio{mode}">', 1)
+    return h.replace('</head>\n<body>', f'<link rel="stylesheet" href="{up}assets/studio.css?v=20270102-en">\n{more}</head>\n<body class="studio{mode}">', 1)
 
 def studio_blog_pages():
     # Blog/post bodies are authored HTML. Retheme only the shared chrome, once per old page.
@@ -345,7 +345,6 @@ ARCADE = [
        tags=['لحالك مع بوتات أو فريق لين 4', 'على شاشة وحدة'], k='لعبة المصعد تعاون خيانة شنطة فريق جماعية بوت'),
 ]
 ARCADE_CSS = '''<style>
-.lng{margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:700 15px Cairo,system-ui,sans-serif;cursor:pointer}
 .arcade{display:grid;gap:18px}
 .game{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .2s}
 .game:hover{border-color:var(--teal)}.game:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
@@ -390,7 +389,6 @@ def service_page(s):
     <span class="studio-kicker">ألعاب الاستوديو</span>
     <h1>العب الحين من المتصفح</h1>
     <p class="sub">بدون تحميل، على الجوال والكمبيوتر.</p>
-    <button data-lang-sw class="lng">English</button>
   </section>
   <section class="arcade" aria-label="ألعابنا">{''.join(map(game_card, arcade))}</section>'''
         examples = f'''<section id="restaurants"><span class="studio-kicker">{e(s['title'])}</span><h2>{e(s['h1'])}</h2>
@@ -418,8 +416,11 @@ def service_page(s):
     title, desc = ('ألعاب عربية تنلعب من المتصفح — استوديو ليشو', f'العب {" و".join(g["t"] for g in arcade)} من المتصفح بدون تحميل، على الجوال والكمبيوتر. وتحتها ألعاب للمطاعم والكافيهات بشعار محلك.') if arcade else (f'{s["title"]} — استوديو ليشو', s['meta'])
     page = studio_chrome(head(title, desc, s['slug'] + '/', ld, depth=1), 1, ' studio-inner')
     if arcade:
-        page = page.replace('</head>', ARCADE_CSS + '</head>', 1).replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script src="shared/lang.js?v=1" data-en="en.js"></script>\n', 1)
+        page = page.replace('</head>', ARCADE_CSS + '</head>', 1).replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<script data-ar-only>' + HUB_LANG + '</script>\n', 1)
     out.write_text(page + body, encoding='utf-8', newline='\n')
+
+# زر الرجوع داخل الألعاب يودي هنا: اللي لغته إنجليزي ينتقل لصفحة en/games/
+HUB_LANG = "try{var q=new URLSearchParams(location.search).get('lang');if(q==='ar')localStorage.setItem('leesho-lang','ar');else if(q==='en'||localStorage.getItem('leesho-lang')==='en'){localStorage.setItem('leesho-lang','en');location.replace('../en/games/'+location.hash)}}catch(e){}"
 
 # ---------- صفحة الحلقات (من tools/videos.json — حدّثه بـ python tools/fetch_videos.py) ----------
 def episodes_page():
@@ -561,11 +562,12 @@ def home():
     tail = '<script src="assets/search-index.js"></script>\n<script src="episodes.js"></script>\n' + EPISODES_SCRIPT + '\n</body>\n</html>\n'
     (ROOT / 'index.html').write_text(h + body + tail, encoding='utf-8', newline='\n')
 
-def sitemap():
+def sitemap(en=()):
     urls = [''] + [s['slug'] + '/' for s in SERVICES] + [g['u'] for g in ARCADE] + [u for u, *_ in DEMOS if (ROOT / u).exists() and not u.startswith('demos/')]  # علامات خيالية: noindex وما تدخل sitemap
     urls.append('episodes/')
     if (ROOT / 'blog' / 'index.html').exists(): urls.append('blog/')
     urls += [f'blog/{p["slug"]}/' for p in POSTS if (ROOT / 'blog' / p['slug']).exists()]
+    urls += ['en/' + u for u in en if u not in ('ali/v2/', 'ali/v3/')]
     # Only add lastmod when accurate per-page modification dates are available.
     body = ''.join(f'  <url><loc>{SITE}{u}</loc></url>\n' for u in urls)
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding='utf-8', newline='\n')
@@ -575,5 +577,9 @@ if __name__ == '__main__':
     # Hikayah owns its own independently branded, checked-in landing page.
     for s in SERVICES:
         if s['slug'] != 'hikayah': service_page(s)
-    episodes_page(); studio_blog_pages(); search_index(); home(); urls = sitemap()
+    episodes_page(); studio_blog_pages(); search_index(); home()
+    import build_en
+    en, missing = build_en.build()
+    for p, m in missing.items(): print('  ناقص ترجمته', p or '/', m[:3])
+    urls = sitemap(en)
     print('built', len(SERVICES), 'service pages;', len(POSTS), 'posts;', len(urls), 'sitemap urls')

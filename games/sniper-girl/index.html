@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="../shared/lang.js?v=1" data-en="en.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Sniper Girl</title>
 <meta name="description" content="لعبة قنص بأسلوب الأنمي: 10 فصول و80 مرحلة، متجر أسلحة وتخصيص، تحديات يومية وأسبوعية، ومواجهة قناصين أونلاين. من المتصفح على الجوال والكمبيوتر.">
@@ -37,6 +38,7 @@
 <div id="skip"><span>اضغط للتخطي</span></div>
 
 <section id="menu">
+  <button type="button" class="lng" data-lang-sw>English</button>
   <h1 dir="ltr">Sniper <br>Girl</h1>
   <p class="cash"><i class="coin"></i><b data-cash>0</b></p>
   <button type="button" id="go" class="big"><span id="goT">ابدأ</span><small id="goS"></small></button>
@@ -66,7 +68,6 @@
   <button type="button" id="setX" class="big">تمام</button>
 </div></section>
 <div id="load"><b dir="ltr">Sniper Girl</b><span id="ld">نحمّل...</span><i id="lb"></i></div>
-<script>const LANG = { en: false, dir: 'rtl', t: s => s, add() { } }; // اللعبة عربي بس حالياً، والنادي يحتاجه</script>
 <script src="../shared/catalog.js?v=2"></script><script src="../shared/club.js?v=3"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => 0);</script>
 <script type="module" src="js/game.js"></script>

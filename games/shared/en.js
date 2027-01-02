@@ -271,5 +271,17 @@ LANG.add({
   "نموذج من": "A demo by",
   "علي وليشو": "Ali & Leesho",
   "أبي {}": "I want {}",
-  "إخفاء الشريط": "Hide bar"
+  "إخفاء الشريط": "Hide bar",
+  "كثبان": "Dunes",
+  "موج البحر": "Sea waves",
+  "قرميد": "Brick",
+  "غابة": "Forest",
+  "نحاس قديم": "Old copper",
+  "سايبر": "Cyber",
+  "حمم": "Lava",
+  "لؤلؤ": "Pearl",
+  "تاج الملك": "King's crown",
+  "ثلج وأزرق": "Snow and blue",
+  "مريمية": "Sage",
+  "أسود وأبيض": "Black and white"
 });

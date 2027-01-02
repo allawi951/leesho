@@ -4,7 +4,7 @@ import { MISSIONS, CHAPTERS, CH } from './chapters.js';
 import { RIFLES, load, lacks, wrap } from './arsenal.js';
 const $ = i => document.getElementById(i), K = window.CLUB;
 let G = null;
-const auto = n => !n || /^قناص \d+$/.test(n);
+const auto = n => !n || /^(قناص|Sniper) \d+$/.test(n);
 // النتيجة: أساس المهمة، وفوقه السرعة والدقة والهيدشوت. أعلى حد لها في الخادم hj_club_sniper
 export const score = (i, o) => { const c = v => Math.max(0, Math.min(1, v || 0)); return Math.round((400 + 60 * (MISSIONS[i].ch || 0)) * (1 + .4 * c((60 - o.t) / 45) + .3 * c(o.par / Math.max(1, o.used)) + .3 * c(o.heads / Math.max(1, o.kills)))); };
 // تحدي اليوم وتحدي الأخويا: السلاح علينا، ونفس السلاح للكل

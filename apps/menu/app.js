@@ -247,7 +247,7 @@
   // ----- الرسالة -----
   function timeStr(d) {
     var h = d.getHours(), m = d.getMinutes();
-    return ar((h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m) + (h < 12 ? ' ص' : ' م');
+    return ar((h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m) + (h < 12 ? LANG.t(' ص') : LANG.t(' م'));
   }
   function buildMsg() {
     var t = totals(), now = new Date(), L = [];
@@ -271,7 +271,7 @@
     if (S.gNote) L.push('📝 ملاحظة للمطبخ: ' + S.gNote);
     L.push('');
     L.push('_وصل من المنيو الرقمي_');
-    return L.join('\n');
+    return LANG.t(L.join('\n'));
   }
   function msgHtml(txt) {
     return esc(txt).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/_([^_\n]+)_/g, '<i>$1</i>') + '<span class="tm">' + timeStr(new Date()) + ' ✓✓</span>';

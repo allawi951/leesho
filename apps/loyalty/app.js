@@ -43,7 +43,7 @@
   }
   function when(ms) {
     var d = new Date(ms), now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-    var h = d.getHours(), m = d.getMinutes(), tm = ar((h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m) + (h < 12 ? ' ص' : ' م');
+    var h = d.getHours(), m = d.getMinutes(), tm = ar((h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m) + (h < 12 ? LANG.t(' ص') : LANG.t(' م'));
     if (ms >= t0) return 'اليوم ' + tm;
     if (ms >= t0 - 864e5) return 'أمس ' + tm;
     var days = Math.ceil((t0 - ms) / 864e5);

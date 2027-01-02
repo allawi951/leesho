@@ -96,7 +96,7 @@ button{cursor:pointer}
 .fld>span{font-weight:700;font-size:14px}
 .fld em{font-style:normal;font-weight:500;color:var(--ink3)}
 .fld input{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s}
-.fld input[dir=ltr]{text-align:right}
+html[dir=rtl] .fld input[dir=ltr]{text-align:right}
 .fld input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .fld input[aria-invalid="true"]{border-color:var(--bad)}
 .hint{color:var(--ink3);font-size:12px}

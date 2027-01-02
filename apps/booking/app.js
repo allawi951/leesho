@@ -35,7 +35,7 @@
   function today() { return keyOf(new Date()); }
   function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
   function dayName(k) { var d = parse(k); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
-  function tm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + pad(mm) + (h < 12 ? ' ص' : ' م'); }
+  function tm(m) { var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + pad(mm) + (h < 12 ? LANG.t(' ص') : LANG.t(' م')); }
   function tmShort(m) { var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + ':' + pad(mm); }
   function toLatin(s) { return String(s || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\s|-/g, ''); }
   function hours(k) { return parse(k).getDay() === 5 ? [16 * 60, 22 * 60] : [9 * 60, 22 * 60]; }
@@ -104,7 +104,7 @@
         '<span class="pr">' + s.price + '<small>ر.س</small></span></button>';
     }).join('');
   }
-  function durTxt(d) { return d < 60 ? d + ' دقيقة' : d === 60 ? 'ساعة' : d === 90 ? 'ساعة ونص' : d === 120 ? 'ساعتين' : (d / 60) + ' ساعات'; }
+  function durTxt(d) { return LANG.t(d < 60 ? d + ' دقيقة' : d === 60 ? 'ساعة' : d === 90 ? 'ساعة ونص' : d === 120 ? 'ساعتين' : (d / 60) + ' ساعات'); }
 
   function stripHtml(list, selected, withAvail) {
     return list.map(function (k, i) {
@@ -185,7 +185,7 @@
     L.push('💰 السعر: *' + s.price + ' ر.س* — الدفع في المركز');
     L.push('');
     L.push('_وصل من صفحة الحجز_');
-    $('waMsg').innerHTML = esc(L.join('\n')).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/_([^_\n]+)_/g, '<i>$1</i>') + '<span class="tmx">' + tm(nowMin()) + ' ✓✓</span>';
+    $('waMsg').innerHTML = esc(LANG.t(L.join('\n'))).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/_([^_\n]+)_/g, '<i>$1</i>') + '<span class="tmx">' + tm(nowMin()) + ' ✓✓</span>';
     $('doneSub').textContent = s.name + ' · ' + dayName(b.date) + ' · ' + tm(b.start);
     renderBadge();
     openOv('doneOv');
@@ -222,7 +222,7 @@
       else if (st === 'here') acts = '<button type="button" class="go" data-act="done" data-id="' + b.id + '">✓ خلصنا</button>';
       else if (st === 'cancel') acts = '<button type="button" data-act="ok" data-id="' + b.id + '">استرجاع الحجز</button>';
       return '<li class="bk st-' + st + (b.mine ? ' is-new' : '') + '" id="bk-' + b.id.replace(/[^\w-]/g, '_') + '">' +
-        '<div class="tm">' + tmShort(b.start) + '<small>' + (b.start < 720 ? 'ص' : 'م') + ' · ' + durTxt(s.dur) + '</small></div>' +
+        '<div class="tm">' + tmShort(b.start) + '<small>' + (b.start < 720 ? LANG.t('ص') : LANG.t('م')) + ' · ' + durTxt(s.dur) + '</small></div>' +
         '<div><h3>' + esc(b.name) + ' <span class="pill ' + sd[1] + '">' + sd[0] + '</span>' + (b.mine ? '<span class="pill new">جديد من الموقع</span>' : '') + '</h3>' +
         '<p>' + s.name + ' · ' + s.price + ' ر.س' + (b.car ? ' · 🚗 ' + esc(b.car) : '') + '</p>' +
         '<p>📱 <span class="ph">' + esc(b.phone) + '</span>' + (b.note ? ' · 📝 ' + esc(b.note) : '') + '</p>' +
